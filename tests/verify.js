@@ -383,4 +383,16 @@ console.log('11) Testing ALL 13 canonical novel convoys (weights=100, Trần Dã
   assert.ok(seenConvoys.size >= 8, `Expected diverse random convoys, got ${seenConvoys.size}`);
 }
 
-console.log('ALL TESTS PASSED! (115 events, 13 convoys, 13 oddities, 15 zones, 46 pathways DS1-9, 3 smoke branches, 6 ally perks verified)');
+console.log('12) Testing custom playerName in Random mode & Trần Dã lock...');
+{
+  const named = Engine.createInitialState('normal', { mode: 'random', playerName: '   Lâm   Phong   ' });
+  assert.strictEqual(named.playerName, 'Lâm Phong');
+  const adapted = Engine.adaptTextForPathway(named, 'Trần Dã, Trần Tiên Sinh, Hắc Tâm Trần, Dã Tử');
+  assert.ok(!adapted.includes('Trần Dã') && adapted.includes('Lâm Phong'), `Adaptation failed: ${adapted}`);
+  const blankRnd = Engine.createInitialState('normal', { mode: 'random', playerName: '   ' });
+  assert.ok(Data.RANDOM_SURVIVOR_NAMES.includes(blankRnd.playerName), `Unexpected auto name: ${blankRnd.playerName}`);
+  const cyNamed = Engine.createInitialState('normal', { mode: 'chendye', playerName: 'Should Be Ignored' });
+  assert.strictEqual(cyNamed.playerName, 'Trần Dã');
+}
+
+console.log('ALL TESTS PASSED! (115 events, 13 convoys, 13 oddities, 15 zones, 46 pathways DS1-9, 3 smoke branches, 6 ally perks, custom name verified)');

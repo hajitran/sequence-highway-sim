@@ -281,9 +281,11 @@
     const pw = Engine.getPlayerPathway(state);
     const cv = Engine.getPlayerConvoy(state);
     const rar = Data.PATHWAY_RARITIES[pw.rarity] || Data.PATHWAY_RARITIES.common;
+    const pName = escapeHtml(state.playerName || 'Trần Dã');
     $('vehicleSummary').innerHTML = `
       <div class="pathway-pill-summary">
         <span class="rarity-badge ${pw.rarity}">${rar.label} · ${pw.weight}%</span>
+        <strong style="color:#f8fafc">🧑 ${pName}</strong>
         <strong style="color:${pw.color}">${pw.icon} ${pw.name}</strong>
         <span class="buff-tag" style="font-size:10px;border-color:${cv.color};color:${cv.color}">${cv.icon} ${cv.name}</span>
       </div>
@@ -520,7 +522,7 @@
     const pw = Engine.getPlayerPathway(saved);
     const cv = Engine.getPlayerConvoy(saved);
     const diffLabel = saved.difficulty === 'bloodmoon' ? 'Huyết Nguyệt' : 'Tiêu Chuẩn';
-    if (meta) meta.textContent = `Ngày ${saved.day} · ${Math.round(saved.distanceKm)} km · ${pw.icon} ${pw.name} DS${saved.sequenceLevel} · ${cv.icon} ${cv.name} · ${diffLabel}`;
+    if (meta) meta.textContent = `${saved.playerName || 'Trần Dã'} · Ngày ${saved.day} · ${Math.round(saved.distanceKm)} km · ${pw.icon} ${pw.name} DS${saved.sequenceLevel} · ${cv.icon} ${cv.name} · ${diffLabel}`;
     btn.classList.remove('hidden');
     btn.onclick = () => {
       Audio.playSystemChime();
@@ -542,7 +544,7 @@
     const summary = $('gameMenuSummary');
     if (summary) {
       summary.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
-        <strong style="color:${pw.color}">${pw.icon} ${escapeHtml(pw.name)}</strong>
+        <strong style="color:${pw.color}">🧑 ${escapeHtml(state.playerName || 'Trần Dã')} · ${pw.icon} ${escapeHtml(pw.name)}</strong>
         <span class="rarity-badge ${pw.rarity}">${rar.label} · ${pw.weight}%</span>
       </div>
       <div class="muted" style="margin-top:4px">${cv.icon} ${escapeHtml(cv.name)} · Ngày ${state.day} · ${state.distanceKm.toFixed(1)} / ${Data.GOAL_KM} km · DS${state.sequenceLevel} · ${Math.floor(state.kp).toLocaleString('vi-VN')} KP</div>`;
@@ -1013,15 +1015,17 @@
 
     const pw = Engine.getPlayerPathway(state);
     const isCustomPw = pw.id !== 'smoke';
+    const hasCustomName = state.playerName && state.playerName !== 'Trần Dã';
+    const adapt = txt => (isCustomPw || hasCustomName) ? Engine.adaptTextForPathway(state, txt) : txt;
     $('evCn').textContent = (isCustomPw && ev.id === 'story_sequence_awakening') ? pw.cn : (ev.cn || '');
     $('evTitle').textContent = (isCustomPw && ev.id === 'story_sequence_awakening')
       ? `Dược Tề Siêu Phàm — ${pw.icon} ${pw.name}`
-      : ((isCustomPw && ev.id === 'story_branch_choice') ? `Thôn Thần Tượng — Lĩnh Ngộ ${pw.name}` : ev.title);
+      : ((isCustomPw && ev.id === 'story_branch_choice') ? `Thôn Thần Tượng — Lĩnh Ngộ ${pw.name}` : adapt(ev.title));
     $('evText').textContent = (isCustomPw && ev.id === 'story_sequence_awakening')
       ? `Lọ dược tề tỏa sáng đúng với thiên phú của bạn: ${pw.icon} ${pw.name} (${Data.PATHWAY_RARITIES[pw.rarity].label} · ${pw.weight}%). ${pw.desc}`
       : ((isCustomPw && ev.id === 'story_branch_choice')
         ? `Thôn Trưởng Đầu To kinh ngạc nhìn ánh sáng của ${pw.icon} ${pw.name}. Ông trao lại tinh hoa thần tượng giúp bạn thăng tiến trên con đường riêng của mình!`
-        : ev.text);
+        : adapt(ev.text));
 
     const hintEl = $('evRuleHint');
     if (ev.ruleHint) {
@@ -1032,8 +1036,8 @@
         hintText = `Thức tỉnh ${pw.name} (${pw.steps[0]})! Nhớ chừa sẵn Thuốc Lá để kích hoạt kỹ năng.`;
       } else if (isCustomPw && ev.id === 'story_branch_choice') {
         hintText = `Thôn Trưởng Đầu To truyền lại tinh hoa giúp ${pw.name} mở lối đột phá DS3+!`;
-      } else if (isCustomPw) {
-        hintText = Engine.adaptTextForPathway(state, hintText);
+      } else {
+        hintText = adapt(hintText);
       }
       hintEl.textContent = prefix + hintText;
     } else {
@@ -1053,9 +1057,9 @@
           ? `Hấp thu tinh hoa Thần Tượng cho ${pw.name}`
           : `Lĩnh ngộ góc nhìn thứ ${idx + 1} củng cố đạo tâm ${pw.name}`;
         subText = `Lĩnh ngộ ${pw.name} | +1.800 KP, +1 VL Quỷ Dị, +6 Thuốc Lá, +12 Tinh Thần`;
-      } else if (isCustomPw) {
-        labelText = Engine.adaptTextForPathway(state, labelText);
-        subText = Engine.adaptTextForPathway(state, subText);
+      } else {
+        labelText = adapt(labelText);
+        subText = adapt(subText);
       }
       const btn = document.createElement('button');
       btn.className = 'choice-btn';
@@ -1133,7 +1137,7 @@
       <div class="end-stat"><strong>${Math.round(state.distanceKm)} km</strong>Quãng đường</div>
       <div class="end-stat"><strong>${state.totalKpEarned.toLocaleString('vi-VN')}</strong>Tổng KP kiếm được</div>
       <div class="end-stat"><strong>${peakVeh.name}</strong>${endCv.icon} ${endCv.name}</div>
-      <div class="end-stat"><strong>${endPw.icon} ${endPw.name}</strong>${endRar.label} · DS${state.sequenceLevel} (${endTier.shortName})</div>
+      <div class="end-stat"><strong>${endPw.icon} ${endPw.name}</strong>${escapeHtml(state.playerName || 'Trần Dã')} · ${endRar.label} · DS${state.sequenceLevel} (${endTier.shortName})</div>
       <div class="end-stat"><strong>${bestOddLabel}</strong>Kỳ Vật hạng cao nhất</div>
     `;
   }
@@ -1197,9 +1201,17 @@
       };
     });
 
+    $('btnRandomName').onclick = () => {
+      const pool = Data.RANDOM_SURVIVOR_NAMES || ['Lâm Phong'];
+      const picked = pool[Math.floor(Math.random() * pool.length)];
+      if ($('playerNameInput')) $('playerNameInput').value = picked;
+      Audio.playClick();
+    };
+
     $('btnStartRandom').onclick = () => {
       Audio.playRadioStatic();
-      state = Engine.createInitialState(selectedDiff, { mode: 'random' });
+      const rawName = ($('playerNameInput') && $('playerNameInput').value) || '';
+      state = Engine.createInitialState(selectedDiff, { mode: 'random', playerName: rawName });
       state.started = true;
       const pw = Engine.getPlayerPathway(state);
       const cv = Engine.getPlayerConvoy(state);
@@ -1208,7 +1220,7 @@
       $('introModal').classList.add('hidden');
       Engine.checkEvents(state);
       renderAll();
-      showToast(`🎲 ${pw.icon} ${pw.name} (${rar.label} · ${pw.weight}%) · ${cv.icon} ${cv.name}!`, pw.color);
+      showToast(`🎲 ${state.playerName} · ${pw.icon} ${pw.name} (${rar.label} · ${pw.weight}%) · ${cv.icon} ${cv.name}!`, pw.color);
     };
 
     $('btnStartChenYe').onclick = () => {

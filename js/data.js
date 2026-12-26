@@ -2750,6 +2750,12 @@
     }
   ];
 
+  const RANDOM_SURVIVOR_NAMES = [
+    'Lâm Phong', 'Lục Minh', 'Tô Mặc', 'Cố Hàn',
+    'Thẩm Dạ', 'Bạch Lạc', 'Tần Khải', 'Hạ Thanh',
+    'Diệp Thần', 'Mạc Ly', 'Hứa Niên', 'Kỷ Nam'
+  ];
+
   function getConvoyById(id) {
     return ALL_CONVOYS.find(c => c.id === id) || ALL_CONVOYS[0];
   }
@@ -2769,6 +2775,7 @@
     getPathwayById,
     buildPathwayTiers,
     ALL_CONVOYS,
+    RANDOM_SURVIVOR_NAMES,
     getConvoyById,
     ODDITIES,
     CONVOY_NPCS,

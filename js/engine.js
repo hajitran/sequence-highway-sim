@@ -227,6 +227,14 @@
     return mult;
   }
 
+  function sanitizePlayerName(raw, playMode) {
+    if (playMode !== 'random') return 'Trần Dã';
+    const cleaned = String(raw || '').replace(/\s+/g, ' ').trim().slice(0, 24);
+    if (cleaned) return cleaned;
+    const pool = Data.RANDOM_SURVIVOR_NAMES || ['Lữ Khách'];
+    return pool[Math.floor(Math.random() * pool.length)] || 'Lữ Khách';
+  }
+
   function createInitialState(difficulty, options) {
     const diff = difficulty === 'bloodmoon' ? 'bloodmoon' : 'normal';
     const opts = options && typeof options === 'object' ? options : {};
@@ -256,6 +264,7 @@
       version: 4,
       difficulty: diff,
       playMode,
+      playerName: sanitizePlayerName(opts.playerName, playMode),
       pathwayId: pathway.id,
       convoyId: convoy.id,
       started: false,
@@ -349,7 +358,7 @@
       }
     }
 
-    addLog(state, 'system', 'Ngày 1 (10:00): Khởi hành từ Ngoại Ô Giang Thành trên chiếc Xe Đạp Thồ Nhị Bát (二八大杠).');
+    addLog(state, 'system', `Ngày 1 (10:00): ${state.playerName} khởi hành từ Ngoại Ô Giang Thành trên chiếc Xe Đạp Thồ Nhị Bát (二八大杠).`);
     const rar = Data.PATHWAY_RARITIES[pathway.rarity] || Data.PATHWAY_RARITIES.common;
     if (playMode === 'random') {
       addLog(state, 'system', `【THỨC TỈNH THIÊN PHÚ NGẪU NHIÊN】 ${pathway.icon} ${pathway.name} (${rar.label} · ${pathway.weight}%). ${pathway.bonusText}`);
@@ -383,6 +392,9 @@
       ? parsed.convoyId
       : 'fair';
     merged.playMode = parsed.playMode === 'random' ? 'random' : 'chendye';
+    merged.playerName = (typeof parsed.playerName === 'string' && parsed.playerName.trim())
+      ? parsed.playerName.replace(/\s+/g, ' ').trim().slice(0, 24)
+      : 'Trần Dã';
     merged.godDomainCooldown = typeof parsed.godDomainCooldown === 'number' ? parsed.godDomainCooldown : 0;
     merged.version = 4;
     return merged;
@@ -792,14 +804,24 @@
   }
 
   function adaptTextForPathway(state, text) {
-    const str = String(text || '');
+    let str = String(text || '');
     const pw = getPlayerPathway(state);
-    if (!pw || pw.id === 'smoke') return str;
-    return str
-      .replace(/Yên Ẩn/g, pw.skills.veil.name)
-      .replace(/Yên Trảm/g, pw.skills.strike.name)
-      .replace(/Yên Đồ/g, pw.steps[0])
-      .replace(/Yên Chi Sứ Đồ/g, pw.name);
+    if (pw && pw.id !== 'smoke') {
+      str = str
+        .replace(/Yên Ẩn/g, pw.skills.veil.name)
+        .replace(/Yên Trảm/g, pw.skills.strike.name)
+        .replace(/Yên Đồ/g, pw.steps[0])
+        .replace(/Yên Chi Sứ Đồ/g, pw.name);
+    }
+    const pName = (state && state.playerName) ? state.playerName : 'Trần Dã';
+    if (pName && pName !== 'Trần Dã') {
+      str = str
+        .replace(/Trần Tiên Sinh/g, pName)
+        .replace(/Hắc Tâm Trần/g, `Hắc Tâm ${pName}`)
+        .replace(/Dã Tử/g, pName)
+        .replace(/Trần Dã/g, pName);
+    }
+    return str;
   }
 
   function applyEventChoice(state, choiceIndex) {
@@ -872,17 +894,19 @@
 
     const pw = getPlayerPathway(state);
     const isCustomPw = pw && pw.id !== 'smoke';
+    const hasCustomName = state.playerName && state.playerName !== 'Trần Dã';
     let resultText = choice.result || 'Đã hoàn tất lựa chọn.';
     if (isCustomPw && ev.id === 'story_sequence_awakening' && choiceIndex === 0) {
       resultText = `Máu sôi lên mạnh mẽ! Bạn đã thức tỉnh DS1: ${pw.steps[0]} (${pw.name}) — mở khóa ${pw.skills.veil.name}!`;
     } else if (isCustomPw && ev.id === 'story_branch_choice') {
       resultText = `Tinh hoa Thần Tượng hòa nhập vào con đường ${pw.name}! Nhận +1 VL Quỷ Dị & tài nguyên thăng tiến DS3!`;
-    } else if (isCustomPw) {
+    } else if (isCustomPw || hasCustomName) {
       resultText = adaptTextForPathway(state, resultText);
     }
 
     const logType = ev.category === 'anomaly' ? 'warn' : (ev.category === 'story' ? 'system' : 'good');
-    addLog(state, logType, `${ev.title}: ${resultText}`);
+    const logTitle = hasCustomName ? adaptTextForPathway(state, ev.title) : ev.title;
+    addLog(state, logType, `${logTitle}: ${resultText}`);
     if (eff.kpLog) addLog(state, 'system', eff.kpLog);
 
     state.activeEvent = null;
@@ -1252,6 +1276,7 @@
     getCalendarDate,
     isCalmNightTurbo,
     createInitialState,
+    sanitizePlayerName,
     migrateState,
     addLog,
     borrowLoan,
