@@ -559,6 +559,22 @@ body[data-danger="true"] .route-shield {
   text-overflow: ellipsis;
 }
 
+.radio-text strong,
+.log-item strong,
+.ev-text strong,
+.rule-hint strong {
+  color: #fde68a;
+  font-weight: 700;
+}
+
+.radio-text em,
+.log-item em,
+.ev-text em,
+.rule-hint em {
+  color: #e2e8f0;
+  font-style: italic;
+}
+
 /* =========================================
    ACTION BAR — Mechanical Gear Selector
    ========================================= */

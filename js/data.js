@@ -500,7 +500,7 @@
     // --- COMMON (10 pathways · 46.0%) ---
     {
       id: 'mechanic', name: 'Thợ Cơ Khí', cn: '机械师序列', icon: '🔧', color: '#60a5fa',
-      rarity: 'common', weight: 6.0, category: 'Hỗ Trợ', owner: 'Ngụy Bất Đồng / Vỏ bọc Trần Dã',
+      rarity: 'common', weight: 6.0, category: 'Hỗ Trợ', owner: 'Hạ Bác (Thợ Cơ Khí) / Vỏ bọc Trần Dã',
       desc: 'Xương sống kỹ thuật của mọi đoàn xe trên quốc lộ tận thế. Đột phá DS4 thức tỉnh Cơ Giới Kỳ Tích.',
       bonusText: 'Giảm 15% KP nâng cấp, +40% thưởng sửa xe đoàn',
       bonuses: { upgradeDiscount: 0.15, mechanicBoost: 0.4, forgeDiscount: 0.08 },
@@ -518,7 +518,7 @@
     },
     {
       id: 'boxer', name: 'Quyền Sư', cn: '拳师序列', icon: '🥊', color: '#f97316',
-      rarity: 'common', weight: 5.0, category: 'Chiến Đấu', owner: 'Đinh Đông / Hổ Tử Ca',
+      rarity: 'common', weight: 5.0, category: 'Chiến Đấu', owner: 'Đinh Đông / Hữu Hổ (Đoàn Lang Quần)',
       desc: 'Chuỗi chiến đấu trực diện mạnh mẽ ngang ngửa Thái Thản, nổi tiếng với Thiết Quyền và Băng Sơn.',
       bonusText: '+14% KP chiến đấu, giảm 10% sát thương vật lý',
       bonuses: { kpBonus: 0.14, damageResist: 0.1 },
@@ -527,7 +527,7 @@
     },
     {
       id: 'titan', name: 'Huyết Nhục Thái Thản', cn: '血肉泰坦序列', icon: '🗿', color: '#f59e0b',
-      rarity: 'common', weight: 5.0, category: 'Chiến Đấu', owner: 'Thiết Sư / Hùng Bãi',
+      rarity: 'common', weight: 5.0, category: 'Chiến Đấu', owner: 'Thiết Sư (Cuồng Sư) / Hùng Bảo Xuân',
       desc: 'Sinh mệnh lực đứng đầu toàn bộ chuỗi nhưng tỷ lệ tử vong cũng cao nhất. Chia nhánh Song Lô Cự Nhân & Khuy Thị Chi Lô.',
       bonusText: 'Giảm 20% sát thương nhận vào, +2 HP mỗi sáng',
       bonuses: { damageResist: 0.2, dailyHp: 2, kpBonus: 0.08 },
@@ -536,7 +536,7 @@
     },
     {
       id: 'hunter', name: 'Thợ Săn', cn: '猎人序列', icon: '🏹', color: '#84cc16',
-      rarity: 'common', weight: 4.5, category: 'Chiến Đấu', owner: 'Liệp Thủ Đoàn Xe',
+      rarity: 'common', weight: 4.5, category: 'Chiến Đấu', owner: 'Số 1 Đoàn Xe Khô Lâu (DS3)',
       desc: 'Bậc thầy truy vết, đặt bẫy và bắn hạ quái thú giữa bão cát lẫn rừng thi.',
       bonusText: '+20% thu hoạch sưu tầm, +10% KP săn giết',
       bonuses: { scavengeBonus: 0.2, kpBonus: 0.1 },
@@ -601,7 +601,7 @@
     },
     {
       id: 'sharpener', name: 'Ma Đao Nhân', cn: '磨刀人序列', icon: '🔪', color: '#fb7185',
-      rarity: 'rare', weight: 3.0, category: 'Chiến Đấu', owner: 'Dạ (Đoàn Xe Đua Thí)',
+      rarity: 'rare', weight: 3.0, category: 'Chiến Đấu', owner: 'Dạ (Ma Đao Nhân DS3 · Ch.318)',
       desc: 'Càng mài lưỡi đao trong máu lửa càng sắc bén đáng sợ — khắc tinh của cả người lẫn quỷ.',
       bonusText: '+20% KP, giảm 10% chi phí rèn Kỳ Vật',
       bonuses: { kpBonus: 0.2, forgeDiscount: 0.1 },
@@ -610,7 +610,7 @@
     },
     {
       id: 'physician', name: 'Y Sư / Vu Y', cn: '医师 / 巫医序列', icon: '⚕️', color: '#4ade80',
-      rarity: 'rare', weight: 2.8, category: 'Hỗ Trợ', owner: 'Tiền Lão Đại (Nhánh Vu Y)',
+      rarity: 'rare', weight: 2.8, category: 'Hỗ Trợ', owner: 'Vi Bất Đồng (Đại Y Sư DS4) / Tiền Lão Đại (Vu Y)',
       desc: 'Cực kỳ hiếm trong các đoàn xe. Có nhánh dị hóa Vu Y và DS5 Kỳ Tích Sáng Tạo Giả có thể giành người từ tay Quỷ Dị.',
       bonusText: '+45% hiệu quả Thuốc Men, +3 HP mỗi sáng',
       bonuses: { medBonus: 0.45, dailyHp: 3, sanityResist: 0.1 },
@@ -619,7 +619,7 @@
     },
     {
       id: 'pharmacist', name: 'Dược Tề Sư', cn: '药剂师序列', icon: '🧪', color: '#2dd4bf',
-      rarity: 'rare', weight: 2.6, category: 'Hỗ Trợ', owner: 'Tiểu Sửu Y Sinh',
+      rarity: 'rare', weight: 2.6, category: 'Hỗ Trợ', owner: 'Mã Thanh (Phó Thành Chủ Ốc Đảo) / Bác Sĩ Hề',
       desc: 'Điều chế dược tề đột biến và dung dịch cường hóa. DS5 Gen Mục Giả chạm vào bí mật tiến hóa nhân loại mới.',
       bonusText: '+30% hiệu quả Thuốc Men, +18% sưu tầm',
       bonuses: { medBonus: 0.3, scavengeBonus: 0.18, forgeDiscount: 0.08 },
@@ -628,7 +628,7 @@
     },
     {
       id: 'alchemist', name: 'Luyện Kim Thuật Sĩ', cn: '炼金术士序列', icon: '⚗️', color: '#fbbf24',
-      rarity: 'rare', weight: 2.5, category: 'Kỳ Vật', owner: 'Tra Ô (Song Chuỗi)',
+      rarity: 'rare', weight: 2.5, category: 'Kỳ Vật', owner: 'Vi Bất Đồng (Song Chuỗi · Không Kình)',
       desc: 'Dung hợp vật liệu quỷ dị để tinh luyện bảo vật và tối ưu tài nguyên vượt ngoài lẽ thường.',
       bonusText: 'Giảm 22% KP rèn Kỳ Vật, giảm 10% nâng cấp',
       bonuses: { forgeDiscount: 0.22, upgradeDiscount: 0.1 },
@@ -646,7 +646,7 @@
     },
     {
       id: 'singer', name: 'Ca Cơ', cn: '歌姬序列', icon: '🎤', color: '#f472b6',
-      rarity: 'rare', weight: 2.4, category: 'Siêu Phàm', owner: 'Ca Cơ Đoàn Xe',
+      rarity: 'rare', weight: 2.4, category: 'Siêu Phàm', owner: 'Thôi Tú Ân (Quốc Dân Ca Cơ)',
       desc: 'Tiếng hát xua tan ô nhiễm Huyết Nguyệt, trấn an tinh thần cả đoàn xe và mê hoặc linh thể quỷ dị.',
       bonusText: 'Giảm 28% mất Tinh Thần, +15% giao dịch',
       bonuses: { sanityResist: 0.28, barterBonus: 0.15 },
@@ -655,7 +655,7 @@
     },
     {
       id: 'magician', name: 'Ma Thuật Sư', cn: '魔术师序列', icon: '🎩', color: '#818cf8',
-      rarity: 'rare', weight: 2.4, category: 'Siêu Phàm', owner: 'Ch.882 vs Nữ Kéo Trắng',
+      rarity: 'rare', weight: 2.4, category: 'Siêu Phàm', owner: 'Lư Kiệt (Đệ Bát Tịch Hộ Vệ Đội · Ch.882)',
       desc: 'Kỹ xảo đánh lừa cả quy tắc tử vong — lá bài, chiếc mũ và ảo ảnh khiến Quỷ Dị cũng bối rối.',
       bonusText: 'Giảm 20% tăng Tụt Lại, +14% KP',
       bonuses: { gapResist: 0.2, kpBonus: 0.14 },
@@ -664,7 +664,7 @@
     },
     {
       id: 'photographer', name: 'Nhiếp Ảnh Gia', cn: '摄影师序列', icon: '📷', color: '#38bdf8',
-      rarity: 'rare', weight: 2.2, category: 'Kỳ Vật', owner: 'Ch.1170 Nhiếp Ảnh Gia',
+      rarity: 'rare', weight: 2.2, category: 'Kỳ Vật', owner: 'Đệ Bát Tịch Tân Nhân Loại (Ch.1170)',
       desc: 'Đóng băng khoảnh khắc và phong ấn bóng hình Quỷ Dị vào từng tấm ảnh cổ.',
       bonusText: '+4% KP mỗi Kỳ Vật sở hữu, giảm 15% mất Tinh Thần',
       bonuses: { odditySynergy: 0.04, sanityResist: 0.15 },
@@ -703,15 +703,15 @@
     {
       id: 'guide', name: 'Lĩnh Lộ Giả', cn: '领路人序列', icon: '🧭', color: '#a78bfa',
       rarity: 'epic', weight: 1.6, category: 'Siêu Phàm', owner: 'Chử Triệt',
-      desc: 'Chuỗi đội trưởng huyền thoại dẫn dắt đoàn xe sống sót. DS1 Cảm Nguy Giả → DS2 Thần Ẩn Giả → DS3 Huyết Kính Tế Tự → DS4 Tí Hộ Đại Quan.',
+      desc: 'Chuỗi đội trưởng huyền thoại dẫn dắt đoàn xe sống sót. DS1 Cảm Nguy Giả → DS2 Thần Ẩn Giả → DS3 Huyết Kính Tế Tự → DS4 Tị Hộ Đại Quan.',
       bonusText: 'Giảm 35% tăng Tụt Lại, +10% tốc độ, giảm 20% mất Tinh Thần',
       bonuses: { gapResist: 0.35, speedBonus: 0.1, sanityResist: 0.2 },
-      skills: { veil: { icon: '🧭', name: 'Thần Ẩn Dẫn Đường' }, strike: { icon: '🔮', name: 'Huyết Kính Tế Tự' }, domain: { icon: '🏛️', name: 'Tí Hộ Đại Quan' } },
-      steps: ['Cảm Nguy Giả', 'Thần Ẩn Giả', 'Huyết Kính Tế Tự', 'Tí Hộ Đại Quan', 'Phá Cục Giả', 'Định Mệnh Quan', 'Tuần Giới Sứ', 'Vạn Đồ Chi Chủ', 'Chung Đồ Chi Thần']
+      skills: { veil: { icon: '🧭', name: 'Thần Ẩn Dẫn Đường' }, strike: { icon: '🔮', name: 'Huyết Kính Tế Tự' }, domain: { icon: '🏛️', name: 'Tị Hộ Đại Quan' } },
+      steps: ['Cảm Nguy Giả', 'Thần Ẩn Giả', 'Huyết Kính Tế Tự', 'Tị Hộ Đại Quan', 'Phá Cục Giả', 'Định Mệnh Quan', 'Tuần Giới Sứ', 'Vạn Đồ Chi Chủ', 'Chung Đồ Chi Thần']
     },
     {
       id: 'symbiosis', name: 'Cộng Sinh Giả', cn: '共生序列', icon: '🧿', color: '#ec4899',
-      rarity: 'epic', weight: 1.4, category: 'Kỳ Vật', owner: 'Hội Thần Nữ Cộng Sinh',
+      rarity: 'epic', weight: 1.4, category: 'Kỳ Vật', owner: 'Từ Lệ Na (Kỳ Vật Cộng Sinh) / Trần Dã',
       desc: 'Chia nhánh Quỷ Dị Cộng Sinh và Kỳ Vật Cộng Sinh — càng nhiều Kỳ Vật trong người càng mạnh điên cuồng.',
       bonusText: '+8% KP mỗi Kỳ Vật sở hữu, giảm 15% rèn Kỳ Vật',
       bonuses: { odditySynergy: 0.08, forgeDiscount: 0.15 },
@@ -738,7 +738,7 @@
     },
     {
       id: 'demon', name: 'Ác Ma', cn: '恶魔序列', icon: '😈', color: '#ef4444',
-      rarity: 'epic', weight: 1.2, category: 'Chiến Đấu', owner: 'Ch.761 Ác Ma Chuỗi',
+      rarity: 'epic', weight: 1.2, category: 'Chiến Đấu', owner: 'Hữu Manh Manh / Hữu Yêu Yêu (Ch.914)',
       desc: 'Sự tương phản cực độ giữa sức mạnh hủy diệt và tác dụng phụ đáng sợ — kẻ săn đuổi hỗn loạn.',
       bonusText: '+28% KP chiến đấu, +12% tốc độ',
       bonuses: { kpBonus: 0.28, speedBonus: 0.12 },
@@ -765,7 +765,7 @@
     },
     {
       id: 'array_master', name: 'Trận Pháp Sư', cn: '阵法师序列', icon: '🔯', color: '#6366f1',
-      rarity: 'epic', weight: 1.0, category: 'Kỳ Vật', owner: 'Ch.382 Thiên Mệnh',
+      rarity: 'epic', weight: 1.0, category: 'Kỳ Vật', owner: 'Tra Ô (Thành Chủ Ốc Đảo · Song Chuỗi)',
       desc: 'Bố trận nghịch chuyển càn khôn. DS4 Thiên Mệnh có thể khóa chết cả một vùng quỷ vực rộng lớn.',
       bonusText: 'Giảm 18% KP rèn Kỳ Vật, giảm 15% sát thương',
       bonuses: { forgeDiscount: 0.18, damageResist: 0.15, sanityResist: 0.15 },
@@ -774,7 +774,7 @@
     },
     {
       id: 'elemental', name: 'Nguyên Tố Thao Khống Giả', cn: '元素操控者序列', icon: '🌪️', color: '#06b6d4',
-      rarity: 'epic', weight: 1.0, category: 'Chiến Đấu', owner: 'Hộ Vệ Đội · Mạt Tịch Thập Tam',
+      rarity: 'epic', weight: 1.0, category: 'Chiến Đấu', owner: 'Tiểu Thập Tam (Hộ Vệ Đội 13 · Hệ Phong)',
       desc: 'Chuỗi nguyên tố cực kỳ hiếm gặp — DS3 cũng đủ sức đánh ngang ngửa những kẻ DS4 bình thường!',
       bonusText: '+26% KP, +10% tốc độ',
       bonuses: { kpBonus: 0.26, speedBonus: 0.1 },
@@ -792,7 +792,7 @@
     },
     {
       id: 'dream', name: 'Đại Mộng', cn: '大梦序列', icon: '🌙', color: '#818cf8',
-      rarity: 'epic', weight: 0.9, category: 'Siêu Phàm', owner: 'Ch.1033 Đại Mộng',
+      rarity: 'epic', weight: 0.9, category: 'Siêu Phàm', owner: 'An Mộng (Đoàn Xe Quang Minh · DS4)',
       desc: 'Kéo cả kẻ thù lẫn quỷ dị vào cơn ác mộng không bao giờ tỉnh — hư hư thực thực khó phân biệt.',
       bonusText: 'Giảm 30% mất Tinh Thần, giảm 20% Tụt Lại',
       bonuses: { sanityResist: 0.3, gapResist: 0.2 },
@@ -846,7 +846,7 @@
     },
     {
       id: 'invoke_god', name: 'Thỉnh Thần', cn: '请神序列', icon: '🏮', color: '#f59e0b',
-      rarity: 'epic', weight: 0.6, category: 'Chiến Đấu', owner: 'Ch.821 Thỉnh Thần',
+      rarity: 'epic', weight: 0.6, category: 'Chiến Đấu', owner: 'Viên Thập Nhị (Hộ Vệ Đội 13 · Ch.821)',
       desc: 'Mở cửa thân xác mời cổ thần giáng lâm trong chốc lát — sức mạnh nghiền ép vượt cấp kinh người.',
       bonusText: '+30% KP chiến đấu, giảm 10% sát thương',
       bonuses: { kpBonus: 0.3, damageResist: 0.1 },
@@ -855,7 +855,7 @@
     },
     {
       id: 'fiend', name: 'Ma Nhân', cn: '魔人序列', icon: '👹', color: '#dc2626',
-      rarity: 'epic', weight: 0.5, category: 'Chiến Đấu', owner: 'Tiểu Thập Tam',
+      rarity: 'epic', weight: 0.5, category: 'Chiến Đấu', owner: 'Cao Cửu (Hộ Vệ Đội 13 · Ch.855)',
       desc: 'Nuốt trọn đầu lâu và oán hận của kẻ thù để leo cấp điên cuồng — cực kỳ tàn bạo và nguy hiểm.',
       bonusText: '+32% KP, giảm 12% sát thương',
       bonuses: { kpBonus: 0.32, damageResist: 0.12 },
@@ -884,7 +884,7 @@
     },
     {
       id: 'sword_immortal', name: 'Kiếm Tiên', cn: '剑仙序列', icon: '⚔️', color: '#22d3ee',
-      rarity: 'mythic', weight: 1.5, category: 'Truyền Thuyết', owner: 'Tôn Thiến Thiến',
+      rarity: 'mythic', weight: 1.5, category: 'Truyền Thuyết', owner: 'Tôn Thiến Thiến (Na Na)',
       desc: 'Con đường duy nhất được ghi nhận từ đầu có thể đi thẳng tới DS9! DS2 Khai Phong Cảnh → DS4 Kiếm Tông (Ngưng Cương) → DS5 Kiếm Tôn (Lôi Âm).',
       bonusText: '+42% KP chiến đấu, +12% tốc độ',
       bonuses: { kpBonus: 0.42, speedBonus: 0.12, damageResist: 0.1 },
@@ -973,12 +973,12 @@
       name: 'Lĩnh Lộ Giả',
       owner: 'Chử Triệt',
       color: '#a78bfa',
-      steps: ['Cảm Nguy Giả', 'Thần Ẩn Giả', 'Huyết Kính Tế Tự', 'Tí Hộ Đại Quan', 'Phá Cục Giả', 'Định Mệnh Quan', 'Tuần Giới Sứ', 'Vạn Đồ Chi Chủ', 'Chung Đồ Thần']
+      steps: ['Cảm Nguy Giả', 'Thần Ẩn Giả', 'Huyết Kính Tế Tự', 'Tị Hộ Đại Quan', 'Phá Cục Giả', 'Định Mệnh Quan', 'Tuần Giới Sứ', 'Vạn Đồ Chi Chủ', 'Chung Đồ Thần']
     },
     {
       id: 'sword',
       name: 'Kiếm Tiên',
-      owner: 'Thiến Thiến / Na Na',
+      owner: 'Tôn Thiến Thiến (Na Na)',
       color: '#22d3ee',
       steps: ['Kiếm Đồ · Dưỡng', 'Khai Phong Cảnh', 'Ngự Khí · Kiếm Sư', 'Ngưng Cương · Tông', 'Lôi Âm · Kiếm Tôn', 'Phá Hư · Thánh', 'Trảm Đạo · Hoàng', 'Quy Nguyên · Đế', 'Kiếm Tiên Thần']
     },
@@ -1208,7 +1208,7 @@
         { num: '#01444', rankVal: 1444, label: 'Diệt Sinh Đao', kp: 2800, mat: 2, kpBonus: 0.24, quote: '"Câm lặng mà mài đao — nói một câu yếu một phần, chém một nhát diệt sạch sinh cơ."' },
         { num: '#00333', rankVal: 333, label: 'Diệt Sinh Song Nhận (Biến Thể)', kp: 9200, mat: 4, kpBonus: 0.44, quote: '"Song đao đen kịt của Giang Đại Ma Đầu — chém đứt cả quy tắc!"' }
       ],
-      effect: 'Bảo đao của Mài Đao Nhân / Giang Nhu! +20% KP kỹ năng công phạt & 30% rơi thêm 1 VL Quỷ Dị khi Yên Trảm.'
+      effect: 'Bảo đao của Ma Đao Nhân / Giang Nhu! +20% KP kỹ năng công phạt & 30% rơi thêm 1 VL Quỷ Dị khi Yên Trảm.'
     },
     {
       id: 'corpse_umbrella',
@@ -1277,7 +1277,7 @@
     {
       id: 'chuche',
       name: 'Đội Trưởng Chử Triệt',
-      role: 'Lĩnh Lộ Giả (Cảm Nguy → Thần Ẩn → Huyết Kính Tế Tự → Tí Hộ Đại Quan → Phá Cục Giả)',
+      role: 'Lĩnh Lộ Giả (Cảm Nguy → Thần Ẩn → Huyết Kính Tế Tự → Tị Hộ Đại Quan → Phá Cục Giả)',
       cn: '褚澈',
       avatar: '🧭',
       initialAffinity: 30,
@@ -1287,14 +1287,14 @@
     },
     {
       id: 'nana',
-      name: 'Từ Lệ Na (Na Na)',
-      role: 'Kiếm Tiên (Khai Phong → Ngự Khí → Ngưng Cương → Lôi Âm Cảnh)',
-      cn: '徐丽娜 / 娜娜',
-      avatar: '⚔️',
+      name: 'Từ Lệ Na',
+      role: 'Kỳ Vật Cộng Sinh Giả (Thực Tủy Lục Đồng #6225 → DS2)',
+      cn: '徐丽娜 · 奇物共生者',
+      avatar: '🧿',
       initialAffinity: 25,
-      perkTitle: 'Kiếm Tiên Hộ Tống',
+      perkTitle: 'Tình Báo & Cộng Sinh',
       perkDesc: '+15% Điểm Sát Lục khi xử lý Quỷ Dị & cốt truyện.',
-      desc: 'Chiến lực kiếm đạo hàng đầu đoàn xe. Ít nói, trọng thực lực, vạn kiếm quy tông xé toạc bóng tối.'
+      desc: 'Người phụ nữ sắc sảo giỏi thu thập tình báo nhất đoàn xe, chấp nhận cộng sinh với Thực Tủy Lục Đồng dù biết mình chỉ sống tới năm ba mươi tuổi.'
     },
     {
       id: 'tieshi',
@@ -1309,14 +1309,14 @@
     },
     {
       id: 'pinkgirl',
-      name: 'Tôn Thiến Thiến (Thiếu Nữ Tóc Hồng)',
+      name: 'Tôn Thiến Thiến (Na Na)',
       role: 'Kiếm Tiên (Khai Phong → Ngự Khí → Ngưng Cương → Lôi Âm → DS6)',
-      cn: '孙茜茜 / 粉毛少女',
+      cn: '孙茜茜 / 娜娜 · 粉毛少女',
       avatar: '🌸',
       initialAffinity: 15,
       perkTitle: 'Ân Oán Rõ Ràng',
       perkDesc: 'Giảm 25% sát thương Bão Cát & +10% KP chiến đấu.',
-      desc: 'Cầm Hỏa Long Kiếm ngang dọc sa mạc đến tận Phù Đô. Có ân tất báo, có oán tất trả.'
+      desc: 'Thiếu nữ tóc hồng cầm Hỏa Long Kiếm ngang dọc sa mạc đến tận Phù Đô — mượn tên nhỏ Na Na của chị gái. Có ân tất báo, có oán tất trả.'
     },
     {
       id: 'qiangzi',
@@ -1586,11 +1586,11 @@
           result: 'Ta không phải thánh mẫu. Ai muốn chết thì tự ở lại.'
         },
         {
-          label: 'Cùng Na Na chém mở đường máu!',
-          sub: '-3 Nỏ Tiễn | +18 Uy Tín, +750 KP, +1 VL Quỷ Dị, +20 Na Na',
+          label: 'Cùng Tôn Thiến Thiến (Na Na) chém mở đường máu!',
+          sub: '-3 Nỏ Tiễn | +18 Uy Tín, +750 KP, +1 VL Quỷ Dị, +20 Tôn Thiến Thiến',
           req: { bolts: 3 },
-          effect: { bolts: -3, hp: -12, kp: 750, anomalyMat: 1, reputation: 18, npc: { nana: 20 }, cigarettes: 4 },
-          result: 'Kiếm quang lạnh lẽo của Na Na chẻ đôi con Khôi Lỗi Lưng Gù!'
+          effect: { bolts: -3, hp: -12, kp: 750, anomalyMat: 1, reputation: 18, npc: { pinkgirl: 20 }, cigarettes: 4 },
+          result: 'Kiếm quang lạnh lẽo của Tôn Thiến Thiến (Na Na) chẻ đôi con Khôi Lỗi Lưng Gù!'
         },
         {
           label: 'Thả khói đánh úp thu hoạch KP tối đa',
@@ -1766,8 +1766,8 @@
       text: 'Cát đỏ quất rát mặt. Cô gái tóc hồng vung đao chém bay một con **Bọ Cạp Mặt Người**, gầm lên: “Có ngon thì đừng chạy!”',
       choices: [
         {
-          label: 'Cùng Thiếu Nữ Tóc Hồng & Na Na giết sạch đầu đàn!',
-          sub: '+1.500 KP, +2 VL Quỷ Dị, +25 Tóc Hồng, +6 Thuốc Lá',
+          label: 'Cùng Tôn Thiến Thiến (Na Na) giết sạch đầu đàn!',
+          sub: '+1.500 KP, +2 VL Quỷ Dị, +25 Tôn Thiến Thiến, +10 Từ Lệ Na, +6 Thuốc Lá',
           effect: { hp: -10, kp: 1500, anomalyMat: 2, npc: { pinkgirl: 25, nana: 10 }, cigarettes: 6 },
           result: 'Ân oán rõ ràng — từ hôm nay có thêm đồng minh đáng tin rồi!'
         },
@@ -1835,7 +1835,7 @@
       ruleHint: 'Một bữa mì nóng giữa tận thế đáng giá hơn cả túi vàng.',
       text: 'Ngoài trời gió rít buốt xương, nhưng cả đoàn vẫn thắp lên một ngọn lửa nhỏ đón **Mùng 1 năm 2032**. Tiếng cười hiếm hoi vang lên giữa những khuôn mặt đầy sẹo.',
       choices: [
-        { label: 'Mở nồi lẩu chia mọi người lấy tinh thần & uy tín!', sub: '-8 Lương Thực | +30 Tinh Thần, +25 Uy Tín, +15 Chử Triệt & Na Na', req: { food: 8 }, effect: { food: -8, sanity: 30, reputation: 25, npc: { chuche: 15, nana: 15 }, hp: 15 }, result: 'Ít nhất đêm nay, hạt giống nhân loại vẫn còn ấm áp.' },
+        { label: 'Mở nồi lẩu chia mọi người lấy tinh thần & uy tín!', sub: '-8 Lương Thực | +30 Tinh Thần, +25 Uy Tín, +15 Chử Triệt & Từ Lệ Na', req: { food: 8 }, effect: { food: -8, sanity: 30, reputation: 25, npc: { chuche: 15, nana: 15 }, hp: 15 }, result: 'Ít nhất đêm nay, hạt giống nhân loại vẫn còn ấm áp.' },
         { label: 'Giữ khẩu phần, ngồi nóc xe canh gác', sub: '+20 Tinh Thần, +1.200 KP, +10 Tàn Nhẫn', effect: { sanity: 20, kp: 1200, ruthlessness: 10 }, result: 'Giữ tỉnh táo để đi xa hơn tất cả.' }
       ]
     },
@@ -1941,7 +1941,7 @@
       title: 'Ốc Đảo Truyền Thuyết — Còi Báo Động Phòng Không',
       cn: '第300-406章 · 传说绿洲',
       ruleHint: '“Đừng tới Ốc Đảo!” — Lúc còi hú là lúc đạp lút ga!',
-      text: 'Mới sáng còn đua xe vui vẻ, tối đến **còi báo động phòng không** đã xé nát cả thành phố Ốc Đảo!\n\nPhía trước là **Đinh Phó Thành Chủ (Huyết Nguyệt Chi Tử DS4)** săn lùng kẻ giữ *Huyết Nguyệt Chi Chủ*; phía sau **Chử Triệt** đang tiến tới **Tí Hộ Đại Quan**! “Vĩnh Chú khai mở!” — **Tăng Ác** rống lên trạng thái thứ ba (#01997)!',
+      text: 'Mới sáng còn đua xe vui vẻ, tối đến **còi báo động phòng không** đã xé nát cả thành phố Ốc Đảo!\n\nPhía trước là **Đinh Phó Thành Chủ (Huyết Nguyệt Chi Tử DS4)** săn lùng kẻ giữ *Huyết Nguyệt Chi Chủ*; phía sau **Chử Triệt** đang tiến tới **Tị Hộ Đại Quan**! “Vĩnh Chú khai mở!” — **Tăng Ác** rống lên trạng thái thứ ba (#01997)!',
       choices: [
         {
           label: 'Mở Vĩnh Chú càn quét thoát khỏi địa ngục cát!',
@@ -2014,8 +2014,8 @@
       choices: [
         {
           label: 'Cắn lưỡi tỉnh táo kéo cả đồng đội qua cầu!',
-          sub: '+3.000 KP, +2 VL Quỷ Dị, +20 Na Na & Thiết Sư, -8 Tinh Thần',
-          effect: { kp: 3000, anomalyMat: 2, npc: { nana: 20, tieshi: 20 }, sanity: -8 },
+          sub: '+3.000 KP, +2 VL Quỷ Dị, +20 Tôn Thiến Thiến & Thiết Sư, -8 Tinh Thần',
+          effect: { kp: 3000, anomalyMat: 2, npc: { pinkgirl: 20, tieshi: 20 }, sanity: -8 },
           result: 'Hồ Yêu Tinh chìm vào sương mù phía sau. Không một ai được phép ở lại!'
         },
         {
@@ -2033,11 +2033,11 @@
       trigger: { km: 1115 },
       title: 'Kiếm Tiên Thiên Kiếp & Bí Mật Của Từ Lệ Na',
       cn: '第528-531章 · 剑仙天劫与徐丽娜三十岁',
-      ruleHint: 'Dưới cơn lôi kiếp Kiếm Tiên, cô gái ít nói ấy khẽ mỉm cười: “Ta chỉ sống được đến ba mươi tuổi thôi...”',
-      text: 'Sấm đỏ giáng ầm ầm xuống đỉnh núi! **Từ Lệ Na (Na Na)** vung kiếm đón **Kiếm Tiên Thiên Kiếp**, mái tóc bay rối trong gió lạnh.\n\nSau trận chiến, cô ngồi lặng bên vệ đường khẽ nói câu khiến cả đoàn chùng xuống: *“Đừng ghen tị với ta... ta chỉ sống được tới ba mươi tuổi thôi.”*',
+      ruleHint: 'Tôn Thiến Thiến (Na Na) đón Kiếm Tiên Thiên Kiếp; còn Từ Lệ Na khẽ tiết lộ cái giá cộng sinh: “Ta chỉ sống được đến ba mươi tuổi thôi...”',
+      text: 'Sấm đỏ giáng ầm ầm xuống đỉnh núi! **Tôn Thiến Thiến (Na Na)** vung Hỏa Long Kiếm đón **Kiếm Tiên Thiên Kiếp**, mái tóc hồng bay rối trong gió lạnh.\n\nĐêm xuống, **Từ Lệ Na** ngồi lặng bên vệ đường mân mê khẩu Thực Tủy Lục Đồng, khẽ nói câu khiến cả đoàn chùng xuống: *“Đừng ghen tị với ta... cộng sinh với nó, ta chỉ sống được tới ba mươi tuổi thôi.”*',
       choices: [
-        { label: 'Châm 1 điếu thuốc ngồi cạnh hứa cùng tìm cách phá giới hạn!', sub: '+3.400 KP, +25 Na Na, +18 Tinh Thần, +2 VL Quỷ Dị', effect: { kp: 3400, npc: { nana: 25 }, sanity: 18, anomalyMat: 2 }, result: 'Đôi mắt Từ Lệ Na khẽ sáng lên giữa ánh chiều xám.' },
-        { label: 'Hợp lực thu tàn dư Thiên Kiếp bồi bổ kiếm đạo & cơ giáp', sub: '+3.800 KP, +3 VL Quỷ Dị, +2 LK, +15 Na Na', effect: { kp: 3800, anomalyMat: 3, parts: 2, npc: { nana: 15 } }, result: 'Mỗi tia sét còn sót đều đáng giá hơn vàng ròng!' }
+        { label: 'Châm 1 điếu thuốc ngồi cạnh hứa cùng tìm cách phá giới hạn!', sub: '+3.400 KP, +25 Từ Lệ Na, +10 Tôn Thiến Thiến, +18 Tinh Thần, +2 VL Quỷ Dị', effect: { kp: 3400, npc: { nana: 25, pinkgirl: 10 }, sanity: 18, anomalyMat: 2 }, result: 'Đôi mắt Từ Lệ Na khẽ sáng lên giữa ánh chiều xám.' },
+        { label: 'Hợp lực thu tàn dư Thiên Kiếp bồi bổ kiếm đạo & cơ giáp', sub: '+3.800 KP, +3 VL Quỷ Dị, +2 LK, +20 Tôn Thiến Thiến, +10 Từ Lệ Na', effect: { kp: 3800, anomalyMat: 3, parts: 2, npc: { pinkgirl: 20, nana: 10 } }, result: 'Mỗi tia sét còn sót đều đáng giá hơn vàng ròng!' }
       ]
     },
     {
@@ -2073,7 +2073,7 @@
       text: 'Bạn giật mình tỉnh giấc giữa mồ hôi lạnh — trong mơ, tất cả bạn bè đều biến mất khỏi sân phơi lúa. Chưa kịp hoàn hồn, sóng radio phát ra thông báo khẩn:\n\n**“Mọi người… toàn bộ Thượng Hỗ… đã hoàn toàn biến mất khỏi bản đồ!”**',
       choices: [
         { label: 'Châm 1 điếu thuốc trấn định tâm trí, ghi lại cảnh báo mới', sub: '+2.800 KP, +18 Tinh Thần, +2 VL Quỷ Dị', effect: { kp: 2800, sanity: 18, anomalyMat: 2 }, result: 'Thành phố khổng lồ còn biến mất được — chúng ta không được phép dừng lại!' },
-        { label: 'Họp khẩn cùng Chử Triệt & Na Na chuẩn bị chiến lực lên DS4', sub: '+2.400 KP, +20 Chử Triệt, +20 Na Na, +3 LK', effect: { kp: 2400, npc: { chuche: 20, nana: 20 }, parts: 3 }, result: 'Cả đoàn âm thầm siết chặt đội ngũ.' }
+        { label: 'Họp khẩn cùng Chử Triệt & Từ Lệ Na chuẩn bị chiến lực lên DS4', sub: '+2.400 KP, +20 Chử Triệt, +20 Từ Lệ Na, +3 LK', effect: { kp: 2400, npc: { chuche: 20, nana: 20 }, parts: 3 }, result: 'Cả đoàn âm thầm siết chặt đội ngũ.' }
       ]
     },
     {
@@ -2142,7 +2142,7 @@
       ruleHint: 'Mười hai cột ánh sáng đỏ rực là dấu hiệu Cánh Cổng Địa Ngục sắp mở giữa lòng Tịch Thị!',
       text: 'Bạn vừa nhận chức **Đội Trưởng Hộ Vệ Đội 1** ở **Tịch Thị** chưa được bao lâu thì mặt đất rung chuyển! Từng cột trụ của **Thập Tam Cấm Tuyệt Đại Trận** lần lượt biến sang **màu đỏ máu**!',
       choices: [
-        { label: 'Chặn đầu cửa địa ngục bảo toàn lực lượng nòng cốt!', sub: '-10 HP | +5.800 KP, +4 VL Quỷ Dị, +25 Uy Tín', effect: { hp: -10, kp: 5800, anomalyMat: 4, reputation: 25 }, result: 'Hữu Yêu Yêu & Na Na gật đầu công nhận uy danh Đội Trưởng!' },
+        { label: 'Chặn đầu cửa địa ngục bảo toàn lực lượng nòng cốt!', sub: '-10 HP | +5.800 KP, +4 VL Quỷ Dị, +25 Uy Tín', effect: { hp: -10, kp: 5800, anomalyMat: 4, reputation: 25 }, result: 'Hữu Yêu Yêu & Tôn Thiến Thiến (Na Na) gật đầu công nhận uy danh Đội Trưởng!' },
         { label: 'Âm thầm rút đoàn ra ngoài vòng đỏ trước khi sập', sub: '+4.400 KP, +2 VL Quỷ Dị, -12 Tụt Lại', effect: { kp: 4400, anomalyMat: 2, gap: -12 }, result: 'Tránh trọn tâm chấn kinh hoàng nhất!' }
       ]
     },
@@ -2229,12 +2229,12 @@
       title: 'Vân Trung Bí Văn & Kiếm Tiên DS5 Lôi Âm Cảnh',
       cn: '第841-1141章 · 云中与人头尸林',
       ruleHint: 'Kiếm Tiên DS5 · Kiếm Tôn Lôi Âm Cảnh là cây đinh thép chém rách Rừng Thi Đầu Người!',
-      text: 'Giữa bầu trời Vân Trung, sấm rền nổ tung! **Tôn Thiến Thiến & Na Na** chạm tới **Kiếm Tiên DS5 · Kiếm Tôn Lôi Âm Cảnh**.\n\nBên dưới, hàng vạn đầu người treo trên cành khô đồng loạt mở mắt nhìn lên...',
+      text: 'Giữa bầu trời Vân Trung, sấm rền nổ tung! **Tôn Thiến Thiến (Na Na)** chạm tới **Kiếm Tiên DS5 · Kiếm Tôn Lôi Âm Cảnh**.\n\nBên dưới, hàng vạn đầu người treo trên cành khô đồng loạt mở mắt nhìn lên...',
       choices: [
         {
-          label: 'Cùng Na Na dọn sạch lối ra Rừng Thi!',
-          sub: '+3.500 KP, +3 VL Quỷ Dị, +20 Na Na, +12 Thuốc Lá',
-          effect: { kp: 3500, anomalyMat: 3, npc: { nana: 20 }, cigarettes: 12, hp: -10 },
+          label: 'Cùng Tôn Thiến Thiến (Na Na) dọn sạch lối ra Rừng Thi!',
+          sub: '+3.500 KP, +3 VL Quỷ Dị, +20 Tôn Thiến Thiến, +12 Thuốc Lá',
+          effect: { kp: 3500, anomalyMat: 3, npc: { pinkgirl: 20 }, cigarettes: 12, hp: -10 },
           result: 'Vạn kiếm quy tông! Cả khu rừng câm bặt!'
         },
         {
@@ -2547,7 +2547,7 @@
       text: 'Trên ngọn đồi cao nhìn xuống khu an toàn, **vạn ánh đèn** leo lét nối liền nhau như một dải ngân hà nhỏ giữa đêm tối tận thế. Lặng lẽ, yếu ớt… nhưng nhất quyết không chịu tắt.',
       choices: [
         { label: 'Tĩnh tâm châm một điếu thuốc, nạp đầy ý chí!', sub: '+35 Tinh Thần, +30 HP, +10.000 KP, +3 VL Quỷ Dị', effect: { sanity: 35, hp: 30, kp: 10000, anomalyMat: 3 }, result: 'Đôi mắt sắc lạnh trở lại. Sẵn sàng bước xuống Thập Bát Tầng Địa Ngục!' },
-        { label: 'Hòa mình vào dòng người tiếp tế cho cả đoàn', sub: '+30 Uy Tín, +10 Thuốc Lá, +30 Lương Thực, +30 Nước, +20 Chử Triệt & Na Na', effect: { reputation: 30, cigarettes: 10, food: 30, water: 30, npc: { chuche: 20, nana: 20 } }, result: 'Cả đoàn đứng phía sau lưng bạn!' }
+        { label: 'Hòa mình vào dòng người tiếp tế cho cả đoàn', sub: '+30 Uy Tín, +10 Thuốc Lá, +30 Lương Thực, +30 Nước, +20 Chử Triệt & Từ Lệ Na', effect: { reputation: 30, cigarettes: 10, food: 30, water: 30, npc: { chuche: 20, nana: 20 } }, result: 'Cả đoàn đứng phía sau lưng bạn!' }
       ]
     },
     {
@@ -2856,7 +2856,7 @@
       title: 'Săn Bắt Đông Chi Quỷ Thần — Đoạt Mảnh Thần Cách!',
       cn: '续篇 · 围猎冬之诡神',
       ruleHint: 'Mảnh Thần Cách (#00002) giảm 35% KP đột phá Danh Sách 7, 8, 9!',
-      text: 'Đông Chi Quỷ Thần căm thù nhân loại tới tận xương tủy — nó muốn đông cứng cả đồng hồ sống còn!\n\nNhưng nó quên mất một chuyện.\n\n**Trần Dã chưa bao giờ thích bị động chờ chết.**\n\nDùng **Bác Sĩ Hề** làm mồi nhử, **Na Na** và **Giang Nhu** chém đứt hai cánh băng, **Quái Vật Bán Tải** gầm vang đâm nát ngai tuyết! Một khối tinh thể lạnh buốt rực sáng rơi ra giữa không trung:\n\n**【Phát hiện Kỳ Vật #00002: Mảnh Thần Cách!】**',
+      text: 'Đông Chi Quỷ Thần căm thù nhân loại tới tận xương tủy — nó muốn đông cứng cả đồng hồ sống còn!\n\nNhưng nó quên mất một chuyện.\n\n**Trần Dã chưa bao giờ thích bị động chờ chết.**\n\nDùng **Bác Sĩ Hề** làm mồi nhử, **Tôn Thiến Thiến (Na Na)** và **Giang Nhu** chém đứt hai cánh băng, **Quái Vật Bán Tải** gầm vang đâm nát ngai tuyết! Một khối tinh thể lạnh buốt rực sáng rơi ra giữa không trung:\n\n**【Phát hiện Kỳ Vật #00002: Mảnh Thần Cách!】**',
       choices: [
         {
           label: 'Lao thẳng tay chụp lấy Mảnh Thần Cách #00002!',
@@ -2962,7 +2962,7 @@
           result: 'Một tiếng chuông vang rền từ tận cùng hư không! Cả bốn vị Quỷ Thần đồng loạt khựng lại.\nTừ trên chiếc xe từng là một con Nhị Bát gỉ sét… một vị **Tân Thần Danh Sách 9** chậm rãi đứng dậy!'
         },
         {
-          label: 'Liên thủ cùng Kiếm Thần Na Na & Giang Nhu trước khi bước lên Thần Vị!',
+          label: 'Liên thủ cùng Kiếm Thần Tôn Thiến Thiến & Giang Nhu trước khi bước lên Thần Vị!',
           sub: 'Lên ngay DS8 (tối thiểu) + 120.000 KP + 10 VL Quỷ Dị!',
           effect: { advanceToSeq: 8, kp: 120000, anomalyMat: 10, hp: 40, sanity: 40, npc: { nana: 30, jiangrou: 30 } },
           result: 'Bạn nắm chặt lợi thế tối đa — chỉ cần mở sơ đồ **Con Đường Siêu Phàm** để tự tay bấm nút Đăng Thần!'
@@ -3234,7 +3234,7 @@
 
     // --- HUMAN & CONVOY DRAMA ---
     { id: 'human_night_thief', category: 'convoy', minKm: 30, nightOnly: true, title: 'Kẻ Trộm Vật Tư Nửa Đêm', cn: '深夜盗贼', text: 'Một bóng người rón rén định rạch ba lô lúc 2 giờ sáng!', choices: [{ label: 'Nổ nỏ trừng phạt không nương tay!', sub: '-1 Nỏ Tiễn | +750 KP, +3 Thuốc, +1 LK, +10 Tàn Nhẫn', req: { bolts: 1 }, effect: { bolts: -1, kp: 750, cigarettes: 3, parts: 1, ruthlessness: 10, reputation: 5 }, result: 'Cả khu trại im phăng phắc. 【Hạ sát kẻ địch: +750 KP!】' }, { label: 'Đá văng bắt cống nạp vật tư', sub: '+2 Thuốc, +8 Lương Thực, +8 Uy Tín', effect: { cigarettes: 2, food: 8, reputation: 8 }, result: 'Tên trộm run rẩy móc sạch túi.' }, { label: '[#01257 Radio] Bắt thóp cả đồng bọn sau xe!', sub: 'Cần Radio #01257 | +1.200 KP, +4 Thuốc, +2 LK', req: { oddity: 'radio' }, effect: { kp: 1200, cigarettes: 4, parts: 2, reputation: 12 }, result: 'Radio nghe lén tóm trọn cả ổ trộm!' }] },
-    { id: 'human_bandit_ambush', category: 'convoy', minKm: 150, title: 'Nhóm Cướp Chặn Đường Thu Phí', cn: '劫匪路障', text: 'Vài gã cầm gậy sắt chặn ngang hẻm núi: “Đưa 3 bao thuốc hoặc bỏ xe!”', choices: [{ label: 'Tấn công phủ đầu cày KP!', sub: '-2 Nỏ Tiễn | +1.150 KP, +4 Thuốc, +2 LK, +15 Lương Thực', req: { bolts: 2 }, effect: { bolts: -2, hp: -8, kp: 1150, cigarettes: 4, parts: 2, food: 15, ruthlessness: 8 }, result: 'Dọn sạch nhóm cướp trong nửa phút!' }, { label: 'Ném 3 Thuốc Lá rồi chạy thẳng', sub: '-3 Thuốc Lá | An toàn', req: { cigarettes: 3 }, effect: { cigarettes: -3 }, result: 'Giữ nguyên khoảng cách đoàn xe.' }, { label: '[#05172 Bật Lửa] Bật lửa hồng khiến thủ lĩnh đứng hình!', sub: 'Cần Bật Lửa #05172 | +950 KP, +3 Thuốc, +1 LK', req: { oddity: 'lighter' }, effect: { kp: 950, cigarettes: 3, parts: 1, sanity: 6 }, result: 'Bọn cướp nhìn nhau ngơ ngác trước ánh lửa hồng, bạn đạp ga vọt mất!' }, { label: 'Gọi Thiết Sư & Na Na nghiền nát!', sub: 'Cần Na Na/Thiết Sư >= 30 | +700 KP, +3 Thuốc, +10 Uy Tín', reqAny: { npc: { nana: 30, tieshi: 30 } }, effect: { kp: 700, cigarettes: 3, reputation: 10 }, result: 'Cả bọn quỳ rạp van xin!' }, { label: 'Nhấn ga lách mạnh qua khe đá liều mạng vượt chốt', sub: '-14 HP, +8 Tụt Lại | +320 KP', effect: { hp: -14, gap: 8, kp: 320 }, result: 'Ống sắt quẹt rách mạn xe nhưng bạn thoát khỏi hẻm núi!' }] },
+    { id: 'human_bandit_ambush', category: 'convoy', minKm: 150, title: 'Nhóm Cướp Chặn Đường Thu Phí', cn: '劫匪路障', text: 'Vài gã cầm gậy sắt chặn ngang hẻm núi: “Đưa 3 bao thuốc hoặc bỏ xe!”', choices: [{ label: 'Tấn công phủ đầu cày KP!', sub: '-2 Nỏ Tiễn | +1.150 KP, +4 Thuốc, +2 LK, +15 Lương Thực', req: { bolts: 2 }, effect: { bolts: -2, hp: -8, kp: 1150, cigarettes: 4, parts: 2, food: 15, ruthlessness: 8 }, result: 'Dọn sạch nhóm cướp trong nửa phút!' }, { label: 'Ném 3 Thuốc Lá rồi chạy thẳng', sub: '-3 Thuốc Lá | An toàn', req: { cigarettes: 3 }, effect: { cigarettes: -3 }, result: 'Giữ nguyên khoảng cách đoàn xe.' }, { label: '[#05172 Bật Lửa] Bật lửa hồng khiến thủ lĩnh đứng hình!', sub: 'Cần Bật Lửa #05172 | +950 KP, +3 Thuốc, +1 LK', req: { oddity: 'lighter' }, effect: { kp: 950, cigarettes: 3, parts: 1, sanity: 6 }, result: 'Bọn cướp nhìn nhau ngơ ngác trước ánh lửa hồng, bạn đạp ga vọt mất!' }, { label: 'Gọi Thiết Sư & Tôn Thiến Thiến nghiền nát!', sub: 'Cần Tôn Thiến Thiến/Thiết Sư >= 30 | +700 KP, +3 Thuốc, +10 Uy Tín', reqAny: { npc: { pinkgirl: 30, tieshi: 30 } }, effect: { kp: 700, cigarettes: 3, reputation: 10 }, result: 'Cả bọn quỳ rạp van xin!' }, { label: 'Nhấn ga lách mạnh qua khe đá liều mạng vượt chốt', sub: '-14 HP, +8 Tụt Lại | +320 KP', effect: { hp: -14, gap: 8, kp: 320 }, result: 'Ống sắt quẹt rách mạn xe nhưng bạn thoát khỏi hẻm núi!' }] },
     { id: 'human_broken_car', category: 'convoy', minKm: 90, title: 'Xe Trong Đoàn Bị Hỏng', cn: '机械师显身手', text: 'Chiếc SUV chở vật tư chết máy bốc khói: “Trần Dã, xem giúp đi!”', choices: [{ label: 'Giả vờ mày mò rồi dùng Hệ Thống khắc phục', sub: '-8 Thể Lực | +20 Uy Tín, +4 Thuốc, +10 Lương Thực, +10 Chử Triệt', effect: { stamina: -8, reputation: 20, cigarettes: 4, food: 10, npc: { chuche: 10 } }, result: 'Mọi người càng tin bạn là Thợ Cơ Khí thực thụ!' }, { label: 'Lấy cớ hết phụ tùng, chỉ nhận đổi Linh Kiện', sub: '+2 LK, +2 Thuốc, +5 Uy Tín', effect: { parts: 2, cigarettes: 2, reputation: 5 }, result: 'Hốt gọn phụ tùng hiếm!' }] },
     { id: 'human_chuche_ration', category: 'convoy', minKm: 130, title: 'Phân Chia Vật Tư Đoàn Xe', cn: '分配物资', text: 'Chử Triệt mở khoang hậu SUV chia chiến lợi phẩm hôm qua.', choices: [{ label: 'Đòi đúng phần của Thợ Cơ Khí!', sub: '+14 Lương Thực, +12 Nước, +3 Thuốc, +1 LK', effect: { food: 14, water: 12, cigarettes: 3, parts: 1 }, result: 'Chử Triệt gật đầu nể trọng.' }, { label: 'Nhường bớt đồ ăn đổi Uy Tín & Thuốc Lá', sub: '+18 Uy Tín, +5 Thuốc, +10 Chử Triệt', effect: { reputation: 18, cigarettes: 5, npc: { chuche: 10 } }, result: 'Thu về cả thuốc lá giấu kỹ.' }] },
     { id: 'human_straggler_plea', category: 'convoy', minKm: 60, title: 'Người Sống Sót Xin Đi Nhờ', cn: '掉队求救', text: 'Một người đàn ông xe gãy trục nằm cạnh lề đường vẫy tay thảm thiết.', choices: [{ label: 'Kéo lên thùng xe đổi vật tư', sub: '-12 Thể Lực | +3 Thuốc, +1 LK, +15 Uy Tín, +6 Tụt Lại', effect: { stamina: -12, cigarettes: 3, parts: 1, reputation: 15, gap: 6 }, result: 'Ông ta trao toàn bộ đồ nghề để cảm tạ.' }, { label: 'Tàn nhẫn lướt qua — Không tụt lại!', sub: '+8 Tàn Nhẫn, +5 Tinh Thần', effect: { ruthlessness: 8, sanity: 5 }, result: 'Bạn không quay đầu lại.' }] },
@@ -3282,7 +3282,7 @@
     { id: 'convoy_fair_lesson_one', category: 'convoy', minKm: 580, title: 'Bài Học Đầu Tiên Của Đoàn Công Bằng', cn: '第637章 · 公平车队的第一课', text: 'Ở đoàn xe Công Bằng, công bằng nghĩa là: **có đóng góp mới có phần ăn, kẻ yếu tự biết giữ mồm.**', choices: [{ label: 'Góp 1 Linh Kiện lấy danh tiếng & đặc quyền', sub: '-1 LK | +25 Uy Tín, +15 Chử Triệt, +6 Thuốc Lá', req: { parts: 1 }, effect: { parts: -1, reputation: 25, npc: { chuche: 15 }, cigarettes: 6 }, result: 'Từ nay đi đâu cũng được ưu tiên!' }, { label: 'Mặc kệ lý thuyết, chỉ giữ đồ cho riêng mình', sub: '+1.000 KP, +10 Tàn Nhẫn', effect: { kp: 1000, ruthlessness: 10 }, result: 'Sức mạnh mới là công bằng thực sự.' }] },
     { id: 'convoy_eavesdrop_squad', category: 'convoy', minKm: 750, title: 'Biệt Đội Nghe Lén Nửa Đêm', cn: '第1044章 · 偷听小分队', text: 'Vài kẻ tò mò lén nấp sau lùm cây nghe ngóng chuyện mật của lãnh đạo các đoàn xe lớn!', choices: [{ label: 'Tham gia nghe lén bắt tin mật kiếm lời', sub: '+1.600 KP, +4 Thuốc Lá, +10 Tinh Thần', effect: { kp: 1600, cigarettes: 4, sanity: 10 }, result: 'Biết trước giá vật tư ngày mai để ăn chênh lệch!' }, { label: '[Radio #01257 / Nhiếp Ảnh / Linh Năng] Tóm trọn bằng chứng gốc!', sub: 'Cần Radio #01257, Nhiếp Ảnh hoặc Linh Năng | +2.800 KP, +6 Thuốc, +2 VL', reqAny: { oddity: ['radio'], pathway: ['photographer', 'psychic'] }, effect: { kp: 2800, cigarettes: 6, anomalyMat: 2, reputation: 15 }, result: 'Không một bí mật nào thoát nổi tai mắt!' }] },
     { id: 'convoy_xiaoyu_awakening', category: 'convoy', minKm: 1920, title: 'Tiểu Ngư Nhi Thức Tỉnh Siêu Phàm!', cn: '第1585章 · 小鱼儿觉醒', text: 'Cô bé **Tiểu Ngư Nhi** hay khóc nhè trong đoàn cuối cùng cũng nhận được ống dược tề Siêu Phàm và thức tỉnh thành công!', choices: [{ label: 'Gửi tặng 2 Thuốc Lá chúc mừng & tạo thiện duyên', sub: '-2 Thuốc Lá | +25 Uy Tín, +20 Tinh Thần, +4.000 KP', req: { cigarettes: 2 }, effect: { cigarettes: -2, reputation: 25, sanity: 20, kp: 4000 }, result: 'Hạt giống mới nảy mầm giữa tận thế!' }, { label: 'Chỉ gật đầu nhìn từ xa rồi lo chuẩn bị xe', sub: '+2.600 KP, +15 Tinh Thần', effect: { kp: 2600, sanity: 15 }, result: 'Con đường phía trước vẫn còn rất dài.' }] },
-    { id: 'convoy_four_factions', category: 'convoy', minKm: 2350, title: 'Tứ Đại Trận Doanh Đối Đầu', cn: '第1661章 · 四大阵营', text: 'Trước cơn triều tịch lớn, **Tứ Đại Trận Doanh** tranh giành tài nguyên gay gắt bên ngoài Thành Phố Cơ Giới.', choices: [{ label: 'Đứng giữa bán vật tư cho cả hai phe ăn dày!', sub: '+7.500 KP, +4 VL Quỷ Dị, +10 Thuốc Lá', effect: { kp: 7500, anomalyMat: 4, cigarettes: 10 }, result: 'Đánh nhau cứ đánh, tiền vào túi ta trước!' }, { label: 'Ngả về phía Chử Triệt giữ ổn định liên minh', sub: '+5.500 KP, +30 Uy Tín, +25 Chử Triệt & Na Na', effect: { kp: 5500, reputation: 30, npc: { chuche: 25, nana: 25 } }, result: 'Mặt trận thống nhất vững chắc hơn bao giờ hết!' }] },
+    { id: 'convoy_four_factions', category: 'convoy', minKm: 2350, title: 'Tứ Đại Trận Doanh Đối Đầu', cn: '第1661章 · 四大阵营', text: 'Trước cơn triều tịch lớn, **Tứ Đại Trận Doanh** tranh giành tài nguyên gay gắt bên ngoài Thành Phố Cơ Giới.', choices: [{ label: 'Đứng giữa bán vật tư cho cả hai phe ăn dày!', sub: '+7.500 KP, +4 VL Quỷ Dị, +10 Thuốc Lá', effect: { kp: 7500, anomalyMat: 4, cigarettes: 10 }, result: 'Đánh nhau cứ đánh, tiền vào túi ta trước!' }, { label: 'Ngả về phía Chử Triệt giữ ổn định liên minh', sub: '+5.500 KP, +30 Uy Tín, +25 Chử Triệt & Từ Lệ Na', effect: { kp: 5500, reputation: 30, npc: { chuche: 25, nana: 25 } }, result: 'Mặt trận thống nhất vững chắc hơn bao giờ hết!' }] },
     // === 3 NEW CH.1787 RANDOM EVENTS ===
     { id: 'anom_leaf_giant', category: 'anomaly', minKm: 2860, title: 'Lạc Diệp Cự Nhân Phủ Đầy Hương Xuyên', cn: '第1787章 · 落叶巨人', ruleHint: 'Lá vàng rơi xuống chạm vào người sẽ phủ sương lạnh lên tận tâm trí!', text: 'Hàng vạn chiếc lá vàng khô cuộn lại thành một **Lạc Diệp Cự Nhân** đang lớn nhanh như thổi, từng bước rầm rập tiến thẳng tới boong **Thành Phố Cơ Giới**!', choices: [{ label: 'Thiêu cháy lõi lá khô bằng toàn bộ hỏa lực!', sub: '-4 Thuốc Lá | +16.000 KP, +4 VL Quỷ Dị, +15 Tinh Thần', req: { cigarettes: 4 }, effect: { cigarettes: -4, kp: 16000, anomalyMat: 4, sanity: 15 }, result: 'Cột lửa vàng bùng lên quét tan mùa thu quỷ dị!' }, { label: 'Tránh trực diện, cắt lẻ từng đợt lá rụng cày KP', sub: '+12.500 KP, +3 VL Quỷ Dị, -8 HP', effect: { kp: 12500, anomalyMat: 3, hp: -8 }, result: 'Kìm chân thành công gã khổng lồ ngoài vòng phòng vệ!' }] },
     { id: 'anom_peeking_bald_giant', category: 'anomaly', minKm: 2900, title: 'Gã Đầu Hói Khổng Lồ Nhìn Trộm Sau Cao Ốc', cn: '第1787章 · 偷窥秃顶巨人', ruleHint: 'Nó to bằng tòa nhà tám tầng nhưng lại nhát như đứa trẻ — đừng chạm ánh mắt quá lâu!', text: 'Một bàn tay khô quắt bám lấy tòa nhà bảy tám tầng, rồi **một nửa cái đầu hói khổng lồ** với đôi mắt to cỡ chiếc ô tô lén lút thò ra nhìn chằm chằm về phía bạn!', choices: [{ label: 'Trừng mắt lại dọa nó rụt đầu trốn biệt!', sub: '+14.500 KP, +4 VL Quỷ Dị, +10 Tàn Nhẫn', effect: { kp: 14500, anomalyMat: 4, ruthlessness: 10, sanity: -6 }, result: 'Gã khổng lồ giật bắn mình rụt vội lại sau tòa nhà!' }, { label: 'Thu gọn khí tức chuyển hướng sang mặt trận Đông', sub: '+10.500 KP, +18 Tinh Thần, -10 Tụt Lại', effect: { kp: 10500, sanity: 18, gap: -10 }, result: 'Tạm tránh một đòn đánh úp kinh người.' }] },
@@ -3308,7 +3308,7 @@
     { id: 'anom_prison_labyrinth_1340', category: 'anomaly', minKm: 1860, title: 'Mê Cung Cấm Bay & Khóc Đường', cn: '第1327 & 1340-1348章 · 哭塘与迷宫', ruleHint: 'Bay cao hơn một mét là bị áp lực vô hình nghiền xuống đất — chỉ có đi bộ phá cửa!', text: 'Trước mặt là bức tường **Mê Cung** khổng lồ bên cạnh mặt nước **Khóc Đường** rỉ rả tiếng khóc. Mọi ý định bay vượt qua đều thất bại thảm hại!', choices: [{ label: 'Bám sát ký hiệu dẫn đường của Chử Triệt lần ra cửa số 1', sub: '+5.200 KP, +3 VL Quỷ Dị, +14 Tinh Thần', effect: { kp: 5200, anomalyMat: 3, sanity: 14 }, result: 'Cuối cùng cũng nhìn thấy khoảng trời ngoài mê cung!' }, { label: 'Càn quét thẳng góc tối nhặt chiến lợi phẩm rơi vãi', sub: '-12 HP | +7.200 KP, +4 VL Quỷ Dị, +2 LK', effect: { hp: -12, kp: 7200, anomalyMat: 4, parts: 2 }, result: 'Thu hoạch cực đậm giữa tường đá!' }] },
     { id: 'convoy_impeach_chuche_1528', category: 'convoy', minKm: 2180, title: 'Bãi Miễn Đội Trưởng Chử Triệt!', cn: '第1528-1530章 · 罢免褚队长', text: 'Một sự cố tình báo khiến cả lều họp nóng bừng! Bạn đập bàn tuyên bố: *“Đề nghị bãi miễn chức đội trưởng của Chử Triệt — từ nay chỉ lo dẫn đường thôi!”* Chử Triệt mặt đỏ bừng nghiến răng ken két!', choices: [{ label: 'Mặt dày nhận chức cho vui rồi trả lại sau bữa nhậu', sub: '+6.800 KP, +25 Uy Tín, +12 Tinh Thần', effect: { kp: 6800, reputation: 25, sanity: 12 }, result: 'Tất nhiên ai cũng biết cuối cùng việc khó vẫn Chử đội gánh!' }, { label: 'Dịu giọng chia lại phần thưởng giữ hòa khí đoàn xe', sub: '+5.400 KP, +25 Chử Triệt, +6 Thuốc Lá', effect: { kp: 5400, npc: { chuche: 25 }, cigarettes: 6 }, result: 'Chử Triệt hừ nhẹ một tiếng nhưng ánh mắt dịu lại.' }] },
     { id: 'scav_ghost_infant_camera_1570', category: 'scavenge', minKm: 2300, title: 'Quỷ Anh Chiếu Tương Cơ — Sa Bàn Toàn Ảnh!', cn: '第1560 & 1570章 · 鬼婴照相机', text: 'Bạn phát hiện một thiết bị **Siêu Phàm khoa kỹ** mới của Viện Nghiên Cứu (**Quỷ Mục Chiếu U Nghi**) có thể phóng chiếu bản đồ quỷ dị dạng **sa bàn 3D**!', choices: [{ label: 'Quét trọn lộ trình phía trước kéo sát đoàn xe', sub: '+7.500 KP, +3 VL Quỷ Dị, -12 Tụt Lại, +14 Tinh Thần', effect: { kp: 7500, anomalyMat: 3, gap: -12, sanity: 14 }, result: 'Mọi ổ quỷ ẩn nấp đều hiện rõ như ban ngày trên sa bàn!' }, { label: 'Tháo lõi cảm biến hiếm về nâng cấp xe', sub: '+8.200 KP, +3 LK, +40 Điện', effect: { kp: 8200, parts: 3, power: 40 }, result: 'Nguồn linh kiện cao cấp vô giá!' }] },
-    { id: 'anom_ghost_wail_cannon_1600', category: 'anomaly', minKm: 2460, title: 'Pháo Quỷ Khóc & U Linh Đội Mũ', cn: '第1600-1607章 · 诡哭炮与帽子幽灵', ruleHint: 'Đợt Triều Tịch đầu tiên tràn tới như sóng biển — từng con chồng lên nhau không có điểm dừng!', text: 'Khẩu **Pháo Quỷ Khóc** gầm lên rung chuyển mặt đất giữa làn sóng quái vật chồng chất! Phía trên, **U Linh Đội Mũ** lướt qua tìm con mồi sơ hở!', choices: [{ label: 'Hòa cùng dàn hỏa lực dọn sạch đợt sóng đầu tiên!', sub: '-12 HP | +11.500 KP, +4 VL Quỷ Dị', effect: { hp: -12, kp: 11500, anomalyMat: 4 }, result: 'Tuyến phòng thủ đứng vững giữa biển quái!' }, { label: 'Nép sát vòng bảo hộ của Tiểu Lộc & Tiểu Ngư Nhi', sub: '+8.400 KP, +3 VL Quỷ Dị, +16 Tinh Thần', effect: { kp: 8400, anomalyMat: 3, sanity: 16 }, result: 'Giữ trọn sức lực cho trận đánh Quỷ Thần kế tiếp!' }] },
+    { id: 'anom_ghost_wail_cannon_1600', category: 'anomaly', minKm: 2460, title: 'Pháo Quỷ Khóc & U Linh Đội Mũ', cn: '第1600-1607章 · 诡哭炮与帽子幽灵', ruleHint: 'Đợt Triều Tịch đầu tiên tràn tới như sóng biển — từng con chồng lên nhau không có điểm dừng!', text: 'Khẩu **Pháo Quỷ Khóc** gầm lên rung chuyển mặt đất giữa làn sóng quái vật chồng chất! Phía trên, **U Linh Đội Mũ** lướt qua tìm con mồi sơ hở!', choices: [{ label: 'Hòa cùng dàn hỏa lực dọn sạch đợt sóng đầu tiên!', sub: '-12 HP | +11.500 KP, +4 VL Quỷ Dị', effect: { hp: -12, kp: 11500, anomalyMat: 4 }, result: 'Tuyến phòng thủ đứng vững giữa biển quái!' }, { label: 'Nép sát vòng bảo hộ của Hạ Lộc (Tiểu Lộc) & Tiểu Ngư Nhi', sub: '+8.400 KP, +3 VL Quỷ Dị, +16 Tinh Thần', effect: { kp: 8400, anomalyMat: 3, sanity: 16 }, result: 'Giữ trọn sức lực cho trận đánh Quỷ Thần kế tiếp!' }] },
     // === 7 FINAL V5.4 SIDE-ARC RANDOM EVENTS (43/43 ARCS · 18/18 BANDS) ===
     { id: 'convoy_fox_steals_sheep_540', category: 'convoy', minKm: 1080, title: 'Hồ Ly Trộm Cừu — Gặp Đoàn Xe Mục Dương Nhân', cn: '第540-545章 · 牧羊人与谁偷了我的羊', text: '**Đoàn Xe Mục Dương Nhân** gầm rú náo loạn cả khu trại: *“Con hồ ly ranh mãnh nào lại lẻn vào trộm cừu của tao rồi?!”*', choices: [{ label: 'Chủ động trả manh mối kiếm chút phần thưởng & Uy Tín', sub: '+2.200 KP, +18 Lương Thực, +18 Uy Tín', effect: { kp: 2200, food: 18, reputation: 18 }, result: 'Lão chăn cừu hào phóng ném hẳn nửa bao đồ ăn!' }, { label: 'Cười thầm lách qua ăn ké một bữa thịt cừu nướng', sub: '+16 HP, +16 Tinh Thần, +1.800 KP', effect: { hp: 16, sanity: 16, kp: 1800 }, result: 'No nê ấm bụng giữa thảo nguyên xám!' }] },
     { id: 'convoy_liquid_armor_560', category: 'convoy', minKm: 1100, title: 'Dịch Giáp, Tiền Đồng Trầm Mặc & Thương Nhân Đen Chử Triệt', cn: '第560-567章 · 液甲 · 沉默金币与黑心褚澈', text: 'Gã thương nhân đen **Chử Triệt** bày ra ống **Dịch Giáp** bóng loáng và túi **Tiền Đồng Trầm Mặc**, miệng cười hiền như Bồ Tát nhưng giá chát như cắt cổ!', choices: [{ label: 'Đổi sòng phẳng bằng 2 Thuốc Lá kiếm lời to', sub: '-2 Thuốc Lá | +3.400 KP, +2 VL Quỷ Dị, +15 Chử Triệt', req: { cigarettes: 2 }, effect: { cigarettes: -2, kp: 3400, anomalyMat: 2, npc: { chuche: 15 } }, result: 'Hai con cáo già bắt tay cười ha hả!' }, { label: 'Lắc đầu chỉ học mót công thức chế giáp rồi đi', sub: '+2.400 KP, +2 LK, +10 Tinh Thần', effect: { kp: 2400, parts: 2, sanity: 10 }, result: 'Lần sau tự mình chế đỡ tốn đồng nào!' }] },
@@ -3329,25 +3329,25 @@
     },
     {
       id: 'light', name: 'Đoàn Xe Quang Minh', cn: '光明车队', icon: '☀️', color: '#fbbf24', weight: 11,
-      leader: 'Lưu Bình', doctrine: 'Kỷ luật thép, trật tự sáng rõ giữa màn đêm.',
+      leader: 'Trương Trọng Sơn (Lĩnh Lộ Giả DS4)', doctrine: 'Kỷ luật thép, trật tự sáng rõ giữa màn đêm.',
       bonusText: '+12% KP, tốc độ đoàn +5%, +1 Thuốc Men khởi đầu',
       bonuses: { kpBonus: 0.12, convoySpeedBonus: 0.05 }, startDelta: { meds: 1 }
     },
     {
       id: 'shepherd', name: 'Đoàn Xe Mục Dương Nhân', cn: '牧羊人车队', icon: '🐑', color: '#34d399', weight: 10,
-      leader: 'Mục Dương Nhân', doctrine: 'Chăn dắt đoàn người đi xuyên sương mù không để rơi một ai.',
+      leader: 'Dương Hãn (Lĩnh Lộ Giả DS3)', doctrine: 'Chăn dắt đoàn người đi xuyên sương mù không để rơi một ai.',
       bonusText: 'Giảm 18% Tụt Lại, giảm 12% mất Tinh Thần',
       bonuses: { gapResist: 0.18, sanityResist: 0.12 }, startDelta: {}
     },
     {
       id: 'happy_family', name: 'Đoàn Xe Hạnh Phúc Nhất Gia Nhân', cn: '幸福一家人车队', icon: '🏡', color: '#f472b6', weight: 9,
-      leader: 'Gia Tộc Trưởng', doctrine: 'Lấy tình thân làm lá chắn chống lại điên loạn.',
+      leader: 'Triệu Đại Ma (cùng Lâm Thanh Ca)', doctrine: 'Lấy tình thân làm lá chắn chống lại điên loạn.',
       bonusText: 'Giảm 15% mất Tinh Thần, +6 Lương Thực & +6 Nước khởi đầu',
       bonuses: { sanityResist: 0.15 }, startDelta: { food: 6, water: 6 }
     },
     {
       id: 'skull', name: 'Đoàn Xe Khô Lâu', cn: '骷髅车队', icon: '💀', color: '#ef4444', weight: 9,
-      leader: 'Đầu Lĩnh Khô Lâu', doctrine: 'Máu đổi máu, sát phạt quyết đoán không chớp mắt.',
+      leader: 'Nhất Hào · Khô Lâu (Thợ Săn DS3)', doctrine: 'Máu đổi máu, sát phạt quyết đoán không chớp mắt.',
       bonusText: '+18% KP, +4 Nỏ Tiễn & +15 Tàn Nhẫn khởi đầu',
       bonuses: { kpBonus: 0.18 }, startDelta: { bolts: 4, ruthlessness: 15 }
     },
@@ -3377,13 +3377,13 @@
     },
     {
       id: 'wolf_pack', name: 'Đoàn Xe Lang Quần', cn: '狼群车队', icon: '🐺', color: '#94a3b8', weight: 6,
-      leader: 'Lang Vương', doctrine: 'Săn bầy, tốc độ cao, đánh nhanh rút gọn.',
+      leader: 'Hữu Hổ (Quyền Sư DS4 · Lang Quần)', doctrine: 'Săn bầy, tốc độ cao, đánh nhanh rút gọn.',
       bonusText: '+8% tốc độ xe, +15% sưu tầm, tốc độ đoàn +6%',
       bonuses: { speedBonus: 0.08, scavengeBonus: 0.15, convoySpeedBonus: 0.06 }, startDelta: {}
     },
     {
       id: 'brave', name: 'Đoàn Xe Dũng Giả', cn: '勇者车队', icon: '⚔️', color: '#38bdf8', weight: 4,
-      leader: 'Dũng Giả Tiên Phong', doctrine: 'Dám lao thẳng vào chỗ người khác quay đầu chạy.',
+      leader: 'Lý Tại Hoán', doctrine: 'Dám lao thẳng vào chỗ người khác quay đầu chạy.',
       bonusText: '+16% KP, +200 KP & +3 Nỏ Tiễn khởi đầu',
       bonuses: { kpBonus: 0.16 }, startDelta: { kp: 200, bolts: 3 }
     },

@@ -91,7 +91,7 @@ assert.strictEqual(Data.PATHWAY_BRANCHES.bloodmoon.tiers[2].shortName, 'Vụ Ch�
 assert.strictEqual(Data.PATHWAY_BRANCHES.bloodmoon.tiers[3].shortName, 'Phi Chú');
 assert.strictEqual(Data.PATHWAY_BRANCHES.bloodmoon.tiers[4].shortName, 'Khủng Cụ');
 assert.strictEqual(Data.PATHWAY_BRANCHES.mist.tiers[3].shortName, 'Mê Vụ Chi Chủ');
-assert.ok(Data.WORLD_PATHWAYS.some(p => p.steps.includes('Tí Hộ Đại Quan') && p.steps.includes('Phá Cục Giả')));
+assert.ok(Data.WORLD_PATHWAYS.some(p => p.steps.includes('Tị Hộ Đại Quan') && p.steps.includes('Phá Cục Giả')));
 assert.ok(Data.WORLD_PATHWAYS.some(p => p.steps.includes('Khai Phong Cảnh') && p.steps.includes('Ngưng Cương · Tông')));
 assert.ok(Data.WORLD_PATHWAYS.some(p => p.steps.includes('Huyết Nhục Học Đồ') && p.steps.includes('Song Lô Cự Nhân')));
 
@@ -537,4 +537,47 @@ console.log('14) Testing v5.1 event pacing & anti-spam cooldowns...');
   }
 }
 
-console.log('ALL TESTS PASSED! (v5.4: 173 events · 43/43 arcs · 18/18 bands, 13 convoys, 22 oddities & variants, 15 zones, 46 pathways DS1-9, anti-spam pacing verified)');
+console.log('15) Testing v5.6 canonical names, lore fidelity & rich-text formatting...');
+{
+  const dataSrcRaw = fs.readFileSync(path.join(__dirname, '..', 'js', 'data.js'), 'utf8');
+  for (const banned of ['Tí Hộ', 'Mài Đao Nhân', 'Ngụy Bất Đồng', 'Hùng Bãi', 'Đua Thí', 'Mạt Tịch Thập Tam', 'Tôn Thiến Thiến & Na Na']) {
+    assert.ok(!dataSrcRaw.includes(banned), `Found outdated/incorrect term in data.js: ${banned}`);
+  }
+
+  const nanaNpc = Data.CONVOY_NPCS.find(n => n.id === 'nana');
+  const pinkNpc = Data.CONVOY_NPCS.find(n => n.id === 'pinkgirl');
+  assert.strictEqual(nanaNpc.name, 'Từ Lệ Na');
+  assert.ok(nanaNpc.role.includes('Cộng Sinh'));
+  assert.ok(pinkNpc.name.includes('Tôn Thiến Thiến') && pinkNpc.name.includes('Na Na'));
+  assert.ok(pinkNpc.role.includes('Kiếm Tiên'));
+
+  assert.ok(Data.getConvoyById('light').leader.includes('Trương Trọng Sơn'));
+  assert.ok(Data.getConvoyById('shepherd').leader.includes('Dương Hãn'));
+  assert.ok(Data.getConvoyById('happy_family').leader.includes('Triệu Đại Ma'));
+  assert.ok(Data.getConvoyById('brave').leader.includes('Lý Tại Hoán'));
+
+  const pwChecks = [
+    ['mechanic', 'Hạ Bác'],
+    ['alchemist', 'Vi Bất Đồng'],
+    ['array_master', 'Tra Ô'],
+    ['elemental', 'Tiểu Thập Tam'],
+    ['fiend', 'Cao Cửu'],
+    ['magician', 'Lư Kiệt'],
+    ['dream', 'An Mộng'],
+    ['demon', 'Hữu Manh Manh'],
+    ['invoke_god', 'Viên Thập Nhị'],
+    ['titan', 'Hùng Bảo Xuân']
+  ];
+  for (const [id, expected] of pwChecks) {
+    assert.ok(Data.getPathwayById(id).owner.includes(expected), `Pathway ${id} owner missing ${expected}`);
+  }
+  assert.ok(Data.getPathwayById('guide').steps.includes('Tị Hộ Đại Quan'));
+
+  const uiSrcRaw = fs.readFileSync(path.join(__dirname, '..', 'js', 'ui.js'), 'utf8');
+  assert.ok(uiSrcRaw.includes('function formatRichText('), 'ui.js missing formatRichText');
+  for (const target of ["$('evText').innerHTML = formatRichText", 'hintEl.innerHTML = formatRichText', "$('outcomeText').innerHTML = formatRichText", "$('radioText').innerHTML = formatRichText", 'formatRichText(entry.text)']) {
+    assert.ok(uiSrcRaw.includes(target), `ui.js missing rich text render: ${target}`);
+  }
+}
+
+console.log('ALL TESTS PASSED! (v5.6: 173 events · 43/43 arcs · 18/18 bands, 13 convoys, 22 oddities & variants, 15 zones, 46 pathways DS1-9, anti-spam pacing, rich-text & canonical lore verified)');

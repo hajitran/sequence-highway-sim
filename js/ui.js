@@ -163,7 +163,7 @@
       upPill.classList.add('hidden');
     }
 
-    $('radioText').textContent = state.radioLine || Data.RADIO_LINES[0];
+    $('radioText').innerHTML = formatRichText(state.radioLine || Data.RADIO_LINES[0]);
 
     $('btnPause').classList.toggle('active', state.paused);
     $('btnSpeed1').classList.toggle('active', !state.paused && state.speedMult === 1);
@@ -350,7 +350,7 @@
     });
     const feed = $('logFeed');
     feed.innerHTML = filtered.length
-      ? filtered.map(entry => `<div class="log-item ${entry.type}">${escapeHtml(entry.text)}</div>`).join('')
+      ? filtered.map(entry => `<div class="log-item ${entry.type}">${formatRichText(entry.text)}</div>`).join('')
       : `<div class="muted" style="padding:12px">Chưa có dòng nhật ký nào trong bộ lọc này.</div>`;
   }
 
@@ -1032,11 +1032,11 @@
     $('evTitle').textContent = (isCustomPw && ev.id === 'story_sequence_awakening')
       ? `Dược Tề Siêu Phàm — ${pw.icon} ${pw.name}`
       : ((isCustomPw && ev.id === 'story_branch_choice') ? `Thôn Thần Tượng — Lĩnh Ngộ ${pw.name}` : adapt(ev.title));
-    $('evText').textContent = (isCustomPw && ev.id === 'story_sequence_awakening')
+    $('evText').innerHTML = formatRichText((isCustomPw && ev.id === 'story_sequence_awakening')
       ? `Lọ dược tề tỏa sáng đúng với thiên phú của bạn: ${pw.icon} ${pw.name} (${Data.PATHWAY_RARITIES[pw.rarity].label} · ${pw.weight}%). ${pw.desc}`
       : ((isCustomPw && ev.id === 'story_branch_choice')
         ? `Thôn Trưởng Đầu To kinh ngạc nhìn ánh sáng của ${pw.icon} ${pw.name}. Ông trao lại tinh hoa thần tượng giúp bạn thăng tiến trên con đường riêng của mình!`
-        : adapt(ev.text));
+        : adapt(ev.text)));
 
     const hintEl = $('evRuleHint');
     if (ev.ruleHint) {
@@ -1050,7 +1050,7 @@
       } else {
         hintText = adapt(hintText);
       }
-      hintEl.textContent = prefix + hintText;
+      hintEl.innerHTML = formatRichText(prefix + hintText);
     } else {
       hintEl.classList.add('hidden');
     }
@@ -1090,7 +1090,7 @@
         if (res.category === 'anomaly') Audio.playCombatHit();
         else Audio.playSystemChime();
 
-        $('outcomeText').textContent = res.result;
+        $('outcomeText').innerHTML = formatRichText(res.result);
         $('outcomeModal').classList.remove('hidden');
         renderAll();
       };
@@ -1161,6 +1161,12 @@
     return String(str || '').replace(/[&<>"']/g, s => ({
       '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
     }[s]));
+  }
+
+  function formatRichText(str) {
+    return escapeHtml(str)
+      .replace(/\*\*([^*\n]+)\*\*/g, '<strong>$1</strong>')
+      .replace(/\*([^*\n]+)\*/g, '<em>$1</em>');
   }
 
   function handleShortcut(e) {
