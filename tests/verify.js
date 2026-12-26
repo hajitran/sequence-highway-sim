@@ -35,15 +35,15 @@ const missingIds = idRefs.filter(id => !dynamicIds.has(id) && !htmlSrc.includes(
 assert.deepStrictEqual(missingIds, [], `Missing DOM IDs in index.html: ${missingIds.join(', ')}`);
 console.log(`   DOM ID parity OK (${idRefs.length} refs checked)`);
 
-console.log('1) Testing counts: 4500km, 15 zones, 22 oddities, 70 story, 93 random (163 events)...');
+console.log('1) Testing counts: 4500km, 15 zones, 22 oddities, 73 story, 100 random (173 events)...');
 assert.strictEqual(Data.GOAL_KM, 4500);
 assert.strictEqual(Data.ZONES.length, 15);
 assert.strictEqual(Data.ODDITIES.length, 22);
-assert.strictEqual(Data.STORY_EVENTS.length, 70);
-assert.strictEqual(Data.RANDOM_EVENTS.length, 93);
+assert.strictEqual(Data.STORY_EVENTS.length, 73);
+assert.strictEqual(Data.RANDOM_EVENTS.length, 100);
 assert.ok(Data.STORY_EVENTS.some(e => e.id === 'story_my_script_1787'), 'Ch.1787 climax event must exist');
-for (const keyId of ['story_sky_colosseum_880', 'story_chenye_death_fear_738', 'story_white_sedan_1500', 'story_sky_burning_madness_1646']) {
-  assert.ok(Data.STORY_EVENTS.some(e => e.id === keyId), `Missing v5.3 story event: ${keyId}`);
+for (const keyId of ['story_sky_colosseum_880', 'story_chenye_death_fear_738', 'story_white_sedan_1500', 'story_sky_burning_madness_1646', 'story_sword_tribulation_nana_528', 'story_hundred_ghost_study_795', 'story_human_spark_1185']) {
+  assert.ok(Data.STORY_EVENTS.some(e => e.id === keyId), `Missing story event: ${keyId}`);
 }
 assert.strictEqual(Object.keys(Data.PATHWAY_BRANCHES).length, 3);
 assert.strictEqual(Data.WORLD_PATHWAYS.length, 4);
@@ -188,7 +188,7 @@ console.log('5) Testing lore linkages (branch story, Zengwu sacrifice, ally perk
   }
 }
 
-console.log('6) Exhaustive test across ALL 70 story + 93 random = 163 events...');
+console.log('6) Exhaustive test across ALL 73 story + 100 random = 173 events...');
 const allEvents = [...Data.STORY_EVENTS, ...Data.RANDOM_EVENTS];
 for (const ev of allEvents) {
   ev.choices.forEach((choice, idx) => {
@@ -537,4 +537,4 @@ console.log('14) Testing v5.1 event pacing & anti-spam cooldowns...');
   }
 }
 
-console.log('ALL TESTS PASSED! (v5.3: 163 events incl. Ch.1787, 13 convoys, 22 oddities & variants, 15 zones, 46 pathways DS1-9, anti-spam pacing verified)');
+console.log('ALL TESTS PASSED! (v5.4: 173 events · 43/43 arcs · 18/18 bands, 13 convoys, 22 oddities & variants, 15 zones, 46 pathways DS1-9, anti-spam pacing verified)');

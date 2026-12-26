@@ -2028,6 +2028,19 @@
       ]
     },
     {
+      id: 'story_sword_tribulation_nana_528',
+      category: 'story',
+      trigger: { km: 1115 },
+      title: 'Kiếm Tiên Thiên Kiếp & Bí Mật Của Từ Lệ Na',
+      cn: '第528-531章 · 剑仙天劫与徐丽娜三十岁',
+      ruleHint: 'Dưới cơn lôi kiếp Kiếm Tiên, cô gái ít nói ấy khẽ mỉm cười: “Ta chỉ sống được đến ba mươi tuổi thôi...”',
+      text: 'Sấm đỏ giáng ầm ầm xuống đỉnh núi! **Từ Lệ Na (Na Na)** vung kiếm đón **Kiếm Tiên Thiên Kiếp**, mái tóc bay rối trong gió lạnh.\n\nSau trận chiến, cô ngồi lặng bên vệ đường khẽ nói câu khiến cả đoàn chùng xuống: *“Đừng ghen tị với ta... ta chỉ sống được tới ba mươi tuổi thôi.”*',
+      choices: [
+        { label: 'Châm 1 điếu thuốc ngồi cạnh hứa cùng tìm cách phá giới hạn!', sub: '+3.400 KP, +25 Na Na, +18 Tinh Thần, +2 VL Quỷ Dị', effect: { kp: 3400, npc: { nana: 25 }, sanity: 18, anomalyMat: 2 }, result: 'Đôi mắt Từ Lệ Na khẽ sáng lên giữa ánh chiều xám.' },
+        { label: 'Hợp lực thu tàn dư Thiên Kiếp bồi bổ kiếm đạo & cơ giáp', sub: '+3.800 KP, +3 VL Quỷ Dị, +2 LK, +15 Na Na', effect: { kp: 3800, anomalyMat: 3, parts: 2, npc: { nana: 15 } }, result: 'Mỗi tia sét còn sót đều đáng giá hơn vàng ròng!' }
+      ]
+    },
+    {
       id: 'story_multihead_room_8723',
       category: 'story',
       trigger: { km: 1150 },
@@ -2131,6 +2144,19 @@
       choices: [
         { label: 'Chặn đầu cửa địa ngục bảo toàn lực lượng nòng cốt!', sub: '-10 HP | +5.800 KP, +4 VL Quỷ Dị, +25 Uy Tín', effect: { hp: -10, kp: 5800, anomalyMat: 4, reputation: 25 }, result: 'Hữu Yêu Yêu & Na Na gật đầu công nhận uy danh Đội Trưởng!' },
         { label: 'Âm thầm rút đoàn ra ngoài vòng đỏ trước khi sập', sub: '+4.400 KP, +2 VL Quỷ Dị, -12 Tụt Lại', effect: { kp: 4400, anomalyMat: 2, gap: -12 }, result: 'Tránh trọn tâm chấn kinh hoàng nhất!' }
+      ]
+    },
+    {
+      id: 'story_hundred_ghost_study_795',
+      category: 'story',
+      trigger: { km: 1390 },
+      title: 'Thư Phòng Bách Quỷ, Vợ Giả Của Vạn Siêu & Đại Thanh Tra',
+      cn: '第795-827章 · 百鬼书房 · 万超假老婆与大清查',
+      ruleHint: '“Vạn Siêu, mày lấy vợ từ bao giờ thế?” — Khi ký ức bị bóp méo, ngay cả người nằm cạnh giường cũng không phải người!',
+      text: 'Ánh đèn mờ trong **Thư Phòng Bách Quỷ** chiếu lên xấp hồ sơ mật. Cùng đêm đó, **Vạn Siêu** bỗng có thêm một người “vợ” xa lạ mỉm cười trước cửa — cả **Tịch Thị** lập tức bước vào đợt **Đại Thanh Tra** đẫm máu!',
+      choices: [
+        { label: 'Bắt tay Hoàng Giác & Chử Triệt lùng sạch kẻ giả mạo!', sub: '+6.200 KP, +4 VL Quỷ Dị, +25 Uy Tín, +15 Chử Triệt', effect: { kp: 6200, anomalyMat: 4, reputation: 25, npc: { chuche: 15 } }, result: 'Kẻ trộm ký ức lộ nguyên hình trước đèn pha!' },
+        { label: 'Đọc trộm thư phòng tích trữ tri thức nâng cấp Danh Sách', sub: '+5.500 KP, +3 VL Quỷ Dị, +20 Tinh Thần', effect: { kp: 5500, anomalyMat: 3, sanity: 20 }, result: 'Bạn nắm thêm manh mối về Tín Ngưỡng Chi Lực!' }
       ]
     },
     {
@@ -2243,6 +2269,19 @@
       choices: [
         { label: 'Đổi thông tin mật lấy vật liệu & tri thức', sub: '+4.500 KP, +3 VL Quỷ Dị, +15 Tinh Thần', effect: { kp: 4500, anomalyMat: 3, sanity: 15 }, result: 'Bạn nắm thêm một mảnh ghép về nguồn gốc thế giới.' },
         { label: '[Toàn Tri Chân Thần] Cộng hưởng trọn vẹn với cấm kỵ!', sub: 'Cần Toàn Tri Chân Thần | +9.000 KP, +5 VL Quỷ Dị, +30 Tinh Thần', req: { pathway: 'omniscient_god' }, effect: { kp: 9000, anomalyMat: 5, sanity: 30 }, result: 'Đôi mắt chân lý bừng sáng xuyên qua mọi sương mù!' }
+      ]
+    },
+    {
+      id: 'story_human_spark_1185',
+      category: 'story',
+      trigger: { km: 1645 },
+      title: 'Hỏa Chủng Nhân Loại & Thiết Bị Cá Nhân 1.0',
+      cn: '第1185-1192章 · 火种与个人终端1.0',
+      ruleHint: 'Hỏa Chủng là con dao hai lưỡi: vừa thắp sáng nền văn minh mới, vừa châm ngòi cho cuộc chiến tương lai!',
+      text: 'Các đoàn xe lớn chính thức phân phát **Thiết Bị Cá Nhân 1.0** và thắp lại khái niệm **Hỏa Chủng** — hạt giống hy vọng duy nhất giữa thời đại Quỷ Dị 2.0.\n\n*“Nhưng không có ngọn lửa nào không dẫn tới chiến tranh...”*',
+      choices: [
+        { label: 'Kết nối Thiết Bị 1.0 đồng bộ dữ liệu cùng Hệ Thống!', sub: '+6.800 KP, +35 Điện, +3 LK, +18 Tinh Thần', effect: { kp: 6800, power: 35, parts: 3, sanity: 18 }, result: 'Mạng lưới thông tin giúp bạn luôn đi trước kẻ thù một bước!' },
+        { label: 'Ủng hộ phát triển Hỏa Chủng lấy Uy Tín tối đa', sub: '+5.400 KP, +30 Uy Tín, +2 VL Quỷ Dị, +15 Chử Triệt', effect: { kp: 5400, reputation: 30, anomalyMat: 2, npc: { chuche: 15 } }, result: 'Ít nhất giữa màn đêm dài, vẫn còn nơi giữ lửa cho thế hệ sau.' }
       ]
     },
     {
@@ -3269,7 +3308,15 @@
     { id: 'anom_prison_labyrinth_1340', category: 'anomaly', minKm: 1860, title: 'Mê Cung Cấm Bay & Khóc Đường', cn: '第1327 & 1340-1348章 · 哭塘与迷宫', ruleHint: 'Bay cao hơn một mét là bị áp lực vô hình nghiền xuống đất — chỉ có đi bộ phá cửa!', text: 'Trước mặt là bức tường **Mê Cung** khổng lồ bên cạnh mặt nước **Khóc Đường** rỉ rả tiếng khóc. Mọi ý định bay vượt qua đều thất bại thảm hại!', choices: [{ label: 'Bám sát ký hiệu dẫn đường của Chử Triệt lần ra cửa số 1', sub: '+5.200 KP, +3 VL Quỷ Dị, +14 Tinh Thần', effect: { kp: 5200, anomalyMat: 3, sanity: 14 }, result: 'Cuối cùng cũng nhìn thấy khoảng trời ngoài mê cung!' }, { label: 'Càn quét thẳng góc tối nhặt chiến lợi phẩm rơi vãi', sub: '-12 HP | +7.200 KP, +4 VL Quỷ Dị, +2 LK', effect: { hp: -12, kp: 7200, anomalyMat: 4, parts: 2 }, result: 'Thu hoạch cực đậm giữa tường đá!' }] },
     { id: 'convoy_impeach_chuche_1528', category: 'convoy', minKm: 2180, title: 'Bãi Miễn Đội Trưởng Chử Triệt!', cn: '第1528-1530章 · 罢免褚队长', text: 'Một sự cố tình báo khiến cả lều họp nóng bừng! Bạn đập bàn tuyên bố: *“Đề nghị bãi miễn chức đội trưởng của Chử Triệt — từ nay chỉ lo dẫn đường thôi!”* Chử Triệt mặt đỏ bừng nghiến răng ken két!', choices: [{ label: 'Mặt dày nhận chức cho vui rồi trả lại sau bữa nhậu', sub: '+6.800 KP, +25 Uy Tín, +12 Tinh Thần', effect: { kp: 6800, reputation: 25, sanity: 12 }, result: 'Tất nhiên ai cũng biết cuối cùng việc khó vẫn Chử đội gánh!' }, { label: 'Dịu giọng chia lại phần thưởng giữ hòa khí đoàn xe', sub: '+5.400 KP, +25 Chử Triệt, +6 Thuốc Lá', effect: { kp: 5400, npc: { chuche: 25 }, cigarettes: 6 }, result: 'Chử Triệt hừ nhẹ một tiếng nhưng ánh mắt dịu lại.' }] },
     { id: 'scav_ghost_infant_camera_1570', category: 'scavenge', minKm: 2300, title: 'Quỷ Anh Chiếu Tương Cơ — Sa Bàn Toàn Ảnh!', cn: '第1560 & 1570章 · 鬼婴照相机', text: 'Bạn phát hiện một thiết bị **Siêu Phàm khoa kỹ** mới của Viện Nghiên Cứu (**Quỷ Mục Chiếu U Nghi**) có thể phóng chiếu bản đồ quỷ dị dạng **sa bàn 3D**!', choices: [{ label: 'Quét trọn lộ trình phía trước kéo sát đoàn xe', sub: '+7.500 KP, +3 VL Quỷ Dị, -12 Tụt Lại, +14 Tinh Thần', effect: { kp: 7500, anomalyMat: 3, gap: -12, sanity: 14 }, result: 'Mọi ổ quỷ ẩn nấp đều hiện rõ như ban ngày trên sa bàn!' }, { label: 'Tháo lõi cảm biến hiếm về nâng cấp xe', sub: '+8.200 KP, +3 LK, +40 Điện', effect: { kp: 8200, parts: 3, power: 40 }, result: 'Nguồn linh kiện cao cấp vô giá!' }] },
-    { id: 'anom_ghost_wail_cannon_1600', category: 'anomaly', minKm: 2460, title: 'Pháo Quỷ Khóc & U Linh Đội Mũ', cn: '第1600-1607章 · 诡哭炮与帽子幽灵', ruleHint: 'Đợt Triều Tịch đầu tiên tràn tới như sóng biển — từng con chồng lên nhau không có điểm dừng!', text: 'Khẩu **Pháo Quỷ Khóc** gầm lên rung chuyển mặt đất giữa làn sóng quái vật chồng chất! Phía trên, **U Linh Đội Mũ** lướt qua tìm con mồi sơ hở!', choices: [{ label: 'Hòa cùng dàn hỏa lực dọn sạch đợt sóng đầu tiên!', sub: '-12 HP | +11.500 KP, +4 VL Quỷ Dị', effect: { hp: -12, kp: 11500, anomalyMat: 4 }, result: 'Tuyến phòng thủ đứng vững giữa biển quái!' }, { label: 'Nép sát vòng bảo hộ của Tiểu Lộc & Tiểu Ngư Nhi', sub: '+8.400 KP, +3 VL Quỷ Dị, +16 Tinh Thần', effect: { kp: 8400, anomalyMat: 3, sanity: 16 }, result: 'Giữ trọn sức lực cho trận đánh Quỷ Thần kế tiếp!' }] }
+    { id: 'anom_ghost_wail_cannon_1600', category: 'anomaly', minKm: 2460, title: 'Pháo Quỷ Khóc & U Linh Đội Mũ', cn: '第1600-1607章 · 诡哭炮与帽子幽灵', ruleHint: 'Đợt Triều Tịch đầu tiên tràn tới như sóng biển — từng con chồng lên nhau không có điểm dừng!', text: 'Khẩu **Pháo Quỷ Khóc** gầm lên rung chuyển mặt đất giữa làn sóng quái vật chồng chất! Phía trên, **U Linh Đội Mũ** lướt qua tìm con mồi sơ hở!', choices: [{ label: 'Hòa cùng dàn hỏa lực dọn sạch đợt sóng đầu tiên!', sub: '-12 HP | +11.500 KP, +4 VL Quỷ Dị', effect: { hp: -12, kp: 11500, anomalyMat: 4 }, result: 'Tuyến phòng thủ đứng vững giữa biển quái!' }, { label: 'Nép sát vòng bảo hộ của Tiểu Lộc & Tiểu Ngư Nhi', sub: '+8.400 KP, +3 VL Quỷ Dị, +16 Tinh Thần', effect: { kp: 8400, anomalyMat: 3, sanity: 16 }, result: 'Giữ trọn sức lực cho trận đánh Quỷ Thần kế tiếp!' }] },
+    // === 7 FINAL V5.4 SIDE-ARC RANDOM EVENTS (43/43 ARCS · 18/18 BANDS) ===
+    { id: 'convoy_fox_steals_sheep_540', category: 'convoy', minKm: 1080, title: 'Hồ Ly Trộm Cừu — Gặp Đoàn Xe Mục Dương Nhân', cn: '第540-545章 · 牧羊人与谁偷了我的羊', text: '**Đoàn Xe Mục Dương Nhân** gầm rú náo loạn cả khu trại: *“Con hồ ly ranh mãnh nào lại lẻn vào trộm cừu của tao rồi?!”*', choices: [{ label: 'Chủ động trả manh mối kiếm chút phần thưởng & Uy Tín', sub: '+2.200 KP, +18 Lương Thực, +18 Uy Tín', effect: { kp: 2200, food: 18, reputation: 18 }, result: 'Lão chăn cừu hào phóng ném hẳn nửa bao đồ ăn!' }, { label: 'Cười thầm lách qua ăn ké một bữa thịt cừu nướng', sub: '+16 HP, +16 Tinh Thần, +1.800 KP', effect: { hp: 16, sanity: 16, kp: 1800 }, result: 'No nê ấm bụng giữa thảo nguyên xám!' }] },
+    { id: 'convoy_liquid_armor_560', category: 'convoy', minKm: 1100, title: 'Dịch Giáp, Tiền Đồng Trầm Mặc & Thương Nhân Đen Chử Triệt', cn: '第560-567章 · 液甲 · 沉默金币与黑心褚澈', text: 'Gã thương nhân đen **Chử Triệt** bày ra ống **Dịch Giáp** bóng loáng và túi **Tiền Đồng Trầm Mặc**, miệng cười hiền như Bồ Tát nhưng giá chát như cắt cổ!', choices: [{ label: 'Đổi sòng phẳng bằng 2 Thuốc Lá kiếm lời to', sub: '-2 Thuốc Lá | +3.400 KP, +2 VL Quỷ Dị, +15 Chử Triệt', req: { cigarettes: 2 }, effect: { cigarettes: -2, kp: 3400, anomalyMat: 2, npc: { chuche: 15 } }, result: 'Hai con cáo già bắt tay cười ha hả!' }, { label: 'Lắc đầu chỉ học mót công thức chế giáp rồi đi', sub: '+2.400 KP, +2 LK, +10 Tinh Thần', effect: { kp: 2400, parts: 2, sanity: 10 }, result: 'Lần sau tự mình chế đỡ tốn đồng nào!' }] },
+    { id: 'convoy_dumpling_night_604', category: 'convoy', minKm: 1160, title: 'Sự Kiện Bánh Chẻo Đêm Năm Mới', cn: '第604章 · 饺子事件', text: 'Đêm giao thừa hiếm hoi cả đoàn gói một nồi **bánh chẻo** nóng hổi — chỉ tiếc là chiếc bánh nhân đặc biệt lại... lăn vào đúng bát của bạn!', choices: [{ label: 'Cắn răng nuốt luôn cười toe toét lấy may đầu năm', sub: '+24 Tinh Thần, +16 HP, +2.000 KP, +18 Uy Tín', effect: { sanity: 24, hp: 16, kp: 2000, reputation: 18 }, result: 'Cả đoàn cười vang xua tan cái lạnh tận thế!' }, { label: 'Lén gắp sang bát Thiết Sư ngồi cạnh', sub: '+16 Tinh Thần, +15 Thiết Sư, +1.800 KP', effect: { sanity: 16, npc: { tieshi: 15 }, kp: 1800 }, result: 'Thiết Sư ăn ngon lành không hề hay biết!' }] },
+    { id: 'anom_crimson_hunt_graveyard_610', category: 'anomaly', minKm: 1180, title: 'Tinh Hồng Thú Liệp & Nghĩa Trang Căn Cứ', cn: '第610-621章 · 猩红狩猎与基地墓园', ruleHint: 'Đợt săn đỏ rực buộc mọi đội phải tan ca sớm: “Hạ ban! Hạ ban!”', text: 'Cả nghĩa trang căn cứ nhuốm ánh đỏ **Tinh Hồng Thú Liệp**. Đội **Công Bằng** nhanh tay khóa sổ chuồn lẹ trước khi màn đêm đổ xuống!', choices: [{ label: 'Cùng đoàn “tan ca sớm” thoát gọn vùng săn', sub: '+3.000 KP, -10 Tụt Lại, +14 Tinh Thần', effect: { kp: 3000, gap: -10, sanity: 14 }, result: 'Tôi là người giữ chữ tín — đã hết giờ làm là rút!' }, { label: 'Quay lại vét nốt chiến lợi phẩm ở rìa nghĩa trang', sub: '-10 HP | +4.400 KP, +3 VL Quỷ Dị', effect: { hp: -10, kp: 4400, anomalyMat: 3 }, result: 'Liều một chút đổi lấy rương vật liệu ngon!' }] },
+    { id: 'anom_long_neck_coastal_679', category: 'anomaly', minKm: 1220, nightOnly: true, title: 'Bạo Loạn Doanh Trại & Đàn Quỷ Cổ Dài', cn: '第674-691章 · 营地暴乱与长脖子', ruleHint: 'Chúng vừa mù vừa điếc — chỉ cần một tiếng động nhỏ là cả đàn cổ dài đổ xô về!', text: 'Bóng **Quỷ Cổ Dài** vươn qua tường rào trại ven biển trong màn đêm đặc! Một kẻ hoảng loạn làm nổ bùng cả **bạo loạn doanh trại**!', choices: [{ label: 'Tắt sạch đèn máy, nín thở chờ chúng lùi về biển', sub: '+3.400 KP, +16 Tinh Thần, +2 VL Quỷ Dị', effect: { kp: 3400, sanity: 16, anomalyMat: 2 }, result: 'Mỗi người chỉ có đúng một cơ hội phạm sai lầm — may là bạn không mắc!' }, { label: 'Mở đường máu dẹp loạn cho cả đoàn rút lui', sub: '-12 HP | +4.800 KP, +3 VL Quỷ Dị, +20 Uy Tín', effect: { hp: -12, kp: 4800, anomalyMat: 3, reputation: 20 }, result: 'Bình minh lên cùng tiếng sóng biển trở lại!' }] },
+    { id: 'anom_three_uglies_705', category: 'anomaly', minKm: 1250, title: 'Tam Sửu: “Xấu Cũng Lây Được À?!”', cn: '第705-714章 · 丑还能传染与三丑', ruleHint: 'Đừng nhìn thẳng mặt lũ quỷ dị bị che mờ — lời nguyền xấu xí lây nhanh hơn cả cúm!', text: 'Một con quái vật mặt bị che mosaic nhảy bổ ra hét lên: *“Ta là một con quỷ tốt, sao các người không tin?!”* Chớp mắt cả đám đã hóa thành **Tam Sửu**!', choices: [{ label: 'Bịt mắt ném khói cắt đứt nguyền rủa truyền nhiễm!', sub: '+3.800 KP, +3 VL Quỷ Dị, +14 Tinh Thần', effect: { kp: 3800, anomalyMat: 3, sanity: 14 }, result: 'Suýt nữa thì mất luôn nhan sắc cả đời!' }, { label: 'Cắn răng liều mạng chém hạ trước khi bị lây', sub: '-10 HP, -8 Tinh Thần | +5.200 KP, +4 VL Quỷ Dị', effect: { hp: -10, sanity: -8, kp: 5200, anomalyMat: 4 }, result: 'Vừa đánh vừa cười ra nước mắt vì quá lầy!' }] },
+    { id: 'anom_crescent_dune_storm_1478', category: 'anomaly', minKm: 2040, title: 'Bão Cực Đoan & Cồn Cát Trăng Khuyết', cn: '第1478-1484章 · 恶劣天气与月牙土丘', ruleHint: 'Cơn gió xé nát cả lều sắt — chỉ có neo chặt dưới Cồn Cát Trăng Khuyết mới sống tới sáng!', text: 'Bầu trời **Thành Phố Cơ Giới** phía xa chập chờn sau cơn bão cát đỏ rực chưa từng thấy! Gió gầm như muốn lật tung cả **Quái Vật Bán Tải**!', choices: [{ label: 'Neo xe khuất sau Cồn Cát Trăng Khuyết chờ bão tan', sub: '+6.200 KP, +18 Tinh Thần, +2 LK', effect: { kp: 6200, sanity: 18, parts: 2 }, result: 'Sáng hôm sau bóng Kim Tự Tháp Cơ Giới hiện rõ giữa nắng sớm!' }, { label: 'Rẽ thẳng vào gió lớn nhặt mảnh kim loại rơi xuống', sub: '-10 HP | +7.800 KP, +3 LK, +3 VL Quỷ Dị', effect: { hp: -10, kp: 7800, parts: 3, anomalyMat: 3 }, result: 'Sức người có hạn nhưng phần thưởng cực xứng!' }] }
   ];
 
   // 13 Canonical Novel Convoys (weights sum to 100.0)
