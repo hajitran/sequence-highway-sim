@@ -35,12 +35,13 @@ const missingIds = idRefs.filter(id => !dynamicIds.has(id) && !htmlSrc.includes(
 assert.deepStrictEqual(missingIds, [], `Missing DOM IDs in index.html: ${missingIds.join(', ')}`);
 console.log(`   DOM ID parity OK (${idRefs.length} refs checked)`);
 
-console.log('1) Testing counts: 4500km, 15 zones, 13 oddities, 45 story, 70 random (115 events)...');
+console.log('1) Testing counts: 4500km, 15 zones, 13 oddities, 50 story, 73 random (123 events)...');
 assert.strictEqual(Data.GOAL_KM, 4500);
 assert.strictEqual(Data.ZONES.length, 15);
 assert.strictEqual(Data.ODDITIES.length, 13);
-assert.strictEqual(Data.STORY_EVENTS.length, 45);
-assert.strictEqual(Data.RANDOM_EVENTS.length, 70);
+assert.strictEqual(Data.STORY_EVENTS.length, 50);
+assert.strictEqual(Data.RANDOM_EVENTS.length, 73);
+assert.ok(Data.STORY_EVENTS.some(e => e.id === 'story_my_script_1787'), 'Ch.1787 climax event must exist');
 assert.strictEqual(Object.keys(Data.PATHWAY_BRANCHES).length, 3);
 assert.strictEqual(Data.WORLD_PATHWAYS.length, 4);
 {
@@ -175,7 +176,7 @@ console.log('5) Testing lore linkages (branch story, Zengwu sacrifice, ally perk
   }
 }
 
-console.log('6) Exhaustive test across ALL 45 story + 70 random = 115 events...');
+console.log('6) Exhaustive test across ALL 50 story + 73 random = 123 events...');
 const allEvents = [...Data.STORY_EVENTS, ...Data.RANDOM_EVENTS];
 for (const ev of allEvents) {
   ev.choices.forEach((choice, idx) => {
@@ -395,4 +396,4 @@ console.log('12) Testing custom playerName in Random mode & Trần Dã lock...')
   assert.strictEqual(cyNamed.playerName, 'Trần Dã');
 }
 
-console.log('ALL TESTS PASSED! (115 events, 13 convoys, 13 oddities, 15 zones, 46 pathways DS1-9, 3 smoke branches, 6 ally perks, custom name verified)');
+console.log('ALL TESTS PASSED! (123 events incl. Ch.1787, 13 convoys, 13 oddities, 15 zones, 46 pathways DS1-9, custom name verified)');

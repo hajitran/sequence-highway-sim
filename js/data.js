@@ -151,20 +151,20 @@
       id: 'eighteen_hell',
       name: 'Thập Bát Tầng Địa Ngục · Tầng 5',
       cn: '十八层地狱 · 第五层',
-      chapters: 'Ch.1716–1786',
+      chapters: 'Ch.1716–1787',
       startKm: 2820,
       endKm: 3150,
       convoyPace: 74,
       anomalyRate: 0.16,
       sandstormChance: 0.0,
       mistChance: 0.45,
-      desc: 'Đếm ngược đỏ rực trên bầu trời dừng ở 04:01:16! Phía trước là 32 Quỷ Vệ của Thu Chi Quỷ Thần và lưỡi đao đỏ rực của Giang Đại Ma Đầu!'
+      desc: 'Thành Phố Cơ Giới rơi thẳng xuống Thị Trấn Hương Xuyên (Tầng 5)! Đếm ngược dừng ở 04:01:16 — phía trước là Vụ Hải Cố Nhân, Lạc Diệp Cự Nhân, Chiêm Lỗi dẫn trăm sói và Lão Phạm trấn giữ hướng Đông!'
     },
     {
       id: 'autumn_winter_palace',
       name: 'Thu & Đông Quỷ Thần Điện',
       cn: '秋冬诡神殿 · 序列七',
-      chapters: 'Hậu Ch.1786 · DS7',
+      chapters: 'Hậu Ch.1787 · DS7',
       startKm: 3150,
       endKm: 3600,
       convoyPace: 78,
@@ -563,7 +563,7 @@
     },
     {
       id: 'breeder', name: 'Người Chăn Nuôi', cn: '饲养员序列', icon: '🐺', color: '#d97706',
-      rarity: 'common', weight: 4.0, category: 'Hỗ Trợ', owner: 'Thanh Niên Lạc Đà Đoàn',
+      rarity: 'common', weight: 4.0, category: 'Hỗ Trợ', owner: 'Chiêm Lỗi (Hộ Vệ Đội 13 · Trăm Sói) / Thanh Niên Lạc Đà Đoàn',
       desc: 'Thuần hóa bầy sói biến dị và dị thú canh gác xung quanh đoàn xe ban đêm.',
       bonusText: '+18% giao dịch vật tư, +15% sưu tầm',
       bonuses: { barterBonus: 0.18, scavengeBonus: 0.15 },
@@ -1251,6 +1251,8 @@
     'Cảnh báo mới: ĐỪNG TỚI ỐC ĐẢO TRUYỀN THUYẾT! Còi báo động phòng không đã hú lên rồi!',
     '“Lần này lão nương muốn đánh cả một đám~~~!” — Giang Đại Ma Đầu vác Diệt Sinh Đao chắn trước cửa!',
     'Đồng hồ đếm ngược trên bầu trời nhảy ngược từ 03:07:27 thành 04:01:16... Quỷ Vệ Thu Thần vẫn còn 32 con!',
+    'Zzz... [Chử Triệt]: “Mọi người, ở Thị Trấn Hương Xuyên… chúng ta BỊ BAO VÂY RỒI!”',
+    '“Đừng tưởng chỉ người trẻ các cậu mới là nhân vật chính! Trong kịch bản của ta, lão Phạm này cũng là NHÂN VẬT CHÍNH!”',
     '“Đừng hỏi Thần là gì... giết một vị rồi tự ngồi lên là biết!”',
     'Cảnh báo đỏ: Tứ Đại Quỷ Thần đồng loạt hàng lâm! Con đường lên Danh Sách 9 chính thức mở máu!',
     'Trùng Động #00002 đang hút ngược cả mặt đường... Này Quái Vật Bán Tải, đạp ga tông thẳng đi!',
@@ -2152,6 +2154,99 @@
       ]
     },
     {
+      id: 'story_cry_in_dark_1753',
+      category: 'story',
+      trigger: { km: 2855 },
+      title: 'Quy Tắc Địa Ngục: Ai Từng Khóc Phải Xuống Xe!',
+      cn: '第1753章 · 阿……宝叔',
+      ruleHint: 'Những kẻ từng rơi nước mắt trong bóng tối… có thể đã không còn là người cũ nữa!',
+      text: 'Ngoài cửa kính xe, từng **bóng người xám tro** trừng mắt nhìn thẳng vào bên trong! Nam Khê mặt cắt không còn giọt máu, run rẩy hét lớn:\n\n“Lệnh của đội trưởng! **Tất cả những ai vừa khóc trong bóng tối — đuổi hết xuống xe!**”',
+      choices: [
+        {
+          label: 'Thi hành luật sắt của Lĩnh Lộ Giả — không để lây nhiễm cả xe!',
+          sub: '+15.000 KP, +4 VL Quỷ Dị, +12 Tàn Nhẫn, -8 Tinh Thần',
+          effect: { kp: 15000, anomalyMat: 4, ruthlessness: 12, sanity: -8 },
+          result: 'Đau lòng đến xé ruột… nhưng chiếc xe giữ được an toàn đi tiếp!'
+        },
+        {
+          label: 'Dùng kỹ năng/đèn chiếu cô lập kiểm tra từng người một',
+          sub: '-3 Thuốc Lá | +12.000 KP, +25 Uy Tín, +18 Tinh Thần',
+          req: { cigarettes: 3 },
+          effect: { cigarettes: -3, kp: 12000, reputation: 25, sanity: 18 },
+          result: 'Lọc đúng kẻ bị thay thế mà không đổ máu oan!'
+        }
+      ]
+    },
+    {
+      id: 'story_xiaoxiaole_1772',
+      category: 'story',
+      trigger: { km: 2880 },
+      title: '“Tiêu Tiêu Lạc” — Chém Bay Toàn Bộ Bản Sao Giả!',
+      cn: '第1772章 · 陈野消消乐',
+      ruleHint: '“Bất kỳ ai quen biết ta đều KHÔNG BAO GIỜ xuất hiện không phòng bị trước mặt ta!”',
+      text: 'Giữa sương mù đặc quánh, **Giang Nhị**, **Đạm Đài Biệt**, **Hữu Manh Manh** lần lượt bước ra cười hiền hòa không chút phòng bị!\n\nLão Phạm còn đang do dự… thì lưỡi đao đã chém bay đầu cả đám, sút thẳng như đá bóng!\n\n“Lão Phạm, đừng run! Thấy mặt tôi mà không chạy… chắc chắn là **hàng giả**!”',
+      choices: [
+        {
+          label: 'Vung đao chơi màn “Tiêu Tiêu Lạc” dọn sạch bản sao!',
+          sub: '+17.000 KP, +5 VL Quỷ Dị, +12 Tàn Nhẫn, +15 Tinh Thần',
+          effect: { kp: 17000, anomalyMat: 5, ruthlessness: 12, sanity: 15 },
+          result: 'Lão Phạm nhìn mà lạnh cả sống lưng — nhưng toàn bộ đều hóa khói giả thật!'
+        },
+        {
+          label: 'Ghi chép lại quy luật nhận diện bản sao cho cả đoàn',
+          sub: '+13.000 KP, +4 VL Quỷ Dị, +25 Uy Tín, +20 Chử Triệt',
+          effect: { kp: 13000, anomalyMat: 4, reputation: 25, npc: { chuche: 20 } },
+          result: 'Một mẹo cứu mạng vô giá giữa tầng sương mù!'
+        }
+      ]
+    },
+    {
+      id: 'story_xuwan_coop_1778',
+      category: 'story',
+      trigger: { km: 2905 },
+      title: 'Đồi Hoa Tầng 10 — Từ Uyển Tới Đàm Phán Hợp Tác!',
+      cn: '第1777-1778章 · 徐婉数学不好与合作',
+      ruleHint: 'Khi cả Quỷ Dị cũng bị kéo vào thế kẹt — đôi khi đối thủ cũ lại thành đồng minh tạm thời!',
+      text: 'Trên ngọn đồi đầy hoa rực rỡ của **Tầng 10**, dưới gốc tùng nghênh khách, **Từ Uyển** mặc váy dạ hội đỏ thẫm khẽ cười:\n\n“Hì hì… đừng căng thẳng. Lần này ta tới là để **bàn hợp tác** — vì cả Tứ Quý Quỷ Thần đang nhìn xuống từ trên trời đấy!”',
+      choices: [
+        {
+          label: 'Bắt tay hợp tác tạm thời — đổi thông tin Tầng 5!',
+          sub: '+19.000 KP, +4 VL Quỷ Dị, +30 Từ Uyển & Lão Phạm, +20 Tinh Thần',
+          effect: { kp: 19000, anomalyMat: 4, npc: { xuwan_fan: 30 }, sanity: 20 },
+          result: 'Thời gian chậm lại một nhịp — biết trước cả thế trận phía trước!'
+        },
+        {
+          label: 'Cứng rắn ép giá: đòi thêm bí dược & vật liệu trước khi bàn!',
+          sub: '+23.000 KP, +6 VL Quỷ Dị, +10 Tàn Nhẫn, -5 Từ Uyển',
+          effect: { kp: 23000, anomalyMat: 6, ruthlessness: 10, npc: { xuwan_fan: -5 } },
+          result: 'Từ Uyển bĩu môi chê “đồ xấu xí tham lam” nhưng vẫn ném thêm túi vật liệu!'
+        }
+      ]
+    },
+    {
+      id: 'story_real_world_5th_1783',
+      category: 'story',
+      trigger: { km: 2925 },
+      title: 'Thế Giới Chân Thật — Hạ Thần Lột 5 Tầng Xuống Hương Xuyên!',
+      cn: '第1783章 · 真实世界 · 第五层香川镇',
+      ruleHint: '“Khi ngươi nghĩ mình đã hiểu logic của Quỷ Dị… tin ta đi, ngươi đã chết rồi!”',
+      text: 'Bầu trời rách toạc! **Hạ Chi Quỷ Thần** dùng thần lực trực tiếp lột bỏ năm thế giới — cả **Thành Phố Cơ Giới** rơi thẳng xuống giữa **Thị Trấn Hương Xuyên (Tầng 5)**, đè sụp hàng loạt cao ốc!\n\nTrên tầng mây, những tiếng cười điên dại vang dội:\n*“Địa ngục chào đón những người bạn mới của nhân loại!”*',
+      choices: [
+        {
+          label: 'Ổn định boong tàu, triển khai 4 khu phòng vệ Đông–Tây–Nam–Bắc!',
+          sub: '+21.000 KP, +5 VL Quỷ Dị, +25 Uy Tín, +18 Tinh Thần',
+          effect: { kp: 21000, anomalyMat: 5, reputation: 25, sanity: 18 },
+          result: 'Bốn vị phòng vụ quan trưởng đồng loạt đứng vào vị trí tử chiến!'
+        },
+        {
+          label: 'Chủ động phóng ra ngoài thám thính bóng đen quanh quảng trường',
+          sub: '+25.000 KP, +6 VL Quỷ Dị, -10 HP, -12 Tụt Lại',
+          effect: { kp: 25000, anomalyMat: 6, hp: -10, gap: -12 },
+          result: 'Phát hiện sớm vòng vây ba mặt trước khi còi báo động nổ!'
+        }
+      ]
+    },
+    {
       id: 'story_final_war_1786',
       category: 'story',
       trigger: { km: 2940 },
@@ -2174,7 +2269,37 @@
         }
       ]
     },
-    // === 6 NEW AUTHOR-STYLE ENDGAME STORY EVENTS (DS6 -> DS9 THÀNH THẦN!) ===
+    {
+      id: 'story_my_script_1787',
+      category: 'story',
+      trigger: { km: 2980 },
+      title: 'Ch.1787 — “Trong Kịch Bản Của Ta, Ta Cũng Là Nhân Vật Chính!”',
+      cn: '第1787章 · 开打3：在我的剧本里，我也是主角',
+      ruleHint: 'Mùa thu phủ kín Thị Trấn Hương Xuyên — Lạc Diệp Cự Nhân, gã đầu hói khổng lồ nhìn trộm, và binh đoàn trăm sói của Chiêm Lỗi!',
+      text: 'Lá vàng bỗng rơi ngập trời **Thị Trấn Hương Xuyên** rồi tụ thành **Lạc Diệp Cự Nhân** cao hàng chục mét! Phía Nam, một cái đầu hói khổng lồ bằng cả tòa nhà ló đôi mắt cỡ ô tô ra nhìn trộm!\n\nTai nghe Bluetooth của **Chử Triệt** khôi phục tín hiệu: *“Mọi người… chúng ta BỊ BAO VÂY RỒI!”*\n\nTrong bóng tối, **Chiêm Lỗi** (*Người Chăn Nuôi* — nỗi nhục của Hộ Vệ Đội 13) mở ra **hàng trăm cặp mắt sói xanh rực**! **Giang Nhu** khoác chiến bào đỏ kim loại, còn **Lão Phạm** lưng còng bỗng đứng thẳng như thanh kiếm rút khỏi vỏ:\n\n“Đừng tưởng chỉ người trẻ các cậu mới là nhân vật chính! **Trong kịch bản của ta, lão Phạm này cũng là nhân vật chính!!**”',
+      choices: [
+        {
+          label: 'Kề vai Lão Phạm, Tề Thất & Hồng Phong trấn thủ mặt trận Hương Xuyên!',
+          sub: '+26.000 KP, +6 VL Quỷ Dị, +30 Lão Phạm & Từ Uyển, +20 Chử Triệt & Giang Nhu',
+          effect: { kp: 26000, anomalyMat: 6, npc: { xuwan_fan: 30, chuche: 20, jiangrou: 20 }, sanity: 25, gap: -15 },
+          result: 'Bốn hướng Đông–Tây–Nam–Bắc đồng loạt khai chiến! Ngọn lửa nhân loại không bao giờ lùi bước!'
+        },
+        {
+          label: 'Lao thẳng chém nát Lạc Diệp Cự Nhân trước khi nó lớn thêm!',
+          sub: '+30.000 KP, +7 VL Quỷ Dị, -14 HP, +15 Tinh Thần',
+          effect: { kp: 30000, anomalyMat: 7, hp: -14, sanity: 15 },
+          result: 'Lá vàng nổ tung khắp Quảng Trường Hương Thủy!'
+        },
+        {
+          label: '[Người Chăn Nuôi] Cộng hưởng với binh đoàn trăm sói của Chiêm Lỗi!',
+          sub: 'Cần Người Chăn Nuôi | +36.000 KP, +8 VL Quỷ Dị, +30 Tinh Thần, -18 Tụt Lại',
+          req: { pathway: 'breeder' },
+          effect: { kp: 36000, anomalyMat: 8, sanity: 30, gap: -18 },
+          result: 'Chiêm Lỗi liếc nhìn bạn đầy kinh ngạc — hàng trăm con sói đen đồng loạt cúi đầu nghe lệnh!'
+        }
+      ]
+    },
+    // === AUTHOR-STYLE ENDGAME STORY EVENTS (DS6 -> DS9 THÀNH THẦN!) ===
     {
       id: 'story_33_autumn_guards',
       category: 'story',
@@ -2665,7 +2790,11 @@
     { id: 'convoy_fair_lesson_one', category: 'convoy', minKm: 580, title: 'Bài Học Đầu Tiên Của Đoàn Công Bằng', cn: '第637章 · 公平车队的第一课', text: 'Ở đoàn xe Công Bằng, công bằng nghĩa là: **có đóng góp mới có phần ăn, kẻ yếu tự biết giữ mồm.**', choices: [{ label: 'Góp 1 Linh Kiện lấy danh tiếng & đặc quyền', sub: '-1 LK | +25 Uy Tín, +15 Chử Triệt, +6 Thuốc Lá', req: { parts: 1 }, effect: { parts: -1, reputation: 25, npc: { chuche: 15 }, cigarettes: 6 }, result: 'Từ nay đi đâu cũng được ưu tiên!' }, { label: 'Mặc kệ lý thuyết, chỉ giữ đồ cho riêng mình', sub: '+1.000 KP, +10 Tàn Nhẫn', effect: { kp: 1000, ruthlessness: 10 }, result: 'Sức mạnh mới là công bằng thực sự.' }] },
     { id: 'convoy_eavesdrop_squad', category: 'convoy', minKm: 750, title: 'Biệt Đội Nghe Lén Nửa Đêm', cn: '第1044章 · 偷听小分队', text: 'Vài kẻ tò mò lén nấp sau lùm cây nghe ngóng chuyện mật của lãnh đạo các đoàn xe lớn!', choices: [{ label: 'Tham gia nghe lén bắt tin mật kiếm lời', sub: '+1.600 KP, +4 Thuốc Lá, +10 Tinh Thần', effect: { kp: 1600, cigarettes: 4, sanity: 10 }, result: 'Biết trước giá vật tư ngày mai để ăn chênh lệch!' }, { label: '[Radio #01257 / Nhiếp Ảnh / Linh Năng] Tóm trọn bằng chứng gốc!', sub: 'Cần Radio #01257, Nhiếp Ảnh hoặc Linh Năng | +2.800 KP, +6 Thuốc, +2 VL', reqAny: { oddity: ['radio'], pathway: ['photographer', 'psychic'] }, effect: { kp: 2800, cigarettes: 6, anomalyMat: 2, reputation: 15 }, result: 'Không một bí mật nào thoát nổi tai mắt!' }] },
     { id: 'convoy_xiaoyu_awakening', category: 'convoy', minKm: 1920, title: 'Tiểu Ngư Nhi Thức Tỉnh Siêu Phàm!', cn: '第1585章 · 小鱼儿觉醒', text: 'Cô bé **Tiểu Ngư Nhi** hay khóc nhè trong đoàn cuối cùng cũng nhận được ống dược tề Siêu Phàm và thức tỉnh thành công!', choices: [{ label: 'Gửi tặng 2 Thuốc Lá chúc mừng & tạo thiện duyên', sub: '-2 Thuốc Lá | +25 Uy Tín, +20 Tinh Thần, +4.000 KP', req: { cigarettes: 2 }, effect: { cigarettes: -2, reputation: 25, sanity: 20, kp: 4000 }, result: 'Hạt giống mới nảy mầm giữa tận thế!' }, { label: 'Chỉ gật đầu nhìn từ xa rồi lo chuẩn bị xe', sub: '+2.600 KP, +15 Tinh Thần', effect: { kp: 2600, sanity: 15 }, result: 'Con đường phía trước vẫn còn rất dài.' }] },
-    { id: 'convoy_four_factions', category: 'convoy', minKm: 2350, title: 'Tứ Đại Trận Doanh Đối Đầu', cn: '第1661章 · 四大阵营', text: 'Trước cơn triều tịch lớn, **Tứ Đại Trận Doanh** tranh giành tài nguyên gay gắt bên ngoài Thành Phố Cơ Giới.', choices: [{ label: 'Đứng giữa bán vật tư cho cả hai phe ăn dày!', sub: '+7.500 KP, +4 VL Quỷ Dị, +10 Thuốc Lá', effect: { kp: 7500, anomalyMat: 4, cigarettes: 10 }, result: 'Đánh nhau cứ đánh, tiền vào túi ta trước!' }, { label: 'Ngả về phía Chử Triệt giữ ổn định liên minh', sub: '+5.500 KP, +30 Uy Tín, +25 Chử Triệt & Na Na', effect: { kp: 5500, reputation: 30, npc: { chuche: 25, nana: 25 } }, result: 'Mặt trận thống nhất vững chắc hơn bao giờ hết!' }] }
+    { id: 'convoy_four_factions', category: 'convoy', minKm: 2350, title: 'Tứ Đại Trận Doanh Đối Đầu', cn: '第1661章 · 四大阵营', text: 'Trước cơn triều tịch lớn, **Tứ Đại Trận Doanh** tranh giành tài nguyên gay gắt bên ngoài Thành Phố Cơ Giới.', choices: [{ label: 'Đứng giữa bán vật tư cho cả hai phe ăn dày!', sub: '+7.500 KP, +4 VL Quỷ Dị, +10 Thuốc Lá', effect: { kp: 7500, anomalyMat: 4, cigarettes: 10 }, result: 'Đánh nhau cứ đánh, tiền vào túi ta trước!' }, { label: 'Ngả về phía Chử Triệt giữ ổn định liên minh', sub: '+5.500 KP, +30 Uy Tín, +25 Chử Triệt & Na Na', effect: { kp: 5500, reputation: 30, npc: { chuche: 25, nana: 25 } }, result: 'Mặt trận thống nhất vững chắc hơn bao giờ hết!' }] },
+    // === 3 NEW CH.1787 RANDOM EVENTS ===
+    { id: 'anom_leaf_giant', category: 'anomaly', minKm: 2860, title: 'Lạc Diệp Cự Nhân Phủ Đầy Hương Xuyên', cn: '第1787章 · 落叶巨人', ruleHint: 'Lá vàng rơi xuống chạm vào người sẽ phủ sương lạnh lên tận tâm trí!', text: 'Hàng vạn chiếc lá vàng khô cuộn lại thành một **Lạc Diệp Cự Nhân** đang lớn nhanh như thổi, từng bước rầm rập tiến thẳng tới boong **Thành Phố Cơ Giới**!', choices: [{ label: 'Thiêu cháy lõi lá khô bằng toàn bộ hỏa lực!', sub: '-4 Thuốc Lá | +16.000 KP, +4 VL Quỷ Dị, +15 Tinh Thần', req: { cigarettes: 4 }, effect: { cigarettes: -4, kp: 16000, anomalyMat: 4, sanity: 15 }, result: 'Cột lửa vàng bùng lên quét tan mùa thu quỷ dị!' }, { label: 'Tránh trực diện, cắt lẻ từng đợt lá rụng cày KP', sub: '+12.500 KP, +3 VL Quỷ Dị, -8 HP', effect: { kp: 12500, anomalyMat: 3, hp: -8 }, result: 'Kìm chân thành công gã khổng lồ ngoài vòng phòng vệ!' }] },
+    { id: 'anom_peeking_bald_giant', category: 'anomaly', minKm: 2900, title: 'Gã Đầu Hói Khổng Lồ Nhìn Trộm Sau Cao Ốc', cn: '第1787章 · 偷窥秃顶巨人', ruleHint: 'Nó to bằng tòa nhà tám tầng nhưng lại nhát như đứa trẻ — đừng chạm ánh mắt quá lâu!', text: 'Một bàn tay khô quắt bám lấy tòa nhà bảy tám tầng, rồi **một nửa cái đầu hói khổng lồ** với đôi mắt to cỡ chiếc ô tô lén lút thò ra nhìn chằm chằm về phía bạn!', choices: [{ label: 'Trừng mắt lại dọa nó rụt đầu trốn biệt!', sub: '+14.500 KP, +4 VL Quỷ Dị, +10 Tàn Nhẫn', effect: { kp: 14500, anomalyMat: 4, ruthlessness: 10, sanity: -6 }, result: 'Gã khổng lồ giật bắn mình rụt vội lại sau tòa nhà!' }, { label: 'Thu gọn khí tức chuyển hướng sang mặt trận Đông', sub: '+10.500 KP, +18 Tinh Thần, -10 Tụt Lại', effect: { kp: 10500, sanity: 18, gap: -10 }, result: 'Tạm tránh một đòn đánh úp kinh người.' }] },
+    { id: 'convoy_zhanlei_wolves', category: 'convoy', minKm: 2840, title: 'Chiêm Lỗi & Binh Đoàn Trăm Sói Trong Bóng Tối', cn: '第1787章 · 詹磊与数百恶狼', text: 'Gã bị gọi là *“nỗi nhục của Hộ Vệ Đội 13”* — **Chiêm Lỗi** (*Người Chăn Nuôi*) — không nói một lời, chỉ khẽ ngẩng đầu để lộ **hàng trăm cặp mắt sói xanh rực** trong bóng tối đổ nát!', choices: [{ label: 'Tung 3 Thuốc Lá hợp tác đánh gọng kìm cùng bầy sói!', sub: '-3 Thuốc Lá | +15.000 KP, +4 VL Quỷ Dị, +20 Uy Tín', req: { cigarettes: 3 }, effect: { cigarettes: -3, kp: 15000, anomalyMat: 4, reputation: 20 }, result: 'Chiêm Lỗi gật nhẹ đầu rồi tan biến vào bóng tối cùng cả đàn!' }, { label: '[Người Chăn Nuôi] Chỉ huy chung đàn ác lang săn Quỷ Vệ!', sub: 'Cần Người Chăn Nuôi | +24.000 KP, +6 VL Quỷ Dị, +25 Tinh Thần', req: { pathway: 'breeder' }, effect: { kp: 24000, anomalyMat: 6, sanity: 25 }, result: 'Tiếng tru đồng thanh vang khắp Thị Trấn Hương Xuyên!' }] }
   ];
 
   // 13 Canonical Novel Convoys (weights sum to 100.0)
