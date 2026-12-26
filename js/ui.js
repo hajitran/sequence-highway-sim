@@ -1,0 +1,847 @@
+(function (root) {
+  'use strict';
+
+  const Data = root.SHGame.Data;
+  const Engine = root.SHGame.Engine;
+  const Canvas = root.SHGame.Canvas;
+  const Audio = root.SHGame.Audio;
+
+  let state = Engine.createInitialState('normal');
+  let selectedDiff = 'normal';
+  let usePartsDiscount = true;
+  let activeLogFilter = 'all';
+  let activeOddityFilter = 'all';
+  let lastFrameTime = performance.now();
+  let toastTimer = null;
+
+  const $ = id => document.getElementById(id);
+
+  function showToast(msg, color) {
+    if (!msg) return;
+    const inline = $('toastText');
+    if (inline) {
+      inline.textContent = msg;
+      inline.style.color = color || '#22d3ee';
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { inline.textContent = ''; }, 3000);
+    }
+    const container = $('toastContainer');
+    if (container) {
+      const card = document.createElement('div');
+      card.className = 'toast-card';
+      card.style.borderLeftColor = color || '#22d3ee';
+      card.textContent = msg;
+      container.appendChild(card);
+      while (container.children.length > 4) {
+        container.removeChild(container.firstChild);
+      }
+      setTimeout(() => {
+        if (card.parentNode) card.parentNode.removeChild(card);
+      }, 3200);
+    }
+    Canvas.addPopup(msg, color || '#67e8f9');
+  }
+
+  function updateBodyAtmosphere() {
+    if (!document.body) return;
+    document.body.dataset.weather = state.weather || 'overcast';
+    document.body.dataset.night = state.isNight ? 'true' : 'false';
+    document.body.dataset.danger = state.convoyGap >= 65 ? 'true' : 'false';
+    document.body.dataset.abyss = state.distanceKm >= 2600 ? 'true' : 'false';
+  }
+
+  function updateTabBadges() {
+    // System tab: affordable vehicle/module upgrade or repayable overdue loan
+    let sysReady = false;
+    if (!state.activeUpgrade && !state.loan.defaulted) {
+      const vCost = Engine.getVehicleUpgradeCost(state, usePartsDiscount);
+      if (vCost && state.kp >= vCost.kp) sysReady = true;
+      if (!sysReady) {
+        for (const m of Data.MODULES) {
+          const mc = Engine.getModuleCost(state, m.id);
+          if (mc && state.kp >= mc.kp && state.parts >= mc.parts) {
+            sysReady = true;
+            break;
+          }
+        }
+      }
+    }
+    if (state.loan.defaulted && state.kp >= state.loan.amount + 100) sysReady = true;
+    $('badgeSystem').classList.toggle('hidden', !sysReady);
+
+    // Sequence & Oddity tab: affordable breakthrough or forge/upgrade
+    let seqReady = false;
+    const sCost = Engine.getSequenceCost(state);
+    if (sCost && state.kp >= sCost.kpCost && state.cigarettes >= sCost.cigCost) seqReady = true;
+    if (!seqReady) {
+      for (const odd of Data.ODDITIES) {
+        const rank = state.oddities[odd.id];
+        const next = rank !== undefined ? odd.ranks[rank + 1] : (odd.forgeable ? odd.ranks[0] : null);
+        if (next && state.kp >= next.kp && state.anomalyMat >= next.mat) {
+          seqReady = true;
+          break;
+        }
+      }
+    }
+    $('badgeSequence').classList.toggle('hidden', !seqReady);
+
+    // Convoy tab: Mechanic repair ready
+    const convoyReady = state.mechanicCooldownHours <= 0 && state.stamina >= 12;
+    $('badgeConvoy').classList.toggle('hidden', !convoyReady);
+  }
+
+  function renderAll() {
+    updateBodyAtmosphere();
+    renderHeader();
+    renderControls();
+    renderVitals();
+    renderJourneyTab();
+    renderSystemTab();
+    renderSequenceTab();
+    renderConvoyTab();
+    updateTabBadges();
+    renderEventModal();
+    renderEndingModal();
+  }
+
+  function renderHeader() {
+    const zone = Engine.getZone(state.distanceKm);
+    $('zoneLabel').textContent = `${zone.name} (${zone.cn})`;
+    $('distLabel').textContent = `${state.distanceKm.toFixed(1)} / ${Data.GOAL_KM} km`;
+    $('distBar').style.width = `${Math.min(100, (state.distanceKm / Data.GOAL_KM) * 100)}%`;
+
+    $('clockLabel').textContent = `Ngày ${state.day} · ${String(state.hour).padStart(2, '0')}:00 ${state.isNight ? '🌙' : '☀️'}`;
+    const w = Data.WEATHERS[state.weather] || Data.WEATHERS.overcast;
+    const wb = $('weatherBadge');
+    wb.textContent = `${w.icon} ${w.name}`;
+    wb.className = `weather-badge ${state.weather === 'bloodmoon' ? 'bloodmoon' : ''}`;
+
+    const gap = Math.round(state.convoyGap);
+    const pill = $('gapAlertPill');
+    if (gap >= 65) {
+      pill.textContent = `NGUY HIỂM SƯƠNG MÙ! · ${gap}%`;
+      pill.className = 'stage-pill pill-left danger';
+    } else if (gap >= 30) {
+      pill.textContent = `TỤT LẠI PHÍA SAU · ${gap}%`;
+      pill.className = 'stage-pill pill-left warn';
+    } else {
+      pill.textContent = gap <= -5 ? `DẪN TRƯỚC ĐOÀN · ${gap}%` : `ĐANG THEO ĐOÀN · ${gap}%`;
+      pill.className = 'stage-pill pill-left safe';
+    }
+
+    const pSpeed = Engine.getPlayerSpeed(state);
+    const cSpeed = Engine.getConvoySpeed(state);
+    $('speedPill').textContent = cSpeed === 0
+      ? `Đoàn xe đang cắm trại · Xe bạn: ${pSpeed} km/h`
+      : `Xe: ${pSpeed} km/h · Đoàn: ${cSpeed} km/h`;
+
+    const upPill = $('upgradePill');
+    if (state.activeUpgrade) {
+      upPill.classList.remove('hidden');
+      upPill.textContent = `⚙️ ${state.activeUpgrade.name}: còn ${state.activeUpgrade.hoursLeft}h`;
+    } else {
+      upPill.classList.add('hidden');
+    }
+
+    $('radioText').textContent = state.radioLine || Data.RADIO_LINES[0];
+
+    $('btnPause').classList.toggle('active', state.paused);
+    $('btnSpeed1').classList.toggle('active', !state.paused && state.speedMult === 1);
+    $('btnSpeed2').classList.toggle('active', !state.paused && state.speedMult === 2);
+    $('btnMute').textContent = Audio.isMuted() ? '🔇' : '🔊';
+  }
+
+  function renderControls() {
+    document.querySelectorAll('.mode-btn').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.mode === state.driveMode);
+    });
+
+    $('btnScavenge').disabled = state.scavengeCooldownHours > 0 || !!state.activeEvent || !!state.gameOver;
+    $('btnScavenge').innerHTML = state.scavengeCooldownHours > 0
+      ? `🔍 Chờ ${state.scavengeCooldownHours}h`
+      : '🔍 Sưu Tầm <kbd>E</kbd>';
+
+    $('btnSmokeCalm').disabled = state.cigarettes < 1 || !!state.gameOver;
+    $('btnSmokeVeil').disabled = state.sequenceLevel < 1 || state.cigarettes < 2 || !!state.gameOver;
+    $('btnSmokeBlade').disabled = state.sequenceLevel < 3 || state.cigarettes < 3 || !!state.gameOver;
+    $('btnUseMed').disabled = state.meds < 1 || state.hp >= 100 || !!state.gameOver;
+
+    const loanBtn = $('btnQuickLoan');
+    if (!state.loan.borrowed && state.loan.available) {
+      loanBtn.classList.remove('hidden');
+      loanBtn.textContent = state.loan.paid ? '💳 Vay 500 KP' : '💳 Vay 300 KP';
+    } else {
+      loanBtn.classList.add('hidden');
+    }
+  }
+
+  function setVitalState(rowId, status) {
+    const row = $(rowId);
+    if (!row) return;
+    row.classList.toggle('is-warning', status === 'warn');
+    row.classList.toggle('is-critical', status === 'crit');
+  }
+
+  function renderVitals() {
+    const pCap = Engine.getPowerCap(state);
+    const setBar = (valId, barId, val, max, text) => {
+      $(valId).textContent = text !== undefined ? text : `${Math.round(val)}`;
+      $(barId).style.width = `${Math.max(0, Math.min(100, (val / max) * 100))}%`;
+    };
+
+    setBar('valHp', 'barHp', state.hp, 100);
+    setBar('valSanity', 'barSanity', state.sanity, 100);
+    setBar('valStamina', 'barStamina', state.stamina, 100);
+    setBar('valFood', 'barFood', state.food, 80, Math.round(state.food));
+    setBar('valWater', 'barWater', state.water, 80, Math.round(state.water));
+    setBar('valPower', 'barPower', state.power, pCap, `${Math.round(state.power)}/${pCap}`);
+    setBar('valGap', 'barGap', Math.max(0, state.convoyGap), 100, `${Math.round(state.convoyGap)}%`);
+
+    setVitalState('vitalRowHp', state.hp <= 30 ? 'crit' : (state.hp <= 55 ? 'warn' : ''));
+    setVitalState('vitalRowSanity', state.sanity <= 30 ? 'crit' : (state.sanity <= 55 ? 'warn' : ''));
+    setVitalState('vitalRowStamina', state.stamina <= 20 ? 'crit' : (state.stamina <= 40 ? 'warn' : ''));
+    setVitalState('vitalRowFood', state.food <= 4 ? 'crit' : (state.food <= 10 ? 'warn' : ''));
+    setVitalState('vitalRowWater', state.water <= 4 ? 'crit' : (state.water <= 10 ? 'warn' : ''));
+    const veh = Data.VEHICLES[state.vehicleTier];
+    setVitalState('vitalRowPower', veh.powerCost > 0 && state.power <= 8 ? 'crit' : (veh.powerCost > 0 && state.power <= 20 ? 'warn' : ''));
+    setVitalState('vitalRowGap', state.convoyGap >= 65 ? 'crit' : (state.convoyGap >= 35 ? 'warn' : ''));
+
+    $('resKp').textContent = Math.floor(state.kp).toLocaleString('vi-VN');
+    $('resKpMult').textContent = `x${Engine.getKpMultiplier(state).toFixed(2)}`;
+    const lb = $('resLoanBadge');
+    if (state.loan.borrowed && !state.loan.paid) {
+      lb.textContent = state.loan.defaulted
+        ? `QUÁ HẠN! Cần trả ${state.loan.amount + 100} KP`
+        : `Nợ ${state.loan.amount} KP · Hạn Ngày ${state.loan.dueDay}`;
+    } else {
+      lb.textContent = '';
+    }
+
+    $('resCig').textContent = state.cigarettes;
+    $('resParts').textContent = state.parts;
+    $('resBolts').textContent = state.bolts;
+    $('resMeds').textContent = state.meds;
+    $('resMat').textContent = state.anomalyMat;
+    $('resRep').textContent = state.reputation;
+    $('resRuth').textContent = state.ruthlessness;
+
+    const dots = Array.from({ length: Data.VEHICLES.length }, (_, i) =>
+      `<span class="tier-dot ${i <= state.vehicleTier ? 'filled' : ''}"></span>`
+    ).join('');
+    $('vehicleSummary').innerHTML = `
+      <div><strong>${veh.name}</strong> <span class="muted">(${veh.cn})</span></div>
+      <div class="tier-dots" title="Cấp ${state.vehicleTier}/${Data.VEHICLES.length - 1}">${dots}</div>
+      <div class="muted" style="margin-top:5px">Tốc độ: ${veh.speed} km/h · Thủ: ${veh.defense} · Khoang: ${veh.cargo}${veh.mistImmune ? ' · Miễn nhiễm sương' : ''}</div>
+    `;
+
+    const buffs = [];
+    if (state.flags.mechanicCover) buffs.push('🔧 Thợ Cơ Khí Giả');
+    if (state.smokeVeilHours > 0) buffs.push(`💨 Yên Ẩn (${state.smokeVeilHours}h)`);
+    if (state.sequenceLevel > 0) buffs.push(`🚬 Yên Đồ Lv${state.sequenceLevel}`);
+    if (Object.keys(state.oddities).length > 0) buffs.push(`🔮 ${Object.keys(state.oddities).length} Kỳ Vật`);
+    if (state.loan.defaulted) buffs.push('⚠️ Khóa Nâng Cấp');
+    $('buffList').innerHTML = buffs.map(b => `<span class="buff-tag">${b}</span>`).join('');
+  }
+
+  function renderJourneyTab() {
+    const curZone = Engine.getZone(state.distanceKm);
+    const zSpan = Math.max(1, curZone.endKm - curZone.startKm);
+    const zPct = Math.min(100, Math.max(0, Math.round(((state.distanceKm - curZone.startKm) / zSpan) * 100)));
+    $('activeZoneBanner').innerHTML = `
+      <div>
+        <strong style="color:#a5f3fc">${curZone.name} <span class="muted">(${curZone.cn})</span></strong>
+        <div class="muted" style="margin-top:2px">${curZone.desc}</div>
+      </div>
+      <div style="text-align:right;flex-shrink:0">
+        <div class="mono-num" style="font-size:13px;font-weight:800;color:#67e8f9">${zPct}% khu vực</div>
+        <div class="muted">Tốc độ đoàn: ${curZone.convoyPace} km/h</div>
+      </div>
+    `;
+
+    const strip = $('zoneStrip');
+    strip.innerHTML = Data.ZONES.map(z => {
+      const done = state.distanceKm >= z.endKm;
+      const cur = state.distanceKm >= z.startKm && state.distanceKm < z.endKm;
+      return `<div class="zone-chip ${done ? 'done' : (cur ? 'current' : '')}">
+        <strong>${done ? '✓ ' : ''}${z.name}</strong>
+        <div class="muted">${z.startKm}–${z.endKm} km</div>
+      </div>`;
+    }).join('');
+
+    const filtered = state.log.filter(entry => {
+      if (activeLogFilter === 'all') return true;
+      if (activeLogFilter === 'system') return entry.type === 'system' || entry.type === 'radio';
+      if (activeLogFilter === 'warn') return entry.type === 'warn' || entry.type === 'danger';
+      if (activeLogFilter === 'good') return entry.type === 'good' || entry.type === 'info';
+      return true;
+    });
+    const feed = $('logFeed');
+    feed.innerHTML = filtered.length
+      ? filtered.map(entry => `<div class="log-item ${entry.type}">${escapeHtml(entry.text)}</div>`).join('')
+      : `<div class="muted" style="padding:12px">Chưa có dòng nhật ký nào trong bộ lọc này.</div>`;
+  }
+
+  function renderSystemTab() {
+    const vBox = $('vehicleUpgradeBox');
+    const curVeh = Data.VEHICLES[state.vehicleTier];
+    const nextCost = Engine.getVehicleUpgradeCost(state, usePartsDiscount);
+
+    if (state.activeUpgrade) {
+      const pct = Math.round(((state.activeUpgrade.hoursTotal - state.activeUpgrade.hoursLeft) / state.activeUpgrade.hoursTotal) * 100);
+      vBox.innerHTML = `
+        <div class="row-flex">
+          <div>
+            <strong>⏳ Đang nâng cấp: ${state.activeUpgrade.name}</strong>
+            <div class="muted">Còn lại: ${state.activeUpgrade.hoursLeft} / ${state.activeUpgrade.hoursTotal} giờ</div>
+          </div>
+          <span class="buff-tag mono-num">${pct}%</span>
+        </div>
+        <div class="progress-track" style="margin-top:8px"><div class="progress-fill" style="width:${pct}%"></div></div>
+      `;
+    } else if (!nextCost) {
+      vBox.innerHTML = `<strong>🏆 Đã đạt đỉnh tiến hóa phương tiện: ${curVeh.name} (${curVeh.cn})!</strong>`;
+    } else {
+      const nextVeh = Data.VEHICLES[nextCost.tier];
+      const canAfford = state.kp >= nextCost.kp && !state.loan.defaulted;
+      vBox.innerHTML = `
+        <div class="row-flex">
+          <div>
+            <strong>Tiến Hóa Phương Tiện: ${curVeh.name} → ${nextVeh.name}</strong>
+            <div class="item-sub">${nextVeh.desc}</div>
+            <div class="item-sub" style="color:#67e8f9;margin-top:4px">
+              Tốc độ: ${curVeh.speed} → ${nextVeh.speed} km/h · Thời gian: ${nextCost.hours}h · Thủ: ${curVeh.defense} → ${nextVeh.defense}
+            </div>
+            ${nextCost.maxParts > 0 ? `<label class="item-sub" style="display:flex;align-items:center;gap:6px;margin-top:6px;cursor:pointer">
+              <input type="checkbox" id="chkUseParts" ${usePartsDiscount ? 'checked' : ''} />
+              Dùng Linh Kiện Xe (${nextCost.partsUsed}/${nextCost.maxParts}) giảm ${nextCost.partDiscountPct}% KP
+            </label>` : ''}
+          </div>
+          <button id="btnUpgradeVehicle" class="primary-btn" ${canAfford ? '' : 'disabled'}>
+            Nâng Cấp (${nextCost.kp.toLocaleString('vi-VN')} KP)
+          </button>
+        </div>
+      `;
+      const chk = $('chkUseParts');
+      if (chk) chk.onchange = () => { usePartsDiscount = chk.checked; renderSystemTab(); updateTabBadges(); };
+      const btn = $('btnUpgradeVehicle');
+      if (btn) btn.onclick = () => {
+        const res = Engine.startVehicleUpgrade(state, usePartsDiscount);
+        if (res.ok) Audio.playSystemChime();
+        showToast(res.msg, res.ok ? '#22d3ee' : '#f87171');
+        renderAll();
+      };
+    }
+
+    const lBox = $('loanBox');
+    if (state.loan.borrowed && !state.loan.paid) {
+      const due = state.loan.defaulted ? state.loan.amount + 100 : state.loan.amount;
+      lBox.innerHTML = `
+        <div class="row-flex">
+          <div>
+            <strong>💳 Khoản Nợ Hệ Thống: ${due} KP</strong>
+            <div class="muted">${state.loan.defaulted ? 'ĐÃ QUÁ HẠN! Đang bị phạt HP/tinh thần mỗi ngày và khóa nâng cấp!' : `Hạn thanh toán: Ngày ${state.loan.dueDay}`}</div>
+          </div>
+          <button id="btnRepayLoan" class="primary-btn" ${state.kp >= due ? '' : 'disabled'}>Tất Toán (${due} KP)</button>
+        </div>`;
+      const rb = $('btnRepayLoan');
+      if (rb) rb.onclick = () => {
+        const res = Engine.repayLoan(state);
+        if (res.ok) Audio.playUpgradeDone();
+        showToast(res.msg, res.ok ? '#4ade80' : '#f87171');
+        renderAll();
+      };
+    } else if (state.loan.available) {
+      const amt = state.loan.paid ? 500 : 300;
+      lBox.innerHTML = `
+        <div class="row-flex">
+          <div>
+            <strong>💳 Tín Dụng Hệ Thống</strong>
+            <div class="muted">Có thể vay ${amt} Điểm Sát Lục (hạn ${state.loan.paid ? 20 : 30} ngày).</div>
+          </div>
+          <button id="btnBorrowLoanTab" class="primary-btn">Vay ${amt} KP</button>
+        </div>`;
+      $('btnBorrowLoanTab').onclick = () => {
+        const res = Engine.borrowLoan(state);
+        if (res.ok) Audio.playSystemChime();
+        showToast(res.msg, '#22d3ee');
+        renderAll();
+      };
+    } else {
+      lBox.innerHTML = `<div class="muted">💳 Hạn mức vay Hệ Thống đã sử dụng hết.</div>`;
+    }
+
+    $('modulesGrid').innerHTML = Data.MODULES.map(mod => {
+      const curLv = state.modules[mod.id] || 0;
+      const curDef = mod.levels[curLv];
+      const cost = Engine.getModuleCost(state, mod.id);
+      const canBuy = cost && !state.activeUpgrade && !state.loan.defaulted && state.kp >= cost.kp && state.parts >= cost.parts;
+      const pips = [1, 2, 3].map(i => `<span class="rank-pip ${i <= curLv ? 'filled' : ''}"></span>`).join('');
+      return `<div class="item-card ${curLv > 0 ? 'owned' : ''}">
+        <div>
+          <div class="item-title">${mod.icon} ${mod.name} <span class="muted">Lv${curLv}/3</span></div>
+          <div class="rank-pips">${pips}</div>
+          <div class="item-sub" style="margin-top:5px">Hiện tại: <strong>${curDef.name}</strong> — ${curDef.effect}</div>
+          ${cost ? `<div class="item-sub" style="color:#67e8f9;margin-top:4px">Tiếp: ${cost.name} (${cost.kp.toLocaleString('vi-VN')} KP${cost.parts ? `, ${cost.parts} LK` : ''}, ${cost.hours}h)</div>` : `<div class="item-sub" style="color:#4ade80;margin-top:4px">✓ ĐÃ ĐẠT TỐI ĐA</div>`}
+        </div>
+        ${cost ? `<button class="primary-btn" data-mod="${mod.id}" ${canBuy ? '' : 'disabled'}>Nâng Cấp</button>` : ''}
+      </div>`;
+    }).join('');
+
+    $('modulesGrid').querySelectorAll('button[data-mod]').forEach(btn => {
+      btn.onclick = () => {
+        const res = Engine.startModuleUpgrade(state, btn.dataset.mod);
+        if (res.ok) Audio.playSystemChime();
+        showToast(res.msg, res.ok ? '#22d3ee' : '#f87171');
+        renderAll();
+      };
+    });
+  }
+
+  function renderSequenceTab() {
+    const cur = Data.SEQUENCE_TIERS[state.sequenceLevel];
+    const seqCost = Engine.getSequenceCost(state);
+    const canUp = seqCost && state.kp >= seqCost.kpCost && state.cigarettes >= seqCost.cigCost;
+    const seqPips = Array.from({ length: Data.SEQUENCE_TIERS.length - 1 }, (_, i) =>
+      `<span class="rank-pip ${i < state.sequenceLevel ? 'filled mythic' : ''}"></span>`
+    ).join('');
+
+    $('sequenceBox').innerHTML = `
+      <div class="row-flex">
+        <div>
+          <strong>🚬 Con Đường Siêu Phàm · ${cur.name}</strong>
+          <div class="rank-pips">${seqPips}</div>
+          <div class="item-sub" style="margin-top:5px">${cur.desc}</div>
+          <div class="item-sub" style="color:#fde68a;margin-top:3px">${cur.skill}</div>
+          ${seqCost ? `<div class="item-sub" style="color:#67e8f9;margin-top:4px">Đột phá tiếp: ${seqCost.tier.name} (${seqCost.kpCost.toLocaleString('vi-VN')} KP${seqCost.discounted ? ' · Giảm 35% nhờ Chấp Niệm 0213!' : ''} + ${seqCost.cigCost} Thuốc Lá)</div>` : `<div class="item-sub" style="color:#4ade80;margin-top:4px">✓ Đã đạt đỉnh cao Phá Cục Giả (Chuỗi 6 · Ch.1786)!</div>`}
+        </div>
+        ${seqCost ? `<button id="btnAdvanceSeq" class="primary-btn" ${canUp ? '' : 'disabled'}>Đột Phá Chuỗi</button>` : ''}
+      </div>
+    `;
+    const seqBtn = $('btnAdvanceSeq');
+    if (seqBtn) seqBtn.onclick = () => {
+      const res = Engine.unlockOrUpgradeSequence(state);
+      if (res.ok) { Audio.playUpgradeDone(); Canvas.emitSmoke(24); }
+      showToast(res.msg, res.ok ? '#67e8f9' : '#f87171');
+      renderAll();
+    };
+
+    const sortedOddities = [...Data.ODDITIES].filter(odd => {
+      const owned = state.oddities[odd.id] !== undefined;
+      if (activeOddityFilter === 'owned') return owned;
+      if (activeOddityFilter === 'forgeable') return odd.forgeable && !owned;
+      return true;
+    }).sort((a, b) => {
+      const aOwned = state.oddities[a.id] !== undefined;
+      const bOwned = state.oddities[b.id] !== undefined;
+      if (aOwned && !bOwned) return -1;
+      if (!aOwned && bOwned) return 1;
+      const aRank = aOwned ? a.ranks[state.oddities[a.id]].rankVal : a.ranks[0].rankVal;
+      const bRank = bOwned ? b.ranks[state.oddities[b.id]].rankVal : b.ranks[0].rankVal;
+      return aRank - bRank;
+    });
+
+    $('odditiesGrid').innerHTML = sortedOddities.length ? sortedOddities.map(odd => {
+      const rank = state.oddities[odd.id];
+      const owned = rank !== undefined;
+      const curRank = owned ? odd.ranks[rank] : null;
+      const nextRank = owned ? odd.ranks[rank + 1] : (odd.forgeable ? odd.ranks[0] : null);
+      const canForge = nextRank && state.kp >= nextRank.kp && state.anomalyMat >= nextRank.mat;
+      const isMythic = curRank && curRank.rankVal <= 100;
+      const isTop1000 = curRank && !isMythic && curRank.rankVal <= 1000;
+      const badgeCls = isMythic ? 'mythic' : (isTop1000 ? 'top1000' : '');
+      const cardTierCls = isMythic ? 'tier-mythic' : (isTop1000 ? 'tier-top1000' : (owned ? 'owned' : ''));
+      const pips = odd.ranks.map((_, i) =>
+        `<span class="rank-pip ${owned && i <= rank ? `filled ${isMythic ? 'mythic' : ''}` : ''}"></span>`
+      ).join('');
+
+      return `<div class="item-card ${cardTierCls}">
+        <div>
+          <div class="item-title">${odd.icon} ${owned ? `<span class="oddity-rank-badge ${badgeCls}">${curRank.num}</span>${curRank.label}` : `<span class="oddity-rank-badge">${odd.ranks[0].num}</span>${odd.name}`}</div>
+          <div class="rank-pips">${pips}</div>
+          <div class="item-sub" style="margin-top:5px">${odd.effect}</div>
+          ${owned ? `<div class="item-quote">${curRank.quote}</div>` : `<div class="item-sub" style="margin-top:3px">${odd.forgeable ? 'Có thể rèn bằng Hệ Thống.' : 'Mở khóa qua cốt truyện hoặc nâng cấp Xe/Vũ Khí.'}</div>`}
+          ${nextRank ? `<div class="item-sub" style="color:#67e8f9;margin-top:4px">${owned ? 'Thăng hạng' : 'Rèn'}: ${nextRank.num} ${nextRank.label} (${nextRank.kp.toLocaleString('vi-VN')} KP + ${nextRank.mat} VL Quỷ Dị)</div>` : ''}
+        </div>
+        ${nextRank ? `<button class="primary-btn" data-odd="${odd.id}" ${canForge ? '' : 'disabled'}>${owned ? 'Thăng Hạng' : 'Rèn Kỳ Vật'}</button>` : ''}
+      </div>`;
+    }).join('') : `<div class="muted" style="padding:12px">Không có Kỳ Vật nào khớp bộ lọc này.</div>`;
+
+    $('odditiesGrid').querySelectorAll('button[data-odd]').forEach(btn => {
+      btn.onclick = () => {
+        const res = Engine.forgeOrUpgradeOddity(state, btn.dataset.odd);
+        if (res.ok) Audio.playUpgradeDone();
+        showToast(res.msg, res.ok ? '#a78bfa' : '#f87171');
+        renderAll();
+      };
+    });
+  }
+
+  function renderConvoyTab() {
+    const mechBtn = $('btnMechanicJob');
+    mechBtn.disabled = state.mechanicCooldownHours > 0 || state.stamina < 12;
+    mechBtn.textContent = state.mechanicCooldownHours > 0 ? `Nghỉ ${state.mechanicCooldownHours}h` : 'Nhận Sửa Xe';
+
+    $('npcGrid').innerHTML = Data.CONVOY_NPCS.map(npc => {
+      const aff = state.npcAffinity[npc.id] || 0;
+      const pct = Math.max(0, Math.min(100, Math.round((aff + 100) / 2)));
+      const color = aff >= 30 ? '#4ade80' : (aff < 0 ? '#f87171' : '#38bdf8');
+      return `<div class="item-card">
+        <div>
+          <div class="item-title">${npc.avatar} ${npc.name}</div>
+          <div class="item-sub">${npc.role}</div>
+          <div class="item-sub" style="margin-top:4px">${npc.desc}</div>
+        </div>
+        <div class="aff-wrap">
+          <div class="item-sub" style="display:flex;justify-content:space-between">
+            <span>Thiện cảm</span><strong style="color:${color}" class="mono-num">${aff >= 0 ? '+' : ''}${aff}</strong>
+          </div>
+          <div class="aff-track"><div class="aff-fill" style="width:${pct}%;background:${color}"></div></div>
+        </div>
+      </div>`;
+    }).join('');
+
+    const repBonus = state.reputation >= 55;
+    $('barterGrid').innerHTML = Data.BARTER_ITEMS.map(item => {
+      let affordable = true;
+      for (const k in item.cost) {
+        if ((state[k] || 0) < item.cost[k]) affordable = false;
+      }
+      return `<div class="item-card">
+        <div>
+          <div class="item-title">${item.label}${repBonus ? ' <span class="buff-tag" style="font-size:9.5px">+20% Uy Tín</span>' : ''}</div>
+          <div class="item-sub">${item.desc}</div>
+        </div>
+        <button class="secondary-btn" data-barter="${item.id}" ${affordable ? '' : 'disabled'}>Trao Đổi</button>
+      </div>`;
+    }).join('');
+
+    $('barterGrid').querySelectorAll('button[data-barter]').forEach(btn => {
+      btn.onclick = () => {
+        const res = Engine.barter(state, btn.dataset.barter);
+        if (res.ok) Audio.playClick();
+        showToast(res.msg, res.ok ? '#4ade80' : '#f87171');
+        renderAll();
+      };
+    });
+  }
+
+  function renderEventModal() {
+    const modal = $('eventModal');
+    const ev = state.activeEvent;
+    if (!ev || state.gameOver) {
+      modal.classList.add('hidden');
+      return;
+    }
+    modal.classList.remove('hidden');
+
+    const card = $('eventModalCard');
+    if (card) card.className = `modal-card event-card cat-${ev.category}`;
+
+    const badge = $('evBadge');
+    const labels = {
+      story: 'CỐT TRUYỆN CHÍNH',
+      anomaly: 'QUỶ DỊ XUẤT HIỆN',
+      scavenge: 'SƯU TẦM VẬT TƯ',
+      convoy: 'ĐOÀN XE & NHÂN TÂM'
+    };
+    badge.textContent = labels[ev.category] || 'SỰ KIỆN';
+    badge.className = `modal-badge ${ev.category}`;
+
+    $('evCn').textContent = ev.cn || '';
+    $('evTitle').textContent = ev.title;
+    $('evText').textContent = ev.text;
+
+    const hintEl = $('evRuleHint');
+    if (ev.ruleHint) {
+      hintEl.classList.remove('hidden');
+      const prefix = state.oddities.radio !== undefined ? '📻 [Radio #01257]: ' : '💡 Manh mối: ';
+      hintEl.textContent = prefix + ev.ruleHint;
+    } else {
+      hintEl.classList.add('hidden');
+    }
+
+    const list = $('evChoices');
+    list.innerHTML = '';
+    ev.choices.forEach((choice, idx) => {
+      const ok = Engine.meetsRequirement(state, choice);
+      const btn = document.createElement('button');
+      btn.className = 'choice-btn';
+      btn.disabled = !ok;
+      btn.innerHTML = `<div class="choice-main">${escapeHtml(choice.label)}</div>
+        <div class="choice-sub">${escapeHtml(choice.sub || '')}${!ok ? ' — (Chưa đủ điều kiện)' : ''}</div>`;
+      btn.onclick = () => {
+        const res = Engine.applyEventChoice(state, idx);
+        if (!res.ok) {
+          showToast(res.msg, '#f87171');
+          return;
+        }
+        if (res.category === 'anomaly') Audio.playCombatHit();
+        else Audio.playSystemChime();
+
+        $('outcomeText').textContent = res.result;
+        $('outcomeModal').classList.remove('hidden');
+        renderAll();
+      };
+      list.appendChild(btn);
+    });
+  }
+
+  function renderEndingModal() {
+    const modal = $('endingModal');
+    if (!state.gameOver) {
+      modal.classList.add('hidden');
+      return;
+    }
+    modal.classList.remove('hidden');
+    const map = {
+      victory: {
+        badge: 'CHIẾN THẮNG · PHÁ CỤC GIẢ',
+        title: 'Phá Cục Thế Giới Chân Thật — Khai Chiến Chương 1786!',
+        desc: 'Vượt qua 3.000 km từ Ngoại Ô Giang Thành tới tận Tầng 5 của Thập Bát Tầng Địa Ngục, bạn đã đối đầu Đông Chi Quỷ Thần và mở ra cánh cổng Thế Giới Chân Thật!'
+      },
+      mist: {
+        badge: 'TỬ VONG · THIẾT LUẬT SỐ 1',
+        title: 'Bị Sương Mù Quỷ Dị Nuốt Chửng',
+        desc: 'Bạn đã để đoàn xe khuất khỏi tầm mắt. Đèn hậu đỏ cuối cùng tắt lịm giữa màn sương đặc...'
+      },
+      hp: {
+        badge: 'TỬ VONG',
+        title: 'Gục Ngã Trên Quốc Lộ',
+        desc: 'Thương tích và đói khát đã đánh gục bạn trước khi nhìn thấy ánh đèn cuối cùng.'
+      },
+      sanity: {
+        badge: 'TỬ VONG · Ô NHIỄM',
+        title: 'Lý Trí Tan Vỡ',
+        desc: 'Huyết Nguyệt và tiếng thì thầm đã biến bạn thành một phần của bóng tối vĩnh hằng.'
+      }
+    };
+    const info = map[state.gameOver] || map.hp;
+    $('endBadge').textContent = info.badge;
+    $('endTitle').textContent = info.title;
+    $('endDesc').textContent = info.desc;
+
+    const peakVeh = Data.VEHICLES[state.stats.peakVehicleTier] || Data.VEHICLES[0];
+    $('endStats').innerHTML = `
+      <div class="end-stat"><strong>${state.day}</strong>Ngày sống sót</div>
+      <div class="end-stat"><strong>${Math.round(state.distanceKm)} km</strong>Quãng đường</div>
+      <div class="end-stat"><strong>${state.totalKpEarned.toLocaleString('vi-VN')}</strong>Tổng KP kiếm được</div>
+      <div class="end-stat"><strong>${peakVeh.name}</strong>Phương tiện đỉnh cao</div>
+      <div class="end-stat"><strong>${state.stats.anomaliesHandled}</strong>Quỷ Dị xử lý</div>
+      <div class="end-stat"><strong>${state.stats.odditiesOwned}</strong>Kỳ Vật sở hữu</div>
+    `;
+  }
+
+  function escapeHtml(str) {
+    return String(str || '').replace(/[&<>"']/g, s => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    }[s]));
+  }
+
+  function handleShortcut(e) {
+    if (e.key === 'Escape') {
+      if (!$('guideModal').classList.contains('hidden')) $('guideModal').classList.add('hidden');
+      return;
+    }
+    const tag = (e.target && e.target.tagName) || '';
+    if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+    if (!state.started || state.gameOver) return;
+    if (!$('introModal').classList.contains('hidden')) return;
+    if (!$('eventModal').classList.contains('hidden')) return;
+    if (!$('outcomeModal').classList.contains('hidden')) return;
+
+    const k = e.key.toLowerCase();
+    if (e.code === 'Space') {
+      e.preventDefault();
+      state.paused = !state.paused;
+      Audio.playClick();
+      renderHeader();
+    } else if (k === '1') document.querySelector('[data-mode="camp"]').click();
+    else if (k === '2') document.querySelector('[data-mode="eco"]').click();
+    else if (k === '3') document.querySelector('[data-mode="cruise"]').click();
+    else if (k === '4') document.querySelector('[data-mode="boost"]').click();
+    else if (k === 'e') !$('btnScavenge').disabled && $('btnScavenge').click();
+    else if (k === 'c') !$('btnSmokeCalm').disabled && $('btnSmokeCalm').click();
+    else if (k === 'v') !$('btnSmokeVeil').disabled && $('btnSmokeVeil').click();
+    else if (k === 'x') !$('btnSmokeBlade').disabled && $('btnSmokeBlade').click();
+    else if (k === 'h') !$('btnUseMed').disabled && $('btnUseMed').click();
+  }
+
+  function bindEvents() {
+    document.querySelectorAll('.diff-btn').forEach(btn => {
+      btn.onclick = () => {
+        selectedDiff = btn.dataset.diff;
+        document.querySelectorAll('.diff-btn').forEach(b => b.classList.toggle('active', b === btn));
+      };
+    });
+
+    $('btnStartGame').onclick = () => {
+      Audio.playRadioStatic();
+      state = Engine.createInitialState(selectedDiff);
+      state.started = true;
+      $('introModal').classList.add('hidden');
+      Engine.checkEvents(state);
+      renderAll();
+    };
+
+    const saved = Engine.loadState();
+    if (saved) {
+      $('btnContinueSave').classList.remove('hidden');
+      $('btnContinueSave').onclick = () => {
+        Audio.playSystemChime();
+        state = saved;
+        state.started = true;
+        $('introModal').classList.add('hidden');
+        renderAll();
+        showToast('Đã khôi phục bản lưu!', '#4ade80');
+      };
+    }
+
+    $('btnOutcomeOk').onclick = () => {
+      $('outcomeModal').classList.add('hidden');
+      if (!state.gameOver && !state.activeEvent) state.paused = false;
+      renderAll();
+    };
+
+    $('btnPause').onclick = () => { state.paused = true; Audio.playClick(); renderHeader(); };
+    $('btnSpeed1').onclick = () => { state.paused = false; state.speedMult = 1; Audio.playClick(); renderHeader(); };
+    $('btnSpeed2').onclick = () => { state.paused = false; state.speedMult = 2; Audio.playClick(); renderHeader(); };
+    $('btnMute').onclick = () => { Audio.toggleMute(); renderHeader(); };
+    $('btnSave').onclick = () => {
+      const ok = Engine.saveState(state);
+      showToast(ok ? 'Đã lưu tiến trình!' : 'Không thể lưu.', ok ? '#4ade80' : '#f87171');
+    };
+    $('btnGuide').onclick = () => $('guideModal').classList.remove('hidden');
+    $('btnCloseGuide').onclick = () => $('guideModal').classList.add('hidden');
+    $('btnNew').onclick = () => {
+      if (confirm('Bắt đầu lại hành trình mới từ Ngày 1?')) {
+        Engine.clearSave();
+        $('introModal').classList.remove('hidden');
+      }
+    };
+    $('btnRestartEnding').onclick = () => {
+      Engine.clearSave();
+      $('endingModal').classList.add('hidden');
+      $('introModal').classList.remove('hidden');
+    };
+
+    document.querySelectorAll('.mode-btn').forEach(btn => {
+      btn.onclick = () => {
+        state.driveMode = btn.dataset.mode;
+        Audio.playClick();
+        renderControls();
+        renderHeader();
+      };
+    });
+
+    $('btnScavenge').onclick = () => {
+      const res = Engine.triggerScavenge(state);
+      if (!res.ok) showToast(res.msg, '#f87171');
+      else if (res.event.category === 'anomaly') Audio.playAnomalyAlert();
+      else Audio.playClick();
+      renderAll();
+    };
+
+    $('btnSmokeCalm').onclick = () => {
+      const res = Engine.useSmokeSkill(state, 'smoke_calm');
+      if (res.ok) { Audio.playSmokePuff(); Canvas.emitSmoke(12); }
+      showToast(res.msg, res.ok ? '#cbd5e1' : '#f87171');
+      renderAll();
+    };
+    $('btnSmokeVeil').onclick = () => {
+      const res = Engine.useSmokeSkill(state, 'smoke_veil');
+      if (res.ok) { Audio.playSmokePuff(); Canvas.emitSmoke(26); }
+      showToast(res.msg, res.ok ? '#67e8f9' : '#f87171');
+      renderAll();
+    };
+    $('btnSmokeBlade').onclick = () => {
+      const res = Engine.useSmokeSkill(state, 'smoke_blade');
+      if (res.ok) { Audio.playCombatHit(); Canvas.emitSmoke(24); }
+      showToast(res.msg, res.ok ? '#a78bfa' : '#f87171');
+      renderAll();
+    };
+    $('btnUseMed').onclick = () => {
+      const res = Engine.useMedkit(state);
+      if (res.ok) Audio.playClick();
+      showToast(res.msg, res.ok ? '#4ade80' : '#f87171');
+      renderAll();
+    };
+    $('btnQuickLoan').onclick = () => {
+      const res = Engine.borrowLoan(state);
+      if (res.ok) Audio.playSystemChime();
+      showToast(res.msg, res.ok ? '#22d3ee' : '#f87171');
+      renderAll();
+    };
+
+    $('btnMechanicJob').onclick = () => {
+      const res = Engine.doMechanicRepair(state);
+      if (res.ok) Audio.playSystemChime();
+      showToast(res.msg, res.ok ? '#4ade80' : '#f87171');
+      renderAll();
+    };
+
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.onclick = () => {
+        const target = btn.dataset.tab;
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b === btn));
+        document.querySelectorAll('.tab-pane').forEach(p => p.classList.toggle('active', p.id === `tab-${target}`));
+        Audio.playClick();
+      };
+    });
+
+    document.querySelectorAll('[data-log-filter]').forEach(btn => {
+      btn.onclick = () => {
+        activeLogFilter = btn.dataset.logFilter;
+        document.querySelectorAll('[data-log-filter]').forEach(b => b.classList.toggle('active', b === btn));
+        renderJourneyTab();
+      };
+    });
+
+    document.querySelectorAll('[data-odd-filter]').forEach(btn => {
+      btn.onclick = () => {
+        activeOddityFilter = btn.dataset.oddFilter;
+        document.querySelectorAll('[data-odd-filter]').forEach(b => b.classList.toggle('active', b === btn));
+        renderSequenceTab();
+      };
+    });
+
+    window.addEventListener('keydown', handleShortcut);
+  }
+
+  function loop(now) {
+    const dt = (now - lastFrameTime) / 1000;
+    lastFrameTime = now;
+
+    if (state.started && !state.paused && !state.activeEvent && !state.gameOver) {
+      const sim = Engine.stepSimulation(state, dt);
+      if (sim.ticked) {
+        if (sim.lastTick && sim.lastTick.upgraded) {
+          Audio.playUpgradeDone();
+          showToast(`Hoàn tất: ${sim.lastTick.upgraded.name}!`, '#4ade80');
+        }
+        if (sim.lastTick && sim.lastTick.triggered) {
+          if (sim.lastTick.triggered.category === 'anomaly') Audio.playAnomalyAlert();
+          else Audio.playRadioStatic();
+        }
+        if (state.convoyGap >= 70 && state.hour % 2 === 0) Audio.playWarningBeep();
+        if (sim.lastTick && sim.lastTick.newDay) Engine.saveState(state);
+        renderAll();
+      }
+    }
+
+    Canvas.render(state, dt);
+    requestAnimationFrame(loop);
+  }
+
+  function boot() {
+    Canvas.init($('highwayCanvas'));
+    bindEvents();
+    renderAll();
+    requestAnimationFrame(loop);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', boot);
+  } else {
+    boot();
+  }
+})(typeof window !== 'undefined' ? window : globalThis);

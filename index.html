@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chuỗi Lộ Trình: Đừng Tụt Lại! — 序列公路：不要掉队！</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-weather="overcast" data-night="false" data-danger="false" data-abyss="false">
+  <!-- Dynamic screen-edge atmosphere vignette (Blood Moon / Mist Danger / Abyss) -->
+  <div id="atmosphereVignette" class="atmosphere-vignette" aria-hidden="true"></div>
+  <!-- Global floating toast stack -->
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <div class="app-shell">
+    <!-- TOP HUD -->
+    <header class="top-hud">
+      <div class="brand-block">
+        <div class="brand-title-row">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <span class="brand-title">CHUỖI LỘ TRÌNH: ĐỪNG TỤT LẠI!</span>
+        </div>
+        <div class="brand-sub">序列公路：不要掉队！ · Mô Phỏng Sinh Tồn Siêu Phàm</div>
+      </div>
+
+      <div class="progress-block">
+        <div class="progress-meta">
+          <span id="zoneLabel" class="zone-label-top">Ngoại Ô Giang Thành</span>
+          <span id="distLabel" class="mono-num">0 / 3000 km</span>
+        </div>
+        <div class="progress-track milestone-track">
+          <div id="distBar" class="progress-fill"></div>
+          <span class="track-tick" style="left:25%"></span>
+          <span class="track-tick" style="left:50%"></span>
+          <span class="track-tick" style="left:75%"></span>
+          <span class="track-tick abyss-tick" style="left:86.6%"></span>
+        </div>
+      </div>
+
+      <div class="clock-block">
+        <div id="clockLabel" class="clock-main mono-num">Ngày 1 · 10:00</div>
+        <div id="weatherBadge" class="weather-badge">☁️ U Ám</div>
+      </div>
+
+      <div class="top-controls">
+        <div class="speed-group" role="group" aria-label="Tốc độ mô phỏng">
+          <button id="btnPause" class="ctrl-btn active" title="Tạm dừng / Tiếp tục (Space)">⏸</button>
+          <button id="btnSpeed1" class="ctrl-btn" title="Tốc độ 1x">1x</button>
+          <button id="btnSpeed2" class="ctrl-btn" title="Tốc độ 2x">2x</button>
+        </div>
+        <div class="util-group">
+          <button id="btnMute" class="ctrl-btn icon-btn" title="Bật/Tắt âm thanh">🔊</button>
+          <button id="btnSave" class="ctrl-btn icon-btn" title="Lưu tiến trình">💾</button>
+          <button id="btnGuide" class="ctrl-btn icon-btn" title="Cẩm nang sinh tồn (?)">?</button>
+          <button id="btnNew" class="ctrl-btn icon-btn danger-outline" title="Chơi lại">↺</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- HERO HIGHWAY CANVAS -->
+    <section class="stage-card">
+      <canvas id="highwayCanvas" class="highway-canvas"></canvas>
+      <div class="canvas-vignette" aria-hidden="true"></div>
+      <div id="gapAlertPill" class="stage-pill pill-left safe">ĐANG THEO ĐOÀN · 0</div>
+      <div id="speedPill" class="stage-pill pill-center mono-num">Xe: 14 km/h · Đoàn: 12 km/h</div>
+      <div id="upgradePill" class="stage-pill pill-right hidden"></div>
+      <div class="radio-ticker">
+        <span class="radio-led" aria-hidden="true"></span>
+        <span class="radio-tag">RADIO</span>
+        <span id="radioText" class="radio-text">Zzz... Thượng Hỗ đã thất thủ trở thành vùng cấm!</span>
+      </div>
+    </section>
+
+    <!-- DRIVE & QUICK ACTION BAR -->
+    <section class="action-bar">
+      <div class="drive-group" role="group" aria-label="Chế độ di chuyển">
+        <button data-mode="camp" class="mode-btn" title="Phím 1">🏕 Cắm Trại <kbd>1</kbd></button>
+        <button data-mode="eco" class="mode-btn" title="Phím 2">🛞 Tiết Kiệm <kbd>2</kbd></button>
+        <button data-mode="cruise" class="mode-btn active" title="Phím 3">🚗 Theo Đoàn <kbd>3</kbd></button>
+        <button data-mode="boost" class="mode-btn" title="Phím 4">🔥 Tăng Tốc <kbd>4</kbd></button>
+      </div>
+      <div class="quick-group">
+        <button id="btnScavenge" class="quick-btn" title="Phím E">🔍 Sưu Tầm <kbd>E</kbd></button>
+        <button id="btnSmokeCalm" class="quick-btn" title="Phím C">🚬 Hút Thuốc <kbd>C</kbd></button>
+        <button id="btnSmokeVeil" class="quick-btn seq-btn" title="Phím V">💨 Yên Ẩn <kbd>V</kbd></button>
+        <button id="btnSmokeBlade" class="quick-btn seq-btn" title="Phím X">⚔️ Yên Trảm <kbd>X</kbd></button>
+        <button id="btnUseMed" class="quick-btn" title="Phím H">💊 Thuốc <kbd>H</kbd></button>
+        <button id="btnQuickLoan" class="quick-btn sys-btn">💳 Vay 300 KP</button>
+      </div>
+    </section>
+
+    <!-- MAIN TWO-COLUMN DASHBOARD -->
+    <main class="main-grid">
+      <!-- LEFT SIDEBAR -->
+      <aside class="left-col">
+        <div class="panel">
+          <div class="panel-header-row">
+            <h3 class="panel-title">CHỈ SỐ SINH TỒN</h3>
+            <span class="panel-hint mono-num">SPACE: ⏸/▶</span>
+          </div>
+          <div class="vital-list">
+            <div id="vitalRowHp" class="vital-row">
+              <span>❤️ Sinh Lực</span><span id="valHp" class="mono-num">100</span>
+              <div class="bar"><div id="barHp" class="bar-fill hp"></div></div>
+            </div>
+            <div id="vitalRowSanity" class="vital-row">
+              <span>🧠 Tinh Thần</span><span id="valSanity" class="mono-num">100</span>
+              <div class="bar"><div id="barSanity" class="bar-fill sanity"></div></div>
+            </div>
+            <div id="vitalRowStamina" class="vital-row">
+              <span>🏃 Thể Lực</span><span id="valStamina" class="mono-num">100</span>
+              <div class="bar"><div id="barStamina" class="bar-fill stamina"></div></div>
+            </div>
+            <div id="vitalRowFood" class="vital-row">
+              <span>🍜 Lương Thực</span><span id="valFood" class="mono-num">20</span>
+              <div class="bar"><div id="barFood" class="bar-fill food"></div></div>
+            </div>
+            <div id="vitalRowWater" class="vital-row">
+              <span>💧 Nước Sạch</span><span id="valWater" class="mono-num">18</span>
+              <div class="bar"><div id="barWater" class="bar-fill water"></div></div>
+            </div>
+            <div id="vitalRowPower" class="vital-row">
+              <span>⚡ Điện / Năng Lượng</span><span id="valPower" class="mono-num">20</span>
+              <div class="bar"><div id="barPower" class="bar-fill power"></div></div>
+            </div>
+            <div id="vitalRowGap" class="vital-row">
+              <span>🌫️ Khoảng Cách Tụt Lại</span><span id="valGap" class="mono-num">0%</span>
+              <div class="bar"><div id="barGap" class="bar-fill gap"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h3 class="panel-title">TÀI NGUYÊN &amp; ĐIỂM SÁT LỤC</h3>
+          <div class="res-grid">
+            <div class="res-card highlight">
+              <div class="res-top-row">
+                <div class="res-label">💀 Điểm Sát Lục (KP)</div>
+                <span id="resKpMult" class="mult-badge mono-num">x1.00</span>
+              </div>
+              <div id="resKp" class="res-val kp-big mono-num">0</div>
+              <div id="resLoanBadge" class="res-sub"></div>
+            </div>
+            <div class="res-card">
+              <div class="res-label">🚬 Thuốc Lá</div>
+              <div id="resCig" class="res-val mono-num">9</div>
+            </div>
+            <div class="res-card">
+              <div class="res-label">⚙️ Linh Kiện Xe</div>
+              <div id="resParts" class="res-val mono-num">2</div>
+            </div>
+            <div class="res-card">
+              <div class="res-label">🏹 Nỏ Tiễn</div>
+              <div id="resBolts" class="res-val mono-num">10</div>
+            </div>
+            <div class="res-card">
+              <div class="res-label">💊 Thuốc Men</div>
+              <div id="resMeds" class="res-val mono-num">2</div>
+            </div>
+            <div class="res-card">
+              <div class="res-label">🔮 VL Quỷ Dị</div>
+              <div id="resMat" class="res-val mono-num">0</div>
+            </div>
+            <div class="res-card">
+              <div class="res-label">🤝 Uy Tín Đoàn</div>
+              <div id="resRep" class="res-val mono-num">25</div>
+            </div>
+            <div class="res-card res-span-2">
+              <div class="res-top-row">
+                <div class="res-label">🩸 Tàn Nhẫn</div>
+                <div id="resRuth" class="res-val mono-num" style="font-size:14px">30</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h3 class="panel-title">PHƯƠNG TIỆN &amp; TRẠNG THÁI</h3>
+          <div id="vehicleSummary" class="veh-summary"></div>
+          <div id="buffList" class="buff-list"></div>
+        </div>
+      </aside>
+
+      <!-- RIGHT TABS -->
+      <section class="right-col panel">
+        <nav class="tab-nav">
+          <button data-tab="journey" class="tab-btn active">🛣️ Hành Trình</button>
+          <button data-tab="system" class="tab-btn">⚡ Hệ Thống <span id="badgeSystem" class="tab-dot hidden" title="Có nâng cấp khả dụng"></span></button>
+          <button data-tab="sequence" class="tab-btn">🚬 Chuỗi &amp; Kỳ Vật <span id="badgeSequence" class="tab-dot hidden" title="Có đột phá / rèn Kỳ Vật"></span></button>
+          <button data-tab="convoy" class="tab-btn">🤝 Đoàn Xe <span id="badgeConvoy" class="tab-dot hidden" title="Có việc Thợ Cơ Khí"></span></button>
+        </nav>
+
+        <div id="tab-journey" class="tab-pane active">
+          <div id="activeZoneBanner" class="zone-banner"></div>
+          <div class="zone-strip" id="zoneStrip"></div>
+          <div class="log-header">
+            <span>NHẬT KÝ SINH TỒN</span>
+            <div class="filter-pills log-filters" role="group" aria-label="Lọc nhật ký">
+              <button data-log-filter="all" class="filter-pill active">Tất Cả</button>
+              <button data-log-filter="system" class="filter-pill">Hệ Thống</button>
+              <button data-log-filter="warn" class="filter-pill">Quỷ Dị</button>
+              <button data-log-filter="good" class="filter-pill">Vật Tư</button>
+            </div>
+            <span id="toastText" class="toast-inline"></span>
+          </div>
+          <div id="logFeed" class="log-feed"></div>
+        </div>
+
+        <div id="tab-system" class="tab-pane">
+          <div id="vehicleUpgradeBox" class="sub-card"></div>
+          <div id="loanBox" class="sub-card"></div>
+          <h4 class="section-subtitle">MÔ-ĐUN VẬT TƯ NÂNG CẤP</h4>
+          <div id="modulesGrid" class="modules-grid"></div>
+        </div>
+
+        <div id="tab-sequence" class="tab-pane">
+          <div id="sequenceBox" class="sub-card"></div>
+          <div class="section-header-row">
+            <h4 class="section-subtitle" style="margin:0">BỘ SƯU TẬP KỲ VẬT (Số càng nhỏ càng mạnh)</h4>
+            <div class="filter-pills oddity-filters" role="group" aria-label="Lọc Kỳ Vật">
+              <button data-odd-filter="all" class="filter-pill active">Tất Cả</button>
+              <button data-odd-filter="owned" class="filter-pill">Đã Sở Hữu</button>
+              <button data-odd-filter="forgeable" class="filter-pill">Có Thể Rèn</button>
+            </div>
+          </div>
+          <div id="odditiesGrid" class="oddities-grid"></div>
+        </div>
+
+        <div id="tab-convoy" class="tab-pane">
+          <div class="sub-card mechanic-card">
+            <div>
+              <strong>🔧 Vỏ Bọc: Chuỗi Thợ Cơ Khí Giả</strong>
+              <p class="muted">Nhận sửa xe hỏng trong đoàn để đổi Thuốc Lá, Lương Thực &amp; Uy Tín mà không lộ Hệ Thống.</p>
+            </div>
+            <button id="btnMechanicJob" class="primary-btn">Nhận Sửa Xe</button>
+          </div>
+          <h4 class="section-subtitle">NHÂN VẬT CHÍNH TRONG ĐOÀN XE</h4>
+          <div id="npcGrid" class="npc-grid"></div>
+          <h4 class="section-subtitle">GIAO DỊCH VẬT TƯ</h4>
+          <div id="barterGrid" class="barter-grid"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- INTRO MODAL -->
+  <div id="introModal" class="modal-backdrop">
+    <div class="modal-card intro-card">
+      <div class="modal-badge">CHƯƠNG 1 · PHÁT THANH CUỐI CÙNG</div>
+      <div class="radio-wave" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+      </div>
+      <h1 class="intro-title">CHUỖI LỘ TRÌNH:<br /><span>ĐỪNG TỤT LẠI!</span></h1>
+      <div class="intro-cn">序列公路：不要掉队！ · Ch.1 → Ch.1786</div>
+      <p class="intro-quote">
+        “Zzz... Hiện tại là 10:23 ngày 13/10/2030. Thượng Hỗ đã thất thủ trở thành vùng cấm!
+        Đừng nhìn thẳng Huyết Nguyệt quá 3 giây, đừng chào hỏi cái bóng dưới đèn đường, đừng tin người thân đã chết sống lại!
+        Hạt giống nhân loại... vĩnh viễn không tắt...”
+      </p>
+      <div class="iron-laws">
+        <div class="law-card">
+          <div class="law-num">THIẾT LUẬT 1</div>
+          <div>ĐỪNG TỤT LẠI! Tụt khỏi đoàn xe = bị sương mù quỷ dị nuốt chửng!</div>
+        </div>
+        <div class="law-card">
+          <div class="law-num">THIẾT LUẬT 2</div>
+          <div>Tích trữ vật tư, tiến hóa <em>Xe Đạp Nhị Bát</em> → <em>Quái Vật Bán Tải #00785</em> và đột phá <em>Chuỗi Siêu Phàm</em>!</div>
+        </div>
+      </div>
+      <div class="diff-select">
+        <button data-diff="normal" class="diff-btn active">
+          <strong>🌤️ Tiêu Chuẩn</strong>
+          <small>Cân bằng · Tài nguyên ổn định</small>
+        </button>
+        <button data-diff="bloodmoon" class="diff-btn">
+          <strong>🩸 Huyết Nguyệt (Khó)</strong>
+          <small>Tốc độ đoàn cao · +15% KP</small>
+        </button>
+      </div>
+      <div class="modal-actions">
+        <button id="btnContinueSave" class="secondary-btn hidden">Tiếp Tục Bản Lưu</button>
+        <button id="btnStartGame" class="primary-btn large">BẮT ĐẦU HÀNH TRÌNH (0 / 3000 km)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- EVENT MODAL -->
+  <div id="eventModal" class="modal-backdrop hidden">
+    <div id="eventModalCard" class="modal-card event-card">
+      <div class="modal-header-row">
+        <span id="evBadge" class="modal-badge">SỰ KIỆN</span>
+        <span id="evCn" class="ev-cn"></span>
+      </div>
+      <h2 id="evTitle" class="modal-title"></h2>
+      <div id="evText" class="ev-text"></div>
+      <div id="evRuleHint" class="rule-hint hidden"></div>
+      <div id="evChoices" class="choices-list"></div>
+    </div>
+  </div>
+
+  <!-- OUTCOME POPUP MODAL -->
+  <div id="outcomeModal" class="modal-backdrop hidden">
+    <div class="modal-card outcome-card">
+      <div class="modal-badge">KẾT QUẢ</div>
+      <div id="outcomeText" class="ev-text"></div>
+      <div class="modal-actions">
+        <button id="btnOutcomeOk" class="primary-btn">Tiếp Tục Lộ Trình</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- GUIDE MODAL -->
+  <div id="guideModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-badge">CẨM NANG SINH TỒN</div>
+      <h2 class="modal-title">Quy Tắc Trên Quốc Lộ Chuỗi Siêu Phàm</h2>
+      <div class="guide-content">
+        <h4>1. Hai Thiết Luật Của Đoàn Xe (0 → 3.000 km · 12 Khu Vực)</h4>
+        <p>• <strong>Đừng tụt lại:</strong> Đoàn xe di chuyển từ 05:00 đến 21:00 và cắm trại ban đêm. Nếu thanh <em>Tụt Lại</em> chạm 100%, bạn sẽ bị sương mù quỷ dị nuốt chửng.</p>
+        <p>• <strong>Tích trữ vật tư:</strong> Lương thực, Nước sạch và Thuốc lá giúp bạn sống sót và giao dịch trong đoàn xe.</p>
+        <h4>2. Hệ Thống Nâng Cấp &amp; Điểm Sát Lục (KP)</h4>
+        <p>• Ngay đầu game bạn có thể vay <strong>300 Điểm Sát Lục</strong> (hạn 30 ngày) để nâng cấp <em>Xe Đạp Nhị Bát</em> thành <em>Xe Ba Gác Địa Hình</em>.</p>
+        <p>• Dùng <strong>Linh Kiện Xe</strong> khi nâng cấp phương tiện giúp giảm tới <strong>35% KP</strong>.</p>
+        <p>• Kiếm KP bằng cách: hạ kẻ cướp/kẻ trộm, dùng quy tắc hoặc Kỳ Vật đả thương Quỷ Dị, chọn phương án đối phó của Hệ Thống, hoặc thi triển <em>Yên Trảm</em>.</p>
+        <h4>3. Chuỗi Siêu Phàm &amp; Kỳ Vật</h4>
+        <p>• Bên ngoài bạn đóng vai <strong>Chuỗi Thợ Cơ Khí Giả</strong>; thực chất bạn tu luyện <strong>Con Đường Siêu Phàm · Yên Chi Sứ Đồ</strong> (Chuỗi 1 Yên Đồ → Chuỗi 6 Phá Cục Giả).</p>
+        <p>• Bộ sưu tập gồm <strong>12 Kỳ Vật</strong> bám sát tới chương 1786 (#00001 Hắc Vô Thường, #00049 Hắc Tâm, #00213 Chấp Niệm, #00777 Bách Quỷ Thực, #00785 Quái Vật Bán Tải...).</p>
+        <h4>4. Phím Tắt Nhanh</h4>
+        <p><kbd>Space</kbd> Tạm dừng/Tiếp tục · <kbd>1</kbd>–<kbd>4</kbd> Chế độ lái · <kbd>E</kbd> Sưu tầm · <kbd>C</kbd> Hút thuốc · <kbd>V</kbd> Yên Ẩn · <kbd>X</kbd> Yên Trảm · <kbd>H</kbd> Dùng thuốc · <kbd>Esc</kbd> Đóng cẩm nang.</p>
+      </div>
+      <div class="modal-actions">
+        <button id="btnCloseGuide" class="primary-btn">Đã Hiểu</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ENDING MODAL -->
+  <div id="endingModal" class="modal-backdrop hidden">
+    <div class="modal-card outcome-card">
+      <div id="endBadge" class="modal-badge">KẾT THÚC</div>
+      <h2 id="endTitle" class="modal-title"></h2>
+      <p id="endDesc" class="ev-text"></p>
+      <div id="endStats" class="end-stats-grid"></div>
+      <div class="modal-actions">
+        <button id="btnRestartEnding" class="primary-btn large">Chơi Lại Hành Trình Mới</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/engine.js"></script>
+  <script src="js/canvas.js"></script>
+  <script src="js/ui.js"></script>
+</body>
+</html>
