@@ -382,7 +382,7 @@
             <strong>Tiến Hóa Phương Tiện: ${curVeh.name} → ${nextVeh.name}</strong>
             <div class="item-sub">${nextVeh.desc}</div>
             <div class="item-sub" style="color:#67e8f9;margin-top:4px">
-              Tốc độ: ${curVeh.speed} → ${nextVeh.speed} km/h · Thời gian: ${nextCost.hours}h · Thủ: ${curVeh.defense} → ${nextVeh.defense}
+              Tốc độ: ${curVeh.speed} → ${nextVeh.speed} km/h · Thời gian: ${nextCost.hours}h · Thủ: ${curVeh.defense} → ${nextVeh.defense}${nextCost.toolkitDiscountPct > 0 ? ` · Giảm thêm -${nextCost.toolkitDiscountPct}% từ công cụ/con đường/đoàn xe/Kỳ Vật` : ''}
             </div>
             ${nextCost.maxParts > 0 ? `<label class="item-sub" style="display:flex;align-items:center;gap:6px;margin-top:6px;cursor:pointer">
               <input type="checkbox" id="chkUseParts" ${usePartsDiscount ? 'checked' : ''} />
@@ -793,7 +793,9 @@
       return;
     }
 
-    const selBranchId = selectedPathNode.branch === 'base' ? activeBranchId : selectedPathNode.branch;
+    const selBranchId = (selectedPathNode.branch === 'base' || !Data.PATHWAY_BRANCHES[selectedPathNode.branch])
+      ? activeBranchId
+      : selectedPathNode.branch;
     const selBranch = Data.PATHWAY_BRANCHES[selBranchId] || branchObj;
     const selLv = Math.max(1, Math.min(9, selectedPathNode.lv || Math.max(1, state.sequenceLevel)));
     const selTier = selBranch.tiers[selLv];

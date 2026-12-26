@@ -104,7 +104,8 @@
     const toolkitDiscount = (state.modules.toolkit || 0) * 0.08;
     const pwDiscount = (getPlayerPathway(state).bonuses || {}).upgradeDiscount || 0;
     const cvDiscount = (getPlayerConvoy(state).bonuses || {}).upgradeDiscount || 0;
-    const totalMult = Math.max(0.4, 1 - toolkitDiscount - pwDiscount - cvDiscount);
+    const oddDiscount = state.oddities && state.oddities.vending_coin !== undefined ? 0.15 : 0;
+    const totalMult = Math.max(0.35, 1 - toolkitDiscount - pwDiscount - cvDiscount - oddDiscount);
     const kp = Math.max(40, Math.round(next.kp * totalMult));
     return {
       moduleId,
@@ -125,10 +126,11 @@
     const toolkitDiscount = (state.modules.toolkit || 0) * 0.08;
     const pwDiscount = (getPlayerPathway(state).bonuses || {}).upgradeDiscount || 0;
     const cvDiscount = (getPlayerConvoy(state).bonuses || {}).upgradeDiscount || 0;
+    const oddDiscount = state.oddities && state.oddities.vending_coin !== undefined ? 0.15 : 0;
     const maxParts = veh.maxPartsDiscount || 0;
     const partsUsed = useParts ? Math.min(maxParts, Math.floor(state.parts)) : 0;
     const partDiscount = maxParts > 0 ? (partsUsed / maxParts) * 0.35 : 0;
-    const totalMult = Math.max(0.4, 1 - partDiscount - toolkitDiscount - pwDiscount - cvDiscount);
+    const totalMult = Math.max(0.35, 1 - partDiscount - toolkitDiscount - pwDiscount - cvDiscount - oddDiscount);
     const kp = Math.max(100, Math.round(veh.kpCost * totalMult));
     return {
       tier: nextTier,
@@ -139,7 +141,7 @@
       maxParts,
       hours: veh.hours,
       partDiscountPct: Math.round(partDiscount * 100),
-      toolkitDiscountPct: Math.round((toolkitDiscount + pwDiscount + cvDiscount) * 100)
+      toolkitDiscountPct: Math.round((toolkitDiscount + pwDiscount + cvDiscount + oddDiscount) * 100)
     };
   }
 
@@ -152,14 +154,15 @@
     const r = def.ranks[targetRank];
     const pwDiscount = (getPlayerPathway(state).bonuses || {}).forgeDiscount || 0;
     const cvDiscount = (getPlayerConvoy(state).bonuses || {}).forgeDiscount || 0;
-    const kp = r.kp > 0 ? Math.max(50, Math.round(r.kp * Math.max(0.5, 1 - pwDiscount - cvDiscount))) : 0;
+    const totalDisc = Math.min(0.5, pwDiscount + cvDiscount);
+    const kp = r.kp > 0 ? Math.max(50, Math.round(r.kp * (1 - totalDisc))) : 0;
     return {
       rankIdx: targetRank,
       rank: r,
       kp,
       baseKp: r.kp,
       mat: r.mat,
-      discountPct: Math.round(pwDiscount * 100),
+      discountPct: Math.round(totalDisc * 100),
       isForge: curRank === undefined
     };
   }
@@ -212,6 +215,7 @@
         mult += odd.ranks[rank].kpBonus || 0;
       }
     }
+    if (state.oddities && state.oddities.silent_vanish !== undefined && state.isNight) mult += 0.18;
     if (state.flags && state.flags.tributeZengwu) mult += 0.15;
     if (hasAllyPerk(state, 'nana')) mult += 0.15;
     if (hasAllyPerk(state, 'pinkgirl')) mult += 0.1;
@@ -261,7 +265,7 @@
     }
 
     const state = {
-      version: 4,
+      version: 5,
       difficulty: diff,
       playMode,
       playerName: sanitizePlayerName(opts.playerName, playMode),
@@ -326,6 +330,7 @@
       mechanicCooldownHours: 0,
       scavengeCooldownHours: 0,
       randomEventCooldown: 2,
+      lastRandomEventId: null,
       mistSavedOnce: false,
       wuchangSavedOnce: false,
 
@@ -396,7 +401,8 @@
       ? parsed.playerName.replace(/\s+/g, ' ').trim().slice(0, 24)
       : 'Trần Dã';
     merged.godDomainCooldown = typeof parsed.godDomainCooldown === 'number' ? parsed.godDomainCooldown : 0;
-    merged.version = 4;
+    merged.lastRandomEventId = typeof parsed.lastRandomEventId === 'string' ? parsed.lastRandomEventId : null;
+    merged.version = 5;
     return merged;
   }
 
@@ -447,7 +453,8 @@
     let speed = veh.speed * mult;
     const pwSpeedBonus = (getPlayerPathway(state).bonuses || {}).speedBonus || 0;
     const cvSpeedBonus = (getPlayerConvoy(state).bonuses || {}).speedBonus || 0;
-    if (pwSpeedBonus || cvSpeedBonus) speed *= (1 + pwSpeedBonus + cvSpeedBonus);
+    const whaleSpeedBonus = state.oddities && state.oddities.empty_whale_scale !== undefined ? 0.1 : 0;
+    if (pwSpeedBonus || cvSpeedBonus || whaleSpeedBonus) speed *= (1 + pwSpeedBonus + cvSpeedBonus + whaleSpeedBonus);
     if (state.sequenceLevel >= 9) speed *= 1.18;
     else if (state.sequenceLevel >= 7) speed *= 1.08;
 
@@ -459,7 +466,7 @@
       speed *= Math.min(1.0, 0.78 + canopyLv * 0.05 + sunBonus);
     }
     if (state.weather === 'mist' && !veh.mistImmune) {
-      speed *= state.oddities.lantern !== undefined ? 0.96 : 0.88;
+      speed *= state.oddities.empty_whale_scale !== undefined ? 0.97 : (state.oddities.lantern !== undefined ? 0.96 : 0.88);
     }
     if (state.activeUpgrade && state.activeUpgrade.type === 'vehicle') speed *= 0.75;
     return Math.round(speed * 10) / 10;
@@ -648,14 +655,22 @@
       state.cigarettes -= 3;
       const baseKp = state.sequenceLevel >= 9 ? 4800 : (state.sequenceLevel >= 7 ? 2800 : (state.sequenceLevel >= 6 ? 1800 : (state.sequenceLevel >= 4 ? 1100 : 720)));
       const allyBoost = hasAllyPerk(state, 'jiangrou') ? 1.25 : 1.0;
-      const bonusKp = Math.round(baseKp * getKpMultiplier(state) * allyBoost);
+      const oddStrikeBoost = (state.oddities.blood_tear !== undefined ? 1.15 : 1.0)
+        * (state.oddities.fire_dragon_sword !== undefined ? 1.15 : 1.0)
+        * (state.oddities.diesheng_blade !== undefined ? 1.2 : 1.0);
+      const bonusKp = Math.round(baseKp * getKpMultiplier(state) * allyBoost * oddStrikeBoost);
       state.kp += bonusKp;
       state.totalKpEarned += bonusKp;
+      let extraMatMsg = '';
+      if (state.oddities.diesheng_blade !== undefined && Math.random() < 0.3) {
+        state.anomalyMat += 1;
+        extraMatMsg = ', +1 VL Quỷ Dị (Diệt Sinh)';
+      }
       state.sanity = clamp(state.sanity + 6 + bonusSan, 0, 100);
       state.convoyGap = clamp(state.convoyGap - 8, -20, 100);
       state.stats.anomaliesHandled++;
-      addLog(state, 'system', `【${strikeName}!】 Công phá bóng tối! +${bonusKp.toLocaleString('vi-VN')} KP!`);
-      return { ok: true, msg: `${strikeName}! +${bonusKp.toLocaleString('vi-VN')} KP` };
+      addLog(state, 'system', `【${strikeName}!】 Công phá bóng tối! +${bonusKp.toLocaleString('vi-VN')} KP${extraMatMsg}!`);
+      return { ok: true, msg: `${strikeName}! +${bonusKp.toLocaleString('vi-VN')} KP${extraMatMsg}` };
     }
     if (skillType === 'smoke_domain') {
       if (state.sequenceLevel < 7) return { ok: false, msg: 'Cần đạt Danh Sách 7+ để khai mở Thần Vực!' };
@@ -666,7 +681,9 @@
       const branch = getSequenceBranch(state);
       const baseKp = state.sequenceLevel >= 9 ? 12000 : (state.sequenceLevel >= 8 ? 6500 : 3500);
       const allyBoost = hasAllyPerk(state, 'jiangrou') ? 1.25 : 1.0;
-      const bonusKp = Math.round(baseKp * getKpMultiplier(state) * allyBoost);
+      const oddDomBoost = (state.oddities.blood_tear !== undefined ? 1.15 : 1.0)
+        * (state.oddities.diesheng_blade !== undefined ? 1.2 : 1.0);
+      const bonusKp = Math.round(baseKp * getKpMultiplier(state) * allyBoost * oddDomBoost);
       state.kp += bonusKp;
       state.totalKpEarned += bonusKp;
       state.anomalyMat += 1;
@@ -732,7 +749,8 @@
     const foodGain = Math.round((6 + toolLv * 3) * coverMult);
     const repGain = Math.round((8 + toolLv * 3) * coverMult);
     state.cigarettes += cigGain;
-    state.food = Math.min(getResourceCap(state) + 60, state.food + foodGain);
+    const foodCap = Math.max(state.food, getResourceCap(state) + 60);
+    state.food = Math.min(foodCap, state.food + foodGain);
     state.reputation = clamp(state.reputation + repGain, 0, 100);
     state.npcAffinity.chuche = clamp((state.npcAffinity.chuche || 0) + 6, -100, 100);
     const coverTag = state.flags && state.flags.mechanicCover ? ' (Vỏ bọc Thợ Cơ Khí +50%)' : '';
@@ -755,6 +773,7 @@
     for (const key in item.cost) state[key] -= item.cost[key];
     const repBonus = (state.reputation >= 55 ? 1.2 : 1.0)
       * (hasAllyPerk(state, 'chuche') ? 1.15 : 1.0)
+      * (state.oddities && state.oddities.vending_coin !== undefined ? 1.2 : 1.0)
       * (1 + ((getPlayerPathway(state).bonuses || {}).barterBonus || 0) + ((getPlayerConvoy(state).bonuses || {}).barterBonus || 0));
     for (const key in item.gain) {
       let amount = item.gain[key];
@@ -810,6 +829,8 @@
       str = str
         .replace(/Yên Ẩn/g, pw.skills.veil.name)
         .replace(/Yên Trảm/g, pw.skills.strike.name)
+        .replace(/Vụ Chướng Sư/g, pw.steps[1])
+        .replace(/Phi Chú/g, pw.steps[2])
         .replace(/Yên Đồ/g, pw.steps[0])
         .replace(/Yên Chi Sứ Đồ/g, pw.name);
     }
@@ -923,9 +944,10 @@
     state.scavengeCooldownHours = 3;
     state.convoyGap = clamp(state.convoyGap + (state.isNight ? 6 : 8), -20, 100);
 
-    const anomalyRisk = state.isNight ? 0.55 : (state.weather === 'mist' ? 0.35 : 0.16);
+    let anomalyRisk = state.isNight ? 0.55 : (state.weather === 'mist' ? 0.35 : 0.16);
+    if (state.isNight && state.oddities && state.oddities.silent_vanish !== undefined) anomalyRisk *= 0.65;
     const pool = Math.random() < anomalyRisk
-      ? Data.RANDOM_EVENTS.filter(e => e.category === 'anomaly' && e.minKm <= state.distanceKm + 100)
+      ? Data.RANDOM_EVENTS.filter(e => e.category === 'anomaly' && e.minKm <= state.distanceKm + 100 && (!e.nightOnly || state.isNight))
       : Data.RANDOM_EVENTS.filter(e => e.category === 'scavenge' && e.minKm <= state.distanceKm + 200);
 
     const picked = pool[Math.floor(Math.random() * pool.length)] || Data.RANDOM_EVENTS[0];
@@ -970,18 +992,30 @@
     const zone = getZone(state.distanceKm);
     let chance = zone.anomalyRate + (state.isNight ? 0.08 : 0.05);
     if (state.convoyGap > 50) chance += 0.12;
+    if (state.isNight && state.oddities && state.oddities.blood_tear !== undefined) chance *= 0.8;
     if (state.smokeVeilHours > 0) chance *= 0.45;
     if (hasAllyPerk(state, 'chuche')) chance *= 0.85;
     if (state.driveMode === 'camp' && !state.isNight) chance *= 0.7;
 
     if (Math.random() < chance) {
-      const candidates = Data.RANDOM_EVENTS.filter(ev => {
+      let candidates = Data.RANDOM_EVENTS.filter(ev => {
         if (ev.minKm > state.distanceKm) return false;
         if (ev.nightOnly && !state.isNight) return false;
         return true;
       });
+      if (candidates.length > 1 && state.lastRandomEventId) {
+        candidates = candidates.filter(ev => ev.id !== state.lastRandomEventId);
+      }
       if (candidates.length > 0) {
-        const picked = candidates[Math.floor(Math.random() * candidates.length)];
+        const weights = candidates.map(ev => ev.minKm >= zone.startKm - 250 ? 2.6 : 1.0);
+        const totalW = weights.reduce((a, b) => a + b, 0);
+        let roll = Math.random() * totalW;
+        let picked = candidates[candidates.length - 1];
+        for (let i = 0; i < candidates.length; i++) {
+          roll -= weights[i];
+          if (roll <= 0) { picked = candidates[i]; break; }
+        }
+        state.lastRandomEventId = picked.id;
         state.activeEvent = picked;
         state.paused = true;
         state.randomEventCooldown = 3;
@@ -1053,6 +1087,10 @@
     const hasButterfly = state.oddities.butterfly !== undefined;
     const hasBlackheart = state.oddities.blackheart !== undefined;
     const hasGodshard = state.oddities.godshard !== undefined;
+    const hasUmbrella = state.oddities.corpse_umbrella !== undefined;
+    const hasBracelet = state.oddities.demon_bracelet !== undefined;
+    const hasFireSword = state.oddities.fire_dragon_sword !== undefined;
+    const hasFleshGun = state.oddities.flesh_revolver !== undefined;
 
     state.hour += 1;
     let newDay = false;
@@ -1078,6 +1116,11 @@
       if (state.oddities.cleaver !== undefined) talkers.push('cleaver');
       if (state.oddities.blackwuchang !== undefined) talkers.push('blackwuchang');
       if (state.oddities.godshard !== undefined) talkers.push('godshard');
+      if (state.oddities.diesheng_blade !== undefined) talkers.push('diesheng_blade');
+      if (state.oddities.fire_dragon_sword !== undefined) talkers.push('fire_dragon_sword');
+      if (state.oddities.empty_whale_scale !== undefined) talkers.push('empty_whale_scale');
+      if (state.oddities.vending_coin !== undefined) talkers.push('vending_coin');
+      if (state.oddities.demon_bracelet !== undefined) talkers.push('demon_bracelet');
       if (talkers.length > 0 && Math.random() < 0.32) {
         const oid = talkers[Math.floor(Math.random() * talkers.length)];
         const odef = Data.ODDITIES.find(o => o.id === oid);
@@ -1098,6 +1141,7 @@
     const cvBonuses = getPlayerConvoy(state).bonuses || {};
     if (gapDelta > 0) {
       if (state.oddities.pickup !== undefined) gapDelta *= 0.78;
+      if (state.oddities.empty_whale_scale !== undefined) gapDelta *= 0.8;
       if (pwBonuses.gapResist) gapDelta *= (1 - pwBonuses.gapResist);
       if (cvBonuses.gapResist) gapDelta *= (1 - cvBonuses.gapResist);
     }
@@ -1154,16 +1198,18 @@
       const lanternMult = hasLantern ? 0.55 : 1.0;
       const sunMult = hasSunglasses ? 0.65 : 1.0;
       const seqResist = 1 - Math.min(0.75, state.sequenceLevel * 0.1);
-      envSanityLoss += 2.2 * bloodMult * canopyMult * lanternMult * sunMult * seqResist;
+      envSanityLoss += 2.2 * bloodMult * canopyMult * lanternMult * sunMult * (hasUmbrella ? 0.7 : 1.0) * seqResist;
     } else if (state.weather === 'mist' && !veh.mistImmune) {
-      envSanityLoss += 1.0 * (hasLantern ? 0.55 : 1.0);
+      envSanityLoss += 1.0 * (hasLantern ? 0.55 : 1.0) * (hasFireSword ? 0.75 : 1.0);
     } else if (state.weather === 'sandstorm') {
       const canopyMult = [1.0, 0.75, 0.5, 0.25][canopyLv] || 1;
       const pinkMult = hasAllyPerk(state, 'pinkgirl') ? 0.75 : 1.0;
-      envHpLoss += 1.3 * canopyMult * (hasSunglasses ? 0.65 : 1.0) * pinkMult;
+      envHpLoss += 1.3 * canopyMult * (hasSunglasses ? 0.65 : 1.0) * (hasUmbrella ? 0.7 : 1.0) * pinkMult;
     }
 
     if (hasBlackheart) envSanityLoss *= 0.65;
+    if (hasFireSword && state.distanceKm >= 2600) envSanityLoss *= 0.75;
+    if (hasBracelet) envHpLoss *= 0.78;
     if (hasGodshard) { envSanityLoss *= 0.5; envHpLoss *= 0.6; }
     if (pwBonuses.sanityResist) envSanityLoss *= Math.max(0.25, 1 - pwBonuses.sanityResist);
     if (cvBonuses.sanityResist) envSanityLoss *= Math.max(0.25, 1 - cvBonuses.sanityResist);
@@ -1189,15 +1235,22 @@
     }
 
     if (newDay) {
-      if (ecoLv > 0 || pwBonuses.dailyFood || pwBonuses.dailyWater || pwBonuses.dailyHp) {
+      if (ecoLv > 0 || pwBonuses.dailyFood || pwBonuses.dailyWater || pwBonuses.dailyHp || hasBracelet || hasFleshGun) {
         const wGain = ([0, 6, 11, 18][ecoLv] || 0) + (pwBonuses.dailyWater || 0);
         const fGain = ([0, 0, 9, 16][ecoLv] || 0) + (pwBonuses.dailyFood || 0);
-        const hGain = pwBonuses.dailyHp || 0;
+        const hGain = (pwBonuses.dailyHp || 0) + (hasBracelet ? 4 : 0);
+        const bGain = hasFleshGun ? 2 : 0;
         state.water += wGain;
         state.food += fGain;
+        if (bGain > 0) state.bolts += bGain;
         if (hGain > 0) state.hp = clamp(state.hp + hGain, 0, 100);
         if (ecoLv >= 3) state.sanity = clamp(state.sanity + 5, 0, 100);
-        addLog(state, 'good', `Tài nguyên đầu ngày: ${wGain ? `+${wGain} Nước` : ''}${fGain ? `${wGain ? ', ' : ''}+${fGain} Lương Thực` : ''}${hGain ? `${(wGain || fGain) ? ', ' : ''}+${hGain} HP` : ''}.`);
+        const parts = [];
+        if (wGain) parts.push(`+${wGain} Nước`);
+        if (fGain) parts.push(`+${fGain} Lương Thực`);
+        if (hGain) parts.push(`+${hGain} HP`);
+        if (bGain) parts.push(`+${bGain} Nỏ Tiễn`);
+        addLog(state, 'good', `Tài nguyên đầu ngày: ${parts.join(', ')}.`);
       }
       if (state.loan.borrowed && !state.loan.paid && state.day > state.loan.dueDay) {
         state.loan.defaulted = true;
@@ -1240,7 +1293,7 @@
         const raw = localStorage.getItem(SAVE_KEY);
         if (!raw) return null;
         const parsed = JSON.parse(raw);
-        if (parsed && (parsed.version === 1 || parsed.version === 2 || parsed.version === 3 || parsed.version === 4)) {
+        if (parsed && parsed.version >= 1 && parsed.version <= 5) {
           return migrateState(parsed);
         }
       }

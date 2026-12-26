@@ -35,12 +35,12 @@ const missingIds = idRefs.filter(id => !dynamicIds.has(id) && !htmlSrc.includes(
 assert.deepStrictEqual(missingIds, [], `Missing DOM IDs in index.html: ${missingIds.join(', ')}`);
 console.log(`   DOM ID parity OK (${idRefs.length} refs checked)`);
 
-console.log('1) Testing counts: 4500km, 15 zones, 13 oddities, 50 story, 73 random (123 events)...');
+console.log('1) Testing counts: 4500km, 15 zones, 22 oddities, 56 story, 79 random (135 events)...');
 assert.strictEqual(Data.GOAL_KM, 4500);
 assert.strictEqual(Data.ZONES.length, 15);
-assert.strictEqual(Data.ODDITIES.length, 13);
-assert.strictEqual(Data.STORY_EVENTS.length, 50);
-assert.strictEqual(Data.RANDOM_EVENTS.length, 73);
+assert.strictEqual(Data.ODDITIES.length, 22);
+assert.strictEqual(Data.STORY_EVENTS.length, 56);
+assert.strictEqual(Data.RANDOM_EVENTS.length, 79);
 assert.ok(Data.STORY_EVENTS.some(e => e.id === 'story_my_script_1787'), 'Ch.1787 climax event must exist');
 assert.strictEqual(Object.keys(Data.PATHWAY_BRANCHES).length, 3);
 assert.strictEqual(Data.WORLD_PATHWAYS.length, 4);
@@ -56,25 +56,31 @@ assert.strictEqual(Data.WORLD_PATHWAYS.length, 4);
   }
 }
 
-console.log('2) Testing migrateState from v1, v2 & v3 saves to v4 + canonical sequence names...');
+console.log('2) Testing migrateState from v1, v2, v3 & v4 saves to v5 + canonical sequence names...');
 const v1 = { version: 1, difficulty: 'normal', day: 10, distanceKm: 300, kp: 500, npcAffinity: { chuche: 40 }, oddities: { cleaver: 0 } };
 const m1 = Engine.migrateState(v1);
-assert.strictEqual(m1.version, 4);
+assert.strictEqual(m1.version, 5);
+assert.strictEqual(m1.lastRandomEventId, null);
 assert.strictEqual(m1.sequenceBranch, 'bloodmoon');
 assert.strictEqual(m1.pathwayId, 'smoke');
 assert.strictEqual(m1.playMode, 'chendye');
 assert.strictEqual(m1.godDomainCooldown, 0);
 const v2 = { version: 2, difficulty: 'bloodmoon', day: 55, distanceKm: 2850, sequenceLevel: 6, kp: 50000 };
 const m2 = Engine.migrateState(v2);
-assert.strictEqual(m2.version, 4);
+assert.strictEqual(m2.version, 5);
 assert.strictEqual(m2.sequenceLevel, 6);
 assert.strictEqual(m2.sequenceBranch, 'bloodmoon');
 assert.strictEqual(m2.pathwayId, 'smoke');
 const v3 = { version: 3, difficulty: 'normal', day: 20, distanceKm: 900, sequenceLevel: 4, sequenceBranch: 'mist', kp: 12000 };
 const m3 = Engine.migrateState(v3);
-assert.strictEqual(m3.version, 4);
+assert.strictEqual(m3.version, 5);
 assert.strictEqual(m3.sequenceBranch, 'mist');
 assert.strictEqual(m3.pathwayId, 'smoke');
+const v4 = { version: 4, difficulty: 'normal', day: 30, distanceKm: 1200, sequenceLevel: 5, sequenceBranch: 'ash', kp: 20000, pathwayId: 'mechanic', convoyId: 'skull' };
+const m4 = Engine.migrateState(v4);
+assert.strictEqual(m4.version, 5);
+assert.strictEqual(m4.pathwayId, 'mechanic');
+assert.strictEqual(m4.convoyId, 'skull');
 
 // Canonical sequence title checks directly from novel
 assert.strictEqual(Data.PATHWAY_BRANCHES.bloodmoon.tiers[1].shortName, 'Yên Đồ');
@@ -112,10 +118,10 @@ for (const bid of ['mist', 'ash', 'bloodmoon']) {
   assertNoNaN(st, `branch:${bid}`);
 }
 
-console.log('4) Testing all 13 Oddities forging & max ranking (#00088, #00199, #00002)...');
+console.log('4) Testing all 22 Oddities & variants forging & max ranking (#00088, #00199, #00006, #00009, #00399)...');
 let st = Engine.createInitialState('normal');
 st.kp = 900000;
-st.anomalyMat = 200;
+st.anomalyMat = 300;
 for (const odd of Data.ODDITIES) {
   if (odd.forgeable) assert.ok(Engine.forgeOrUpgradeOddity(st, odd.id).ok, `Failed forge ${odd.id}`);
   else Engine.grantOddity(st, odd.id, 0);
@@ -123,9 +129,12 @@ for (const odd of Data.ODDITIES) {
     assert.ok(Engine.forgeOrUpgradeOddity(st, odd.id).ok, `Failed upgrade ${odd.id}`);
   }
 }
-assert.strictEqual(Object.keys(st.oddities).length, 13);
+assert.strictEqual(Object.keys(st.oddities).length, 22);
 assert.strictEqual(st.oddities.baiguishi, 3, 'baiguishi max rank #00088');
 assert.strictEqual(st.oddities.pickup, 5, 'pickup max rank #00199');
+assert.strictEqual(st.oddities.crossbow, 4, 'crossbow max rank #00399');
+assert.strictEqual(st.oddities.vending_coin, 1, 'vending_coin max rank #00006');
+assert.strictEqual(st.oddities.empty_whale_scale, 1, 'empty_whale_scale max rank #00009');
 assertNoNaN(st);
 
 console.log('5) Testing lore linkages (branch story, Zengwu sacrifice, ally perks, mechanic cover)...');
@@ -176,7 +185,7 @@ console.log('5) Testing lore linkages (branch story, Zengwu sacrifice, ally perk
   }
 }
 
-console.log('6) Exhaustive test across ALL 50 story + 73 random = 123 events...');
+console.log('6) Exhaustive test across ALL 56 story + 79 random = 135 events...');
 const allEvents = [...Data.STORY_EVENTS, ...Data.RANDOM_EVENTS];
 for (const ev of allEvents) {
   ev.choices.forEach((choice, idx) => {
@@ -195,10 +204,8 @@ for (const ev of allEvents) {
       : ((choice.reqAny && choice.reqAny.pathway && choice.reqAny.pathway.length) ? choice.reqAny.pathway[0] : 'smoke');
     t.sequenceBranch = (choice.req && choice.req.branch) ? choice.req.branch : 'mist';
     t.vehicleTier = 5;
-    t.oddities = {
-      cleaver: 0, baiguishi: 0, pickup: 0, radio: 0, lighter: 0, crossbow: 0,
-      lantern: 0, sunglasses: 0, butterfly: 0, blackheart: 0, obsession: 0, blackwuchang: 0, godshard: 0
-    };
+    t.oddities = {};
+    for (const odd of Data.ODDITIES) t.oddities[odd.id] = 0;
     t.npcAffinity = { chuche: 50, nana: 50, tieshi: 50, qiangzi: 0, pinkgirl: 50, jiangrou: 50, xuwan_fan: 50 };
     t.activeEvent = ev;
     const res = Engine.applyEventChoice(t, idx);
@@ -396,4 +403,81 @@ console.log('12) Testing custom playerName in Random mode & Trần Dã lock...')
   assert.strictEqual(cyNamed.playerName, 'Trần Dã');
 }
 
-console.log('ALL TESTS PASSED! (123 events incl. Ch.1787, 13 convoys, 13 oddities, 15 zones, 46 pathways DS1-9, custom name verified)');
+console.log('13) Testing v5.0 regression invariants (zero softlock, rank monotonicity, 9 new oddities, bugfixes)...');
+{
+  // Zero-softlock invariant across ALL 135 events
+  for (const ev of allEvents) {
+    assert.ok(ev.choices.some(c => !c.req && !c.reqAny), `Softlock risk in ${ev.id}: no free fallback choice!`);
+  }
+  // Strict oddity rank monotonicity
+  for (const odd of Data.ODDITIES) {
+    for (let i = 1; i < odd.ranks.length; i++) {
+      assert.ok(odd.ranks[i].rankVal < odd.ranks[i - 1].rankVal,
+        `Non-decreasing rank in ${odd.id}: ${odd.ranks[i - 1].num} -> ${odd.ranks[i].num}`);
+    }
+  }
+  // anom_scissor_woman#3 requires bolts >= 2
+  const sw = Data.RANDOM_EVENTS.find(e => e.id === 'anom_scissor_woman');
+  const noBolt = Engine.createInitialState('normal');
+  noBolt.bolts = 0;
+  assert.strictEqual(Engine.meetsRequirement(noBolt, sw.choices[3]), false, 'scissor woman bolt shot must require bolts');
+
+  // doMechanicRepair preserves surplus food
+  const mf = Engine.createInitialState('normal');
+  mf.food = 200;
+  Engine.doMechanicRepair(mf);
+  assert.ok(mf.food >= 200, `Surplus food was truncated: ${mf.food}`);
+
+  // getOddityForgeCost includes convoy discountPct
+  const ot = Engine.createInitialState('normal', { mode: 'random', convoyId: 'opera_troupe' });
+  assert.ok(Engine.getOddityForgeCost(ot, 'cleaver').discountPct >= 14, 'opera_troupe forge discountPct missing');
+
+  // triggerScavenge daytime guard (never returns nightOnly event)
+  for (let i = 0; i < 80; i++) {
+    const sc = Engine.createInitialState('normal');
+    sc.distanceKm = 2500;
+    sc.isNight = false;
+    sc.hour = 12;
+    const res = Engine.triggerScavenge(sc);
+    assert.ok(res.ok && !res.event.nightOnly, `Daytime scavenge returned nightOnly event: ${res.event && res.event.id}`);
+  }
+
+  // New oddities live mechanics
+  const oTest = Engine.createInitialState('normal');
+  oTest.triggeredStories = Data.STORY_EVENTS.map(e => e.id);
+  oTest.randomEventCooldown = 99;
+  oTest.hour = 23;
+  oTest.isNight = true;
+  oTest.food = 50; oTest.water = 50; oTest.hp = 60; oTest.bolts = 5;
+  const kpDay = Engine.getKpMultiplier(oTest);
+  Engine.grantOddity(oTest, 'silent_vanish', 0);
+  assert.ok(Engine.getKpMultiplier(oTest) > kpDay + 0.25, 'silent_vanish night KP bonus missing');
+  const spdBase = Engine.getPlayerSpeed(oTest);
+  Engine.grantOddity(oTest, 'empty_whale_scale', 0);
+  assert.ok(Engine.getPlayerSpeed(oTest) > spdBase, 'empty_whale_scale speed bonus missing');
+  const upBase = Engine.getVehicleUpgradeCost(oTest, false).kp;
+  Engine.grantOddity(oTest, 'vending_coin', 0);
+  assert.ok(Engine.getVehicleUpgradeCost(oTest, false).kp < upBase, 'vending_coin upgrade discount missing');
+  const bTest = Engine.createInitialState('normal');
+  bTest.cigarettes = 1;
+  const foodBefore = bTest.food;
+  Engine.barter(bTest, 'buy_food');
+  const bCoin = Engine.createInitialState('normal');
+  bCoin.cigarettes = 1;
+  Engine.grantOddity(bCoin, 'vending_coin', 0);
+  Engine.barter(bCoin, 'buy_food');
+  assert.ok((bCoin.food - foodBefore) > (bTest.food - foodBefore), 'vending_coin barter bonus missing');
+  Engine.grantOddity(oTest, 'flesh_revolver', 0);
+  Engine.grantOddity(oTest, 'demon_bracelet', 0);
+  const boltsBefore = oTest.bolts;
+  Engine.tickHour(oTest); // 23 -> 0 (newDay)
+  assert.ok(oTest.bolts >= boltsBefore + 2, `flesh_revolver did not grant bolts: ${boltsBefore} -> ${oTest.bolts}`);
+  assert.ok(oTest.hp > 60, `demon_bracelet did not heal on newDay: ${oTest.hp}`);
+
+  // adaptTextForPathway replaces Vụ Chướng Sư and Phi Chú
+  const mechAd = Engine.createInitialState('normal', { mode: 'random', pathwayId: 'mechanic' });
+  const adTxt = Engine.adaptTextForPathway(mechAd, 'Từ Yên Đồ lên Vụ Chướng Sư rồi Phi Chú');
+  assert.ok(!adTxt.includes('Vụ Chướng Sư') && !adTxt.includes('Phi Chú'), `Bad adaptation: ${adTxt}`);
+}
+
+console.log('ALL TESTS PASSED! (v5.0: 135 events incl. Ch.1787, 13 convoys, 22 oddities & variants, 15 zones, 46 pathways DS1-9, zero-softlock verified)');
