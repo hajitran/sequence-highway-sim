@@ -194,20 +194,24 @@ body[data-danger="true"] .atmosphere-vignette {
 .app-shell {
   position: relative;
   z-index: 1;
+  width: 100%;
   max-width: 1360px;
   margin: 0 auto;
   padding: 12px 14px 30px;
   display: flex;
   flex-direction: column;
   gap: 11px;
+  overflow-x: clip;
 }
 
 /* =========================================
    TOP HUD — Expressway Instrument Cluster
    ========================================= */
 .top-hud {
+  width: 100%;
+  max-width: 100%;
   display: grid;
-  grid-template-columns: 1.3fr 1.25fr auto auto;
+  grid-template-columns: minmax(250px, 1.15fr) minmax(220px, 1.2fr) 182px auto;
   gap: 14px;
   align-items: center;
   background: linear-gradient(180deg, rgba(28, 24, 20, 0.95), rgba(16, 14, 12, 0.96));
@@ -217,6 +221,11 @@ body[data-danger="true"] .atmosphere-vignette {
   padding: 10px 15px;
   box-shadow: var(--shadow-panel);
   backdrop-filter: blur(10px);
+}
+
+.brand-block,
+.progress-block {
+  min-width: 0;
 }
 
 .brand-title-row {
@@ -232,7 +241,6 @@ body[data-danger="true"] .atmosphere-vignette {
   border-radius: 50%;
   background: var(--amber);
   box-shadow: 0 0 10px var(--amber);
-  animation: softPulse 2.4s ease-in-out infinite;
   flex-shrink: 0;
 }
 
@@ -243,8 +251,8 @@ body[data-weather="bloodmoon"] .brand-dot {
 }
 
 @keyframes softPulse {
-  0%, 100% { opacity: 1; transform: scale(1); }
-  50% { opacity: 0.48; transform: scale(0.84); }
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.48; }
 }
 
 /* Chinese Expressway Route Shield (G-4500) */
@@ -358,6 +366,8 @@ body[data-danger="true"] .route-shield {
 }
 
 .clock-block {
+  width: 182px;
+  min-width: 182px;
   text-align: right;
   padding: 5px 10px;
   background: #0d0b0a;
@@ -593,7 +603,13 @@ body[data-danger="true"] .route-shield {
   font-size: 12px;
   font-weight: 600;
   cursor: pointer;
-  transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+  transition: border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+}
+
+#btnScavenge,
+#btnSmokeDomain {
+  min-width: 112px;
+  justify-content: center;
 }
 
 .mode-btn {
@@ -606,7 +622,6 @@ body[data-danger="true"] .route-shield {
   border-color: var(--amber);
   background: var(--panel-elev);
   color: #fff8eb;
-  transform: translateY(-1px);
 }
 
 .mode-btn.active {
@@ -672,6 +687,9 @@ kbd {
    INTERACTIVE SVG PATHWAY TREE
    ========================================= */
 .pathway-graph-wrap {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
   background: radial-gradient(ellipse at top, rgba(232, 155, 45, 0.08), rgba(11, 10, 9, 0.96) 68%);
   border: 1px solid var(--border-bright);
   border-radius: 8px;
@@ -782,8 +800,10 @@ kbd {
    MAIN DASHBOARD GRID & PANELS
    ========================================= */
 .main-grid {
+  width: 100%;
+  max-width: 100%;
   display: grid;
-  grid-template-columns: 350px 1fr;
+  grid-template-columns: 340px minmax(0, 1fr);
   gap: 12px;
   align-items: start;
 }
@@ -792,9 +812,19 @@ kbd {
   display: flex;
   flex-direction: column;
   gap: 10px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.right-col {
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
 }
 
 .panel {
+  min-width: 0;
+  max-width: 100%;
   background: var(--panel);
   border: 1px solid var(--border);
   border-radius: var(--radius);
@@ -1041,12 +1071,12 @@ kbd {
   background: var(--panel-alt);
   border: 1px solid var(--border);
   color: var(--muted);
-  padding: 8px 14px;
+  padding: 8px 18px 8px 13px;
   border-radius: 7px;
   font-size: 12.5px;
   font-weight: 700;
   cursor: pointer;
-  transition: 0.14s ease;
+  transition: border-color 0.14s ease, background 0.14s ease, color 0.14s ease;
 }
 
 .tab-btn:hover {
@@ -1069,25 +1099,30 @@ kbd {
 }
 
 .tab-dot {
-  width: 8px;
-  height: 8px;
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  width: 7px;
+  height: 7px;
   border-radius: 50%;
   background: var(--amber);
-  box-shadow: 0 0 9px var(--amber);
-  animation: softPulse 1.2s ease-in-out infinite;
+  box-shadow: 0 0 8px var(--amber);
+  pointer-events: none;
 }
 
-.tab-pane { display: none; }
-.tab-pane.active { display: block; animation: paneFade 0.18s ease-out; }
+.tab-pane { display: none; min-width: 0; max-width: 100%; }
+.tab-pane.active { display: block; animation: paneFade 0.16s ease-out; }
 @keyframes paneFade {
-  from { opacity: 0; transform: translateY(3px); }
-  to { opacity: 1; transform: translateY(0); }
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 
 /* =========================================
    JOURNEY — Horizontal Highway Route Rail
    ========================================= */
 .zone-banner {
+  min-width: 0;
+  max-width: 100%;
   background: linear-gradient(135deg, rgba(30, 24, 19, 0.96), rgba(146, 64, 14, 0.2));
   border: 1px solid var(--border-bright);
   border-left: 3px solid var(--amber);
@@ -1102,6 +1137,9 @@ kbd {
 }
 
 .zone-strip {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
   display: flex;
   flex-wrap: nowrap;
   overflow-x: auto;
@@ -1292,12 +1330,11 @@ kbd {
   flex-direction: column;
   justify-content: space-between;
   gap: 8px;
-  transition: transform 0.12s ease, border-color 0.15s ease;
+  transition: border-color 0.15s ease;
 }
 
 .item-card:hover {
   border-color: var(--border-bright);
-  transform: translateY(-1px);
 }
 
 .item-card.owned {
@@ -1451,7 +1488,6 @@ kbd {
 
 .primary-btn:hover:not(:disabled) {
   filter: brightness(1.12);
-  transform: translateY(-1px);
 }
 .primary-btn:disabled { opacity: 0.38; cursor: not-allowed; box-shadow: none; }
 .primary-btn.large { padding: 12px 24px; font-size: 14px; }
@@ -1643,7 +1679,7 @@ kbd {
   padding: 11px 13px;
   color: var(--text);
   cursor: pointer;
-  transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease;
+  transition: border-color 0.15s ease, background 0.15s ease;
 }
 
 .event-card.cat-anomaly .choice-btn {
@@ -1653,7 +1689,6 @@ kbd {
 .choice-btn:hover:not(:disabled) {
   border-color: var(--amber-soft);
   background: #28221c;
-  transform: translateX(3px);
 }
 
 .event-card.cat-anomaly .choice-btn:hover:not(:disabled) {
@@ -2274,7 +2309,7 @@ button, .path-node, .filter-pill, .choice-btn {
 button:active:not(:disabled),
 .choice-btn:active:not(:disabled),
 .filter-pill:active {
-  transform: scale(0.97);
+  filter: brightness(0.95);
 }
 
 .mobile-vitals-strip,
@@ -2287,9 +2322,9 @@ button:active:not(:disabled),
    RESPONSIVE BREAKPOINTS
    ========================================= */
 @media (max-width: 1060px) {
-  .top-hud { grid-template-columns: 1fr; gap: 10px; }
-  .clock-block { text-align: left; }
-  .main-grid { grid-template-columns: 1fr; }
+  .top-hud { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .clock-block { width: auto; min-width: 0; text-align: left; }
+  .main-grid { grid-template-columns: minmax(0, 1fr); }
 }
 
 @media (max-width: 820px) {
@@ -2442,7 +2477,7 @@ button:active:not(:disabled),
     cursor: pointer;
     padding: 6px 2px;
   }
-  .mbn-btn .mbn-ico { font-size: 17px; line-height: 1; }
+  .mbn-btn .mbn-ico { font-size: 17px; line-height: 1; padding: 2px 10px; border-radius: 999px; background: transparent; }
   .mbn-btn .mbn-lbl { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
   .mbn-btn.active {
     color: var(--amber-soft);
@@ -2451,8 +2486,6 @@ button:active:not(:disabled),
   }
   .mbn-btn.active .mbn-ico {
     background: rgba(232, 155, 45, 0.18);
-    padding: 2px 10px;
-    border-radius: 999px;
   }
   .mbn-btn[data-mobile-view="system"].active {
     color: var(--cyan-soft);
