@@ -492,6 +492,17 @@
     grid.innerHTML = buildCodexCardsHtml(codexRarityFilter, codexSearchQuery);
   }
 
+  function openCodexModal() {
+    renderCodexModal();
+    const modal = $('codexModal');
+    if (modal) {
+      modal.classList.remove('hidden');
+      const card = modal.querySelector('.codex-modal-card');
+      if (card) card.scrollTop = 0;
+    }
+    Audio.playClick();
+  }
+
   function renderPathwayGraph() {
     const wrap = $('pathwayGraphWrap');
     const inspector = $('pathwayInspector');
@@ -503,7 +514,12 @@
 
     if (activePathView === 'codex') {
       wrap.innerHTML = `<div class="codex-grid">${buildCodexCardsHtml('all', '')}</div>`;
-      inspector.innerHTML = `<div class="muted">Tổng cộng <strong>${Data.ALL_PATHWAYS.length} con đường nguyên tác</strong> · Phổ Thông 46% · Hiếm 30% · Cực Hiếm 18% · Truyền Thuyết 6%. Nhấn "Xem Toàn Bộ 46 Con Đường" ở màn hình đầu để lọc/tìm kiếm.</div>`;
+      inspector.innerHTML = `<div class="row-flex">
+        <div class="muted">Tổng cộng <strong>${Data.ALL_PATHWAYS.length} con đường nguyên tác</strong> · Phổ Thông 46% · Hiếm 30% · Cực Hiếm 18% · Truyền Thuyết 6%.</div>
+        <button id="btnOpenCodexTab" type="button" class="secondary-btn small-btn">🔎 Tìm &amp; Lọc Toàn Bộ</button>
+      </div>`;
+      const openBtn = $('btnOpenCodexTab');
+      if (openBtn) openBtn.onclick = openCodexModal;
       return;
     }
 
@@ -1100,11 +1116,11 @@
       showToast('🚬 Chế độ Trần Dã: Yên Đồ → Huyết Nguyệt Chi Chủ!', '#ef4444');
     };
 
-    $('btnOpenCodex').onclick = () => {
-      renderCodexModal();
-      $('codexModal').classList.remove('hidden');
-    };
+    $('btnOpenCodex').onclick = openCodexModal;
     $('btnCloseCodex').onclick = () => $('codexModal').classList.add('hidden');
+    $('codexModal').onclick = e => {
+      if (e.target === $('codexModal')) $('codexModal').classList.add('hidden');
+    };
     $('codexSearch').oninput = e => {
       codexSearchQuery = e.target.value || '';
       renderCodexModal();
@@ -1146,6 +1162,9 @@
     };
     $('btnGuide').onclick = () => $('guideModal').classList.remove('hidden');
     $('btnCloseGuide').onclick = () => $('guideModal').classList.add('hidden');
+    $('guideModal').onclick = e => {
+      if (e.target === $('guideModal')) $('guideModal').classList.add('hidden');
+    };
     $('btnNew').onclick = () => {
       if (confirm('Bắt đầu lại hành trình mới từ Ngày 1?')) {
         Engine.clearSave();
@@ -1320,8 +1339,8 @@
 
   function boot() {
     Canvas.init($('highwayCanvas'));
-    setMobileView(activeMobileView, false);
     bindEvents();
+    setMobileView(activeMobileView, false);
     renderAll();
     requestAnimationFrame(loop);
   }

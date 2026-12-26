@@ -29,7 +29,7 @@ for (const rel of ['index.html', 'styles.css', 'js/data.js', 'js/engine.js', 'js
 }
 const htmlSrc = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
 const uiSrc = fs.readFileSync(path.join(ROOT, 'js/ui.js'), 'utf8');
-const dynamicIds = new Set(['chkUseParts', 'btnUpgradeVehicle', 'btnRepayLoan', 'btnBorrowLoanTab', 'btnAdvanceSeq', 'btnSelectBranch', 'btnSwitchChenYe']);
+const dynamicIds = new Set(['chkUseParts', 'btnUpgradeVehicle', 'btnRepayLoan', 'btnBorrowLoanTab', 'btnAdvanceSeq', 'btnSelectBranch', 'btnSwitchChenYe', 'btnOpenCodexTab']);
 const idRefs = [...new Set([...uiSrc.matchAll(/\$\('([^']+)'\)/g)].map(m => m[1]))];
 const missingIds = idRefs.filter(id => !dynamicIds.has(id) && !htmlSrc.includes(`id="${id}"`));
 assert.deepStrictEqual(missingIds, [], `Missing DOM IDs in index.html: ${missingIds.join(', ')}`);
