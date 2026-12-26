@@ -353,6 +353,21 @@
     return hour >= 20 || hour < 5;
   }
 
+  function getCalendarDate(day) {
+    const baseUtc = Date.UTC(2030, 9, 13); // 13/10/2030 — Chapter 1 start date
+    const d = new Date(baseUtc + Math.max(0, Math.floor((day || 1) - 1)) * 86400000);
+    const dd = String(d.getUTCDate()).padStart(2, '0');
+    const mm = String(d.getUTCMonth() + 1).padStart(2, '0');
+    const yyyy = d.getUTCFullYear();
+    return { full: `${dd}/${mm}/${yyyy}`, short: `${dd}/${mm}` };
+  }
+
+  function isCalmNightTurbo(state) {
+    if (!state) return false;
+    const convoyCamped = state.hour >= 21 || state.hour < 5;
+    return convoyCamped && state.weather !== 'bloodmoon' && state.convoyGap < 45;
+  }
+
   function getConvoySpeed(state) {
     if (state.hour >= 21 || state.hour < 5) return 0;
     const zone = getZone(state.distanceKm);
@@ -584,7 +599,7 @@
       if (state.godDomainCooldown > 0) return { ok: false, msg: `Thần Vực đang hồi (${state.godDomainCooldown}h).` };
       if (state.cigarettes < 5) return { ok: false, msg: 'Cần 5 Thuốc Lá để khai mở Thần Vực!' };
       state.cigarettes -= 5;
-      state.godDomainCooldown = 4;
+      state.godDomainCooldown = 3;
       const branch = getSequenceBranch(state);
       const baseKp = state.sequenceLevel >= 9 ? 12000 : (state.sequenceLevel >= 8 ? 6500 : 3500);
       const allyBoost = hasAllyPerk(state, 'jiangrou') ? 1.25 : 1.0;
@@ -649,7 +664,7 @@
     const toolLv = state.modules.toolkit || 0;
     const coverMult = (state.flags && state.flags.mechanicCover ? 1.5 : 1.0) * (1 + ((getPlayerPathway(state).bonuses || {}).mechanicBoost || 0));
     state.stamina = clamp(state.stamina - 12, 0, 100);
-    state.mechanicCooldownHours = 6;
+    state.mechanicCooldownHours = 4;
     const cigGain = Math.round((2 + toolLv) * coverMult);
     const foodGain = Math.round((6 + toolLv * 3) * coverMult);
     const repGain = Math.round((8 + toolLv * 3) * coverMult);
@@ -804,7 +819,7 @@
     if (state.scavengeCooldownHours > 0) return { ok: false, msg: `Vừa sưu tầm xong, chờ ${state.scavengeCooldownHours}h nữa.` };
     if (state.stamina < 10) return { ok: false, msg: 'Thể lực không đủ để dừng xe sưu tầm!' };
 
-    state.scavengeCooldownHours = 4;
+    state.scavengeCooldownHours = 3;
     state.convoyGap = clamp(state.convoyGap + (state.isNight ? 6 : 8), -20, 100);
 
     const anomalyRisk = state.isNight ? 0.55 : (state.weather === 'mist' ? 0.35 : 0.16);
@@ -868,7 +883,7 @@
         const picked = candidates[Math.floor(Math.random() * candidates.length)];
         state.activeEvent = picked;
         state.paused = true;
-        state.randomEventCooldown = state.isNight ? 5 : 4;
+        state.randomEventCooldown = 3;
         addLog(state, picked.category === 'anomaly' ? 'warn' : 'info', `Phát hiện sự kiện: ${picked.title}`);
         return picked;
       }
@@ -973,7 +988,8 @@
     }
 
     const convoySpeed = getConvoySpeed(state);
-    const playerSpeed = getPlayerSpeed(state);
+    const autoNightCamp = convoySpeed === 0 && (state.driveMode === 'cruise' || state.driveMode === 'eco') && state.convoyGap <= 10;
+    const playerSpeed = autoNightCamp ? 0 : getPlayerSpeed(state);
     state.distanceKm = clamp(state.distanceKm + playerSpeed, 0, Data.GOAL_KM);
 
     let gapDelta = (convoySpeed - playerSpeed) * 0.55;
@@ -982,21 +998,21 @@
       if (state.oddities.pickup !== undefined) gapDelta *= 0.78;
       if (pwBonuses.gapResist) gapDelta *= (1 - pwBonuses.gapResist);
     }
-    if (state.driveMode === 'camp' && convoySpeed === 0) {
+    if ((state.driveMode === 'camp' || autoNightCamp) && convoySpeed === 0) {
       gapDelta = Math.max(-1, Math.min(0, -state.convoyGap * 0.08));
     }
     state.convoyGap = clamp(state.convoyGap + gapDelta, -20, 100);
 
-    let foodDrain = state.driveMode === 'boost' ? 0.95 : (state.driveMode === 'camp' ? 0.45 : 0.65);
-    let waterDrain = state.driveMode === 'boost' ? 1.1 : (state.driveMode === 'camp' ? 0.5 : 0.72);
+    let foodDrain = state.driveMode === 'boost' ? 0.95 : ((state.driveMode === 'camp' || autoNightCamp) ? 0.45 : 0.65);
+    let waterDrain = state.driveMode === 'boost' ? 1.1 : ((state.driveMode === 'camp' || autoNightCamp) ? 0.5 : 0.72);
     if (state.weather === 'sandstorm' || state.weather === 'sunny') waterDrain += 0.15;
     state.food = Math.max(0, state.food - foodDrain);
     state.water = Math.max(0, state.water - waterDrain);
 
-    if (state.driveMode === 'camp') {
-      state.stamina = clamp(state.stamina + 9.5, 0, 100);
-      state.hp = clamp(state.hp + 1.2 + blanketLv * 0.5 + (hasButterfly ? 1.0 : 0) + (hasAllyPerk(state, 'xuwan_fan') ? 1.0 : 0), 0, 100);
-      state.sanity = clamp(state.sanity + 1.2 + blanketLv * 0.4, 0, 100);
+    if (state.driveMode === 'camp' || autoNightCamp) {
+      state.stamina = clamp(state.stamina + (state.driveMode === 'camp' ? 9.5 : 6.5), 0, 100);
+      state.hp = clamp(state.hp + (state.driveMode === 'camp' ? 1.2 : 0.8) + blanketLv * 0.5 + (hasButterfly ? 1.0 : 0) + (hasAllyPerk(state, 'xuwan_fan') ? 1.0 : 0), 0, 100);
+      state.sanity = clamp(state.sanity + (state.driveMode === 'camp' ? 1.2 : 0.8) + blanketLv * 0.4, 0, 100);
     } else {
       let stamCost = veh.staminaCost;
       if (state.driveMode === 'eco') stamCost *= 0.65;
@@ -1013,7 +1029,7 @@
       if (!state.isNight && state.weather === 'sandstorm') gain *= 0.6;
       state.power = clamp(state.power + gain, 0, powerCap);
     }
-    if (state.driveMode !== 'camp' && veh.powerCost > 0) {
+    if (state.driveMode !== 'camp' && !autoNightCamp && veh.powerCost > 0) {
       let pCost = veh.powerCost;
       if (state.driveMode === 'eco') pCost *= 0.72;
       if (state.driveMode === 'boost') pCost *= 1.45;
@@ -1093,7 +1109,8 @@
 
   function stepSimulation(state, dtSeconds) {
     if (!state.started || state.paused || state.activeEvent || state.gameOver) return { ticked: false };
-    const hoursPerRealSec = 0.54 * (state.speedMult || 1);
+    const nightTurbo = isCalmNightTurbo(state) ? 2.2 : 1.0;
+    const hoursPerRealSec = 1.5 * (state.speedMult || 1) * nightTurbo;
     state.hourProgress += dtSeconds * hoursPerRealSec;
     let ticked = false;
     let lastTick = null;
@@ -1149,6 +1166,8 @@
     getKpMultiplier,
     getConvoySpeed,
     getPlayerSpeed,
+    getCalendarDate,
+    isCalmNightTurbo,
     createInitialState,
     migrateState,
     addLog,

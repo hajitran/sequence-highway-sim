@@ -127,7 +127,9 @@
     $('distLabel').textContent = `${state.distanceKm.toFixed(1)} / ${Data.GOAL_KM} km`;
     $('distBar').style.width = `${Math.min(100, (state.distanceKm / Data.GOAL_KM) * 100)}%`;
 
-    $('clockLabel').textContent = `Ngày ${state.day} · ${String(state.hour).padStart(2, '0')}:00 ${state.isNight ? '🌙' : '☀️'}`;
+    const cal = Engine.getCalendarDate(state.day);
+    const turboIcon = (!state.paused && Engine.isCalmNightTurbo(state)) ? ' ⏩' : '';
+    $('clockLabel').textContent = `N${state.day} (${cal.short}) · ${String(state.hour).padStart(2, '0')}:00 ${state.isNight ? '🌙' : '☀️'}${turboIcon}`;
     const w = Data.WEATHERS[state.weather] || Data.WEATHERS.overcast;
     const wb = $('weatherBadge');
     wb.textContent = `${w.icon} ${w.name}`;
@@ -165,6 +167,7 @@
     $('btnPause').classList.toggle('active', state.paused);
     $('btnSpeed1').classList.toggle('active', !state.paused && state.speedMult === 1);
     $('btnSpeed2').classList.toggle('active', !state.paused && state.speedMult === 2);
+    $('btnSpeed4').classList.toggle('active', !state.paused && state.speedMult === 4);
     $('btnMute').textContent = Audio.isMuted() ? '🔇' : '🔊';
   }
 
@@ -306,7 +309,7 @@
     const zPct = Math.min(100, Math.max(0, Math.round(((state.distanceKm - curZone.startKm) / zSpan) * 100)));
     $('activeZoneBanner').innerHTML = `
       <div>
-        <strong style="color:#a5f3fc">${curZone.name} <span class="muted">(${curZone.cn})</span></strong>
+        <strong style="color:#a5f3fc">${curZone.name} <span class="muted">(${curZone.cn})</span></strong>${curZone.chapters ? ` <span class="buff-tag" style="font-size:10px">${escapeHtml(curZone.chapters)}</span>` : ''}
         <div class="muted" style="margin-top:2px">${curZone.desc}</div>
       </div>
       <div style="text-align:right;flex-shrink:0">
@@ -908,7 +911,7 @@
       if (subP) {
         subP.textContent = state.flags.mechanicCover
           ? 'Đang kích hoạt vỏ bọc Chuỗi Thợ Cơ Khí Giả: +50% Thuốc Lá, Lương Thực & Uy Tín!'
-          : 'Sửa vặt xe đoàn (kích hoạt +50% thưởng sau sự kiện thẩm vấn của Chử Triệt ở ~245 km).';
+          : 'Sửa vặt xe đoàn (kích hoạt +50% thưởng sau sự kiện thẩm vấn của Chử Triệt ở ~185 km).';
       }
     }
 
@@ -1136,6 +1139,17 @@
     else if (k === 'x') !$('btnSmokeBlade').disabled && $('btnSmokeBlade').click();
     else if (k === 'g') $('btnSmokeDomain') && !$('btnSmokeDomain').disabled && $('btnSmokeDomain').click();
     else if (k === 'h') !$('btnUseMed').disabled && $('btnUseMed').click();
+    else if (k === '[') {
+      state.paused = false;
+      state.speedMult = state.speedMult === 4 ? 2 : 1;
+      Audio.playClick();
+      renderHeader();
+    } else if (k === ']') {
+      state.paused = false;
+      state.speedMult = state.speedMult === 1 ? 2 : 4;
+      Audio.playClick();
+      renderHeader();
+    }
   }
 
   function bindEvents() {
@@ -1234,6 +1248,7 @@
     $('btnPause').onclick = () => { state.paused = true; Audio.playClick(); renderHeader(); };
     $('btnSpeed1').onclick = () => { state.paused = false; state.speedMult = 1; Audio.playClick(); renderHeader(); };
     $('btnSpeed2').onclick = () => { state.paused = false; state.speedMult = 2; Audio.playClick(); renderHeader(); };
+    $('btnSpeed4').onclick = () => { state.paused = false; state.speedMult = 4; Audio.playClick(); renderHeader(); };
     $('btnMute').onclick = () => { Audio.toggleMute(); renderHeader(); };
     $('btnSave').onclick = () => {
       const ok = Engine.saveState(state);

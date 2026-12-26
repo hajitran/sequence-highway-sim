@@ -8,10 +8,11 @@
       id: 'jiangcheng_outskirts',
       name: 'Ngoại Ô Giang Thành',
       cn: '江城外郊',
+      chapters: 'Ch.1–25',
       startKm: 0,
       endKm: 150,
       convoyPace: 12,
-      anomalyRate: 0.04,
+      anomalyRate: 0.08,
       sandstormChance: 0.0,
       mistChance: 0.14,
       desc: 'Đoàn xe vừa thoát khỏi Giang Thành. Sóng radio rè rè vang lên lời cảnh báo cuối cùng về Thượng Hỗ.'
@@ -20,10 +21,11 @@
       id: 'xinghua_town',
       name: 'Thị Trấn Hạnh Hoa',
       cn: '杏花镇',
+      chapters: 'Ch.26–65',
       startKm: 150,
       endKm: 320,
       convoyPace: 16,
-      anomalyRate: 0.06,
+      anomalyRate: 0.09,
       sandstormChance: 0.0,
       mistChance: 0.2,
       desc: 'Bảng hiệu đen chữ trắng rợn người. Ban ngày còn có chút ánh nắng giữ mạng, nhưng bóng tối đang nuốt dần từng cửa tiệm.'
@@ -32,10 +34,11 @@
       id: 'changshou_mist',
       name: 'Thôn Trường Thọ & Sương Mù',
       cn: '长寿村 · 迷雾公路',
+      chapters: 'Ch.66–140',
       startKm: 320,
       endKm: 550,
       convoyPace: 22,
-      anomalyRate: 0.08,
+      anomalyRate: 0.1,
       sandstormChance: 0.04,
       mistChance: 0.34,
       desc: 'Ngôi làng không có lấy một người sống. Tiếng khôi lỗi cọt kẹt vang lên sau cánh cửa gỗ mục — tụt lại là chết!'
@@ -44,6 +47,7 @@
       id: 'wind_desert',
       name: 'Sa Mạc Phong Sa',
       cn: '风沙荒漠',
+      chapters: 'Ch.141–230',
       startKm: 550,
       endKm: 820,
       convoyPace: 28,
@@ -56,6 +60,7 @@
       id: 'legend_oasis',
       name: 'Ốc Đảo Truyền Thuyết',
       cn: '传说绿洲',
+      chapters: 'Ch.231–370',
       startKm: 820,
       endKm: 1120,
       convoyPace: 34,
@@ -68,6 +73,7 @@
       id: 'baiguishi_road',
       name: 'Bách Quỷ Chi Lộ',
       cn: '百鬼喰之路',
+      chapters: 'Ch.371–540',
       startKm: 1120,
       endKm: 1420,
       convoyPace: 40,
@@ -80,6 +86,7 @@
       id: 'cloud_corpse_forest',
       name: 'Vân Trung & Rừng Thi Đầu Người',
       cn: '云中 · 人头尸林',
+      chapters: 'Ch.541–800',
       startKm: 1420,
       endKm: 1720,
       convoyPace: 46,
@@ -92,6 +99,7 @@
       id: 'prison_district',
       name: 'Khu Giam Thiên Thủ Giám Ngục',
       cn: '千手监狱长监区',
+      chapters: 'Ch.801–1080',
       startKm: 1720,
       endKm: 2020,
       convoyPace: 52,
@@ -104,6 +112,7 @@
       id: 'mechanical_city',
       name: 'Thành Phố Cơ Giới',
       cn: '机械之城',
+      chapters: 'Ch.1081–1350',
       startKm: 2020,
       endKm: 2320,
       convoyPace: 58,
@@ -116,6 +125,7 @@
       id: 'fudu_tide',
       name: 'Phù Đô · Quỷ Dị Triều Tịch',
       cn: '浮都 · 诡异潮汐',
+      chapters: 'Ch.1351–1580',
       startKm: 2320,
       endKm: 2600,
       convoyPace: 64,
@@ -128,6 +138,7 @@
       id: 'infinite_domain',
       name: 'Kho Dị Thường & Vô Hạn Quỷ Vực',
       cn: '编号002 · 无限诡域',
+      chapters: 'Ch.1581–1715',
       startKm: 2600,
       endKm: 2820,
       convoyPace: 70,
@@ -140,6 +151,7 @@
       id: 'eighteen_hell',
       name: 'Thập Bát Tầng Địa Ngục · Tầng 5',
       cn: '十八层地狱 · 第五层',
+      chapters: 'Ch.1716–1786',
       startKm: 2820,
       endKm: 3150,
       convoyPace: 74,
@@ -152,6 +164,7 @@
       id: 'autumn_winter_palace',
       name: 'Thu & Đông Quỷ Thần Điện',
       cn: '秋冬诡神殿 · 序列七',
+      chapters: 'Hậu Ch.1786 · DS7',
       startKm: 3150,
       endKm: 3600,
       convoyPace: 78,
@@ -164,6 +177,7 @@
       id: 'wormhole_002',
       name: 'Trùng Động #00002 · Vô Hạn Quỷ Vực',
       cn: '编号002 · 序列八',
+      chapters: 'Trùng Động · DS8',
       startKm: 3600,
       endKm: 4050,
       convoyPace: 82,
@@ -176,6 +190,7 @@
       id: 'godhood_gate',
       name: 'Thế Giới Chân Thật · Thần Vị Chi Môn',
       cn: '真实世界 · 序列九神位',
+      chapters: 'Thần Vị · DS9',
       startKm: 4050,
       endKm: 4500,
       convoyPace: 86,
@@ -209,7 +224,7 @@
       name: 'Xe Ba Gác Địa Hình Trợ Lực',
       cn: '省力越野三轮车',
       kpCost: 300,
-      hours: 5,
+      hours: 3,
       maxPartsDiscount: 0,
       speed: 21,
       cargo: 75,
@@ -226,7 +241,7 @@
       name: 'Xe Ba Gác Điện Có Mui',
       cn: '棚装电动三轮车',
       kpCost: 1200,
-      hours: 12,
+      hours: 7,
       maxPartsDiscount: 3,
       speed: 33,
       cargo: 140,
@@ -243,7 +258,7 @@
       name: 'Bán Tải Tận Thế',
       cn: '末日皮卡 · 奇物2899',
       kpCost: 3200,
-      hours: 18,
+      hours: 11,
       maxPartsDiscount: 5,
       speed: 48,
       cargo: 250,
@@ -260,7 +275,7 @@
       name: 'Quái Vật Bán Tải',
       cn: '怪物皮卡 · 编号0899',
       kpCost: 6800,
-      hours: 28,
+      hours: 16,
       maxPartsDiscount: 7,
       speed: 68,
       cargo: 420,
@@ -277,7 +292,7 @@
       name: 'Quái Vật Bán Tải Tối Thượng',
       cn: '怪物皮卡 · 编号0785 → 0199',
       kpCost: 13500,
-      hours: 40,
+      hours: 22,
       maxPartsDiscount: 10,
       speed: 92,
       cargo: 640,
@@ -299,9 +314,9 @@
       icon: '🛏️',
       levels: [
         { name: 'Chăn Cũ Biệt Thự', kp: 0, hours: 0, parts: 0, effect: 'Chưa nâng cấp.' },
-        { name: 'Chăn Hằng Nhiệt', kp: 150, hours: 3, parts: 0, effect: 'Giảm 35% mất Tinh Thần ban đêm.' },
-        { name: 'Chăn Dệt Tị Hàn', kp: 550, hours: 6, parts: 1, effect: 'Giảm 60% mất Tinh Thần đêm, hồi thêm Sinh Lực khi cắm trại.' },
-        { name: 'Ma Thảm Chống Quỷ', kp: 1500, hours: 10, parts: 2, effect: 'Giảm 85% áp lực đêm và chặn 1 phần ô nhiễm Huyết Nguyệt.' }
+        { name: 'Chăn Hằng Nhiệt', kp: 150, hours: 2, parts: 0, effect: 'Giảm 35% mất Tinh Thần ban đêm.' },
+        { name: 'Chăn Dệt Tị Hàn', kp: 550, hours: 4, parts: 1, effect: 'Giảm 60% mất Tinh Thần đêm, hồi thêm Sinh Lực khi cắm trại.' },
+        { name: 'Ma Thảm Chống Quỷ', kp: 1500, hours: 6, parts: 2, effect: 'Giảm 85% áp lực đêm và chặn 1 phần ô nhiễm Huyết Nguyệt.' }
       ]
     },
     {
@@ -311,9 +326,9 @@
       icon: '🛡️',
       levels: [
         { name: 'Bạt Che Nắng Rách', kp: 0, hours: 0, parts: 0, effect: 'Chưa nâng cấp.' },
-        { name: 'Mui Bạt Cách Âm', kp: 250, hours: 4, parts: 1, effect: 'Giảm 25% sát thương Bão Cát & Sương Mù.' },
-        { name: 'Mái Vòm Cách Quỷ', kp: 850, hours: 8, parts: 2, effect: 'Giảm 50% sát thương thời tiết & Huyết Nguyệt.' },
-        { name: 'Giáp Kết Giới', kp: 2400, hours: 14, parts: 3, effect: 'Giảm 75% sát thương Quỷ Dị môi trường, +4 Phòng Thủ.' }
+        { name: 'Mui Bạt Cách Âm', kp: 250, hours: 3, parts: 1, effect: 'Giảm 25% sát thương Bão Cát & Sương Mù.' },
+        { name: 'Mái Vòm Cách Quỷ', kp: 850, hours: 5, parts: 2, effect: 'Giảm 50% sát thương thời tiết & Huyết Nguyệt.' },
+        { name: 'Giáp Kết Giới', kp: 2400, hours: 8, parts: 3, effect: 'Giảm 75% sát thương Quỷ Dị môi trường, +4 Phòng Thủ.' }
       ]
     },
     {
@@ -323,9 +338,9 @@
       icon: '⚡',
       levels: [
         { name: 'Chưa Có Pin', kp: 0, hours: 0, parts: 0, effect: 'Chưa tự nạp điện.' },
-        { name: 'Pin Mặt Trời Cũ', kp: 320, hours: 5, parts: 1, effect: 'Tự hồi +2.8 Điện/giờ ban ngày.' },
-        { name: 'Dàn Pin Năng Lượng', kp: 1050, hours: 9, parts: 2, effect: 'Tự hồi +5.8 Điện/giờ ban ngày, +1.5 ban đêm.' },
-        { name: 'Mạng Điện Vĩnh Trú', kp: 2600, hours: 14, parts: 3, effect: 'Tự hồi +10.0 Điện/giờ ngày & +4.0 đêm, tăng giới hạn Điện.' }
+        { name: 'Pin Mặt Trời Cũ', kp: 320, hours: 3, parts: 1, effect: 'Tự hồi +2.8 Điện/giờ ban ngày.' },
+        { name: 'Dàn Pin Năng Lượng', kp: 1050, hours: 6, parts: 2, effect: 'Tự hồi +5.8 Điện/giờ ban ngày, +1.5 ban đêm.' },
+        { name: 'Mạng Điện Vĩnh Trú', kp: 2600, hours: 9, parts: 3, effect: 'Tự hồi +10.0 Điện/giờ ngày & +4.0 đêm, tăng giới hạn Điện.' }
       ]
     },
     {
@@ -335,9 +350,9 @@
       icon: '🌱',
       levels: [
         { name: 'Bếp Cắm Trại & Nồi Cũ', kp: 0, hours: 0, parts: 0, effect: 'Chỉ nấu ăn thủ công.' },
-        { name: 'Máy Lọc Nước Tự Động', kp: 450, hours: 6, parts: 1, effect: 'Tự tạo +6 Nước Sạch mỗi sáng.' },
-        { name: 'Khoang Thủy Canh Mini', kp: 1300, hours: 10, parts: 2, effect: 'Tự tạo +11 Nước & +9 Lương Thực mỗi sáng.' },
-        { name: 'Nông Trại Sinh Thái Mini', kp: 3100, hours: 16, parts: 3, effect: 'Tự tạo +18 Nước & +16 Lương Thực mỗi sáng, +5 Tinh Thần.' }
+        { name: 'Máy Lọc Nước Tự Động', kp: 450, hours: 4, parts: 1, effect: 'Tự tạo +6 Nước Sạch mỗi sáng.' },
+        { name: 'Khoang Thủy Canh Mini', kp: 1300, hours: 6, parts: 2, effect: 'Tự tạo +11 Nước & +9 Lương Thực mỗi sáng.' },
+        { name: 'Nông Trại Sinh Thái Mini', kp: 3100, hours: 10, parts: 3, effect: 'Tự tạo +18 Nước & +16 Lương Thực mỗi sáng, +5 Tinh Thần.' }
       ]
     },
     {
@@ -347,9 +362,9 @@
       icon: '🏹',
       levels: [
         { name: 'Nỏ Tay Thường', kp: 0, hours: 0, parts: 0, effect: 'Chỉ có tác dụng với người thường.' },
-        { name: 'Nỏ Lực Cải Tiến', kp: 380, hours: 4, parts: 1, effect: '+35% hiệu quả chiến đấu với kẻ cướp, tiết kiệm nỏ tiễn.' },
-        { name: 'Nỏ Lực Xuyên Giáp', kp: 1100, hours: 8, parts: 2, effect: '+75% chiến đấu, bắt đầu gây khựng nhẹ cho Quỷ Dị yếu.' },
-        { name: 'Hỏa Khí Kỳ Vật #07125', kp: 2900, hours: 14, parts: 3, effect: 'Thức tỉnh Kỳ Vật #07125! Đả thương trực tiếp Quỷ Dị và kiếm nhiều KP.' }
+        { name: 'Nỏ Lực Cải Tiến', kp: 380, hours: 3, parts: 1, effect: '+35% hiệu quả chiến đấu với kẻ cướp, tiết kiệm nỏ tiễn.' },
+        { name: 'Nỏ Lực Xuyên Giáp', kp: 1100, hours: 5, parts: 2, effect: '+75% chiến đấu, bắt đầu gây khựng nhẹ cho Quỷ Dị yếu.' },
+        { name: 'Hỏa Khí Kỳ Vật #07125', kp: 2900, hours: 8, parts: 3, effect: 'Thức tỉnh Kỳ Vật #07125! Đả thương trực tiếp Quỷ Dị và kiếm nhiều KP.' }
       ]
     },
     {
@@ -359,9 +374,9 @@
       icon: '🔧',
       levels: [
         { name: 'Cờ Lê Rỉ Sét', kp: 0, hours: 0, parts: 0, effect: 'Sửa chữa cơ bản.' },
-        { name: 'Bộ Đồ Nghề Cơ Khí', kp: 260, hours: 4, parts: 1, effect: 'Giảm 8% KP nâng cấp, +100% thưởng giả làm Thợ Cơ Khí.' },
-        { name: 'Hòm Đồ Chế Tác', kp: 900, hours: 8, parts: 2, effect: 'Giảm 16% KP nâng cấp, tăng mạnh Linh Kiện khi sưu tầm.' },
-        { name: 'Xưởng Chế Tác Di Động', kp: 2200, hours: 12, parts: 3, effect: 'Giảm 24% KP nâng cấp, mở khóa kiếm Vật Liệu Quỷ Dị hiếm.' }
+        { name: 'Bộ Đồ Nghề Cơ Khí', kp: 260, hours: 2, parts: 1, effect: 'Giảm 8% KP nâng cấp, +100% thưởng giả làm Thợ Cơ Khí.' },
+        { name: 'Hòm Đồ Chế Tác', kp: 900, hours: 5, parts: 2, effect: 'Giảm 16% KP nâng cấp, tăng mạnh Linh Kiện khi sưu tầm.' },
+        { name: 'Xưởng Chế Tác Di Động', kp: 2200, hours: 7, parts: 3, effect: 'Giảm 24% KP nâng cấp, mở khóa kiếm Vật Liệu Quỷ Dị hiếm.' }
       ]
     }
   ];
@@ -1322,7 +1337,7 @@
     {
       id: 'story_xinghua_town',
       category: 'story',
-      trigger: { km: 155 },
+      trigger: { km: 105 },
       title: 'Thị Trấn Hạnh Hoa — Giấy Khóc Đồng',
       cn: '第3-6章 · 杏花镇',
       ruleHint: 'Giấy Khóc Đồng sợ ánh nắng! Và coi chừng Cường Tử cùng Giai Giai bên ngoài cửa kính!',
@@ -1353,7 +1368,7 @@
     {
       id: 'story_mechanic_cover',
       category: 'story',
-      trigger: { km: 245 },
+      trigger: { km: 185 },
       title: 'Thẩm Vấn Của Chử Triệt — Vỏ Bọc Thợ Cơ Khí',
       cn: '第10章 · 机械师序列',
       ruleHint: 'Tuyệt đối đừng để lộ Hệ Thống! Cứ đóng vai Danh Sách Thợ Cơ Khí đi!',
@@ -1376,7 +1391,7 @@
     {
       id: 'story_radio_01257',
       category: 'story',
-      trigger: { km: 340 },
+      trigger: { km: 265 },
       title: 'Bí Mật Kỳ Vật #01257: Radio Nghe Lén',
       cn: '第19章 · 奇物01257',
       ruleHint: 'Radio #01257 giúp nhìn xuyên manh mối Quỷ Dị và âm mưu của đám người quanh xe.',
@@ -1400,7 +1415,7 @@
     {
       id: 'story_changshou_village',
       category: 'story',
-      trigger: { km: 440 },
+      trigger: { km: 355 },
       title: 'Thôn Trường Thọ — Đại Đào Sát',
       cn: '第29-34章 · 长寿村大逃杀',
       ruleHint: 'Cả cái thôn này KHÔNG CÓ NGƯỜI SỐNG!',
@@ -1431,7 +1446,7 @@
     {
       id: 'story_sequence_awakening',
       category: 'story',
-      trigger: { km: 510 },
+      trigger: { km: 445 },
       title: 'Dược Tề Siêu Phàm — Yên Chi Sứ Đồ',
       cn: '第45-46章 · 超凡途径觉醒',
       ruleHint: 'Thức tỉnh Con Đường Siêu Phàm · Yên Chi Sứ Đồ! Nhớ chừa sẵn Thuốc Lá làm nhiên liệu.',
@@ -1454,7 +1469,7 @@
     {
       id: 'story_oddity_cleaver',
       category: 'story',
-      trigger: { km: 610 },
+      trigger: { km: 560 },
       title: 'Sài Đao #04879 & Bật Lửa #05172',
       cn: '第66 / 97章 · 血怨柴刀与打火机',
       ruleHint: 'Cả hai đều có ích cực lớn cho giai đoạn đầu – giữa!',
@@ -1485,7 +1500,7 @@
     {
       id: 'story_sandstorm_scorpion',
       category: 'story',
-      trigger: { km: 710 },
+      trigger: { km: 660 },
       title: 'Bão Cát & Bọ Cạp Mặt Người',
       cn: '第68-73章 · 人面蝎',
       ruleHint: 'Da mặt Bọ Cạp Mặt Người là vật liệu Kỳ Vật cực hiếm!',
@@ -1509,7 +1524,7 @@
     {
       id: 'story_empty_whale',
       category: 'story',
-      trigger: { km: 790 },
+      trigger: { km: 760 },
       title: 'Không Kình #00009 & Tăng Ác #02001',
       cn: '第104 & 183章 · 空鲸与憎恶',
       ruleHint: 'Kỳ Vật Top 10 đi qua — cơ hội cho Sài Đao lên #02001 Tăng Ác!',

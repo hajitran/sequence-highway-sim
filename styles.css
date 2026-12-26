@@ -1730,6 +1730,7 @@ button:active:not(:disabled),
   .top-hud { gap: 6px; }
   .brand-title { font-size: 12px; }
   .ctrl-btn { min-width: 30px; padding: 4px 6px; }
+  .speed-group .ctrl-btn { min-width: 28px; padding: 4px 5px; font-size: 11px; }
   .mv-pill { font-size: 10.5px; }
   .mbn-lbl { font-size: 9.5px; }
 }

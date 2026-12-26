@@ -262,4 +262,37 @@ console.log('8) Testing ALL 46 canonical pathways, exact rarity sums, weighted r
   }
 }
 
-console.log('ALL TESTS PASSED! (56 events, 13 oddities, 15 zones, 46 pathways DS1-9, 3 smoke branches, 6 ally perks verified)');
+console.log('9) Testing novel calendar (13/10/2030), snappy 1x/2x/4x speed, calm night turbo & auto-camp...');
+{
+  assert.strictEqual(Engine.getCalendarDate(1).full, '13/10/2030');
+  assert.strictEqual(Engine.getCalendarDate(1).short, '13/10');
+  assert.strictEqual(Engine.getCalendarDate(20).full, '01/11/2030');
+
+  const sp = Engine.createInitialState('normal');
+  sp.started = true;
+  sp.paused = false;
+  sp.hour = 10;
+  sp.speedMult = 4;
+  sp.weather = 'sunny';
+  sp.triggeredStories = ['story_radio_fall'];
+  sp.randomEventCooldown = 10;
+  const simDay = Engine.stepSimulation(sp, 0.5); // 0.5 * 1.5 * 4 = 3 hours
+  assert.ok(simDay.ticked, '4x speed should tick quickly');
+  assert.strictEqual(sp.hour, 13, `Expected hour 13, got ${sp.hour}`);
+
+  // Calm night turbo & smart auto-camp stamina recovery
+  const nt = Engine.createInitialState('normal');
+  nt.started = true;
+  nt.paused = false;
+  nt.hour = 22;
+  nt.weather = 'overcast';
+  nt.convoyGap = 0;
+  nt.driveMode = 'cruise';
+  nt.stamina = 40;
+  assert.strictEqual(Engine.isCalmNightTurbo(nt), true);
+  Engine.tickHour(nt);
+  assert.ok(nt.stamina > 40, 'Auto-camped convoy night should recover stamina');
+  assert.strictEqual(Engine.isCalmNightTurbo(Object.assign({}, nt, { weather: 'bloodmoon' })), false);
+}
+
+console.log('ALL TESTS PASSED! (56 events, 13 oddities, 15 zones, 46 pathways DS1-9, 3 smoke branches, 6 ally perks, pacing/calendar verified)');
