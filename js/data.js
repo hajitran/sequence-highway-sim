@@ -408,99 +408,99 @@
     }
   ];
 
-  // 3 Selectable Pathways from Danh Sách 3 -> Danh Sách 9 (Thành Thần)
+  // 3 Selectable Canonical Pathways from Danh Sách 3 -> Danh Sách 9 (Thành Thần)
   const PATHWAY_BRANCHES = {
-    mist: {
-      id: 'mist',
-      name: 'Nhánh Mê Vụ & Phá Cục',
-      shortName: 'Mê Vụ · Phá Cục',
-      cn: '迷雾之主 → 破局者 → 灰烬神位',
-      color: '#22d3ee',
-      tagline: 'Chính tuyến Trần Dã — Lấy khói làm màn, lấy mắt nhìn thấu tử cục, lấy đao chém rách quy tắc!',
-      domainSkill: 'Thần Vực: Phá Quy Tắc',
+    bloodmoon: {
+      id: 'bloodmoon',
+      name: 'Nhánh Cấm Kỵ #3 · Huyết Nguyệt Chi Chủ (Chính Tuyến)',
+      shortName: 'Huyết Nguyệt Chủ',
+      cn: '绯咒 → 恐惧 → 噬神 → 血月之主',
+      color: '#ef4444',
+      tagline: 'Chính tuyến Trần Dã trong nguyên tác — nhánh duy nhất của Yên Đồ được xác nhận chắc chắn đi tới Thần Vị DS9!',
+      domainSkill: 'Thần Vực: Huyết Nguyệt Giáng Lâm',
       tiers: [
         ...SEQUENCE_BASE,
-        { lv: 3, name: 'DS3: Mê Vụ Chi Chủ · Huyết Đồng', shortName: 'Mê Vụ Chi Chủ', cn: '分支 · 迷雾之主', skill: 'Mở khóa Yên Trảm (3 điếu): Thâm Uyên Huyết Đồng phối hợp lưỡi đao khói chém tan Quỷ Dị!', desc: 'Rẽ nhánh chính thống của Trần Dã. Trong sương mù, ngươi không biết ai là người, ai là quỷ — trừ ta.' },
-        { lv: 4, name: 'DS4: Khủng Cụ Sứ Giả', shortName: 'Khủng Cụ Sứ', cn: '序列四 · 恐惧之力', skill: 'Bị động: Khủng Cụ Chi Lực áp chế quỷ dị trung cấp, kháng ô nhiễm +40%.', desc: 'Cấp trung: Biến nỗi sợ của kẻ thù thành cơm ăn mỗi ngày. Cái tên "Hắc Tâm Trần" làm người ta mất ngủ.' },
-        { lv: 5, name: 'DS5: Phá Hư Dị Giả', shortName: 'Phá Hư Giả', cn: '序列五 · 破局前夜', skill: 'Bị động: Đủ sức đối đầu Thiên Thủ Giám Ngục Trưởng & Quỷ Vệ của Quỷ Thần!', desc: 'Một chân bước vào ngưỡng cửa đại lão. Gặp lại cố nhân? Khoan chào — rút đao trước đã!' },
-        { lv: 6, name: 'DS6: Phá Cục Giả', shortName: 'Phá Cục Giả', cn: '序列六 · 破局者', skill: 'Bị động: Nhìn thấu và bẻ gãy gia tốc thời gian của Đông Chi Quỷ Thần!', desc: '“Mọi thế cục tất sát đều có kẽ hở.” Kẻ phá cục chẳng bao giờ chơi theo luật của kẻ bày bàn!' },
-        { lv: 7, name: 'DS7: Vụ Hải Tịch Diệt Giả', shortName: 'Vụ Hải Tịch Diệt', cn: '序列七 · 雾海寂灭', skill: 'Mở khóa Thần Vực (G · 5 điếu): Kéo lùi màn sương, hồi đầy tâm cảnh & gom núi KP!', desc: 'Cấp cao: Bước đầu chạm tới quyền năng của Thần! Một hơi thở nhấn chìm cả 33 Quỷ Vệ.' },
-        { lv: 8, name: 'DS8: Thâm Uyên Khủng Cụ Vương', shortName: 'Khủng Cụ Vương', cn: '序列八 · 深渊恐惧王', skill: 'Bị động tối thượng: Chính diện đè ép Tứ Đại Quỷ Thần, xé rách Trùng Động #00002!', desc: 'Chỉ còn một bước nữa thôi! Đôi mắt máu phản chiếu cả Thập Bát Tầng Địa Ngục run rẩy.' },
-        { lv: 9, name: 'DS9: Hôi Tẫn Đế Tôn · Tân Thần', shortName: 'Hôi Tẫn Đế Tôn', cn: '序列九 · 灰烬神位', skill: 'THÀNH THẦN: Viết lại Thiết Luật quốc lộ, nghiền nát Quỷ Thần bằng một búng tay tro tàn!', desc: '“Thượng Hỗ mất rồi? Không sao — từ hôm nay, ta chính là quy tắc mới của nhân gian!”' }
+        { lv: 3, name: 'DS3: Phi Chú', shortName: 'Phi Chú', cn: '血月之主序列3 · 绯咒', skill: 'Mở khóa Yên Trảm (3 điếu): Năng lực Huyết Nguyệt Chúc Phúc, khắc chế & đoạt chiêu của Huyết Nguyệt Chi Tử!', desc: 'Nguyên tác: Trong hai nhánh Mê Vụ Chi Chủ & Huyết Nguyệt Chi Chủ, Trần Dã chọn con đường bị thế giới ghét bỏ như phản diện!' },
+        { lv: 4, name: 'DS4: Khủng Cụ', shortName: 'Khủng Cụ', cn: '血月之主序列4 · 恐惧', skill: 'Bị động: Hấp thụ nỗi sợ hóa thành sức mạnh tuyệt đối! Đêm Huyết Nguyệt giảm 90% áp lực tinh thần.', desc: 'Nguyên tác: Tên danh sách bản mệnh chính là KHỦNG CỤ — vừa đột phá đã đứng hàng cao vị trong nhóm Danh Sách 4!' },
+        { lv: 5, name: 'DS5: Phệ Thần', shortName: 'Phệ Thần', cn: '血月之主序列5 · 噬神', skill: 'Bị động: Át chủ bài Trảm Thần! Đủ sức khiến Xuân Chi Quỷ Thần (Đệ Nhị) phải khiếp sợ!', desc: 'Đi lên từ bí ẩn DS5 khiến cả Tứ Đại Quỷ Thần phải sớm hạ phàm vây giết Trần Dã.' },
+        { lv: 6, name: 'DS6: Kiếp Nguyệt', shortName: 'Kiếp Nguyệt', cn: '血月之主序列6 · 劫月', skill: 'Bị động: Cắt đứt gia tốc thời gian của Đông Chi Quỷ Thần, chuẩn bị chạm tới thần vị!', desc: 'Đột phá bằng Chấp Niệm 0213 giữa Đệ Tam Ba Quỷ Dị Triều Tịch!' },
+        { lv: 7, name: 'DS7: Tai Ách', shortName: 'Tai Ách', cn: '血月之主序列7 · 灾厄', skill: 'Mở khóa Thần Vực (G · 5 điếu): Huyết Nguyệt Giáng Lâm áp chế toàn bộ Quỷ Vệ!', desc: 'Cấp Cao: Một bước chân rời khỏi giới hạn nhân loại, mang tai ách phủ lên đầu kẻ ngáng đường.' },
+        { lv: 8, name: 'DS8: Vĩnh Dạ', shortName: 'Vĩnh Dạ', cn: '血月之主序列8 · 永夜', skill: 'Bị động tối thượng: Hút trọn sát khí Triều Tịch & xé rách Trùng Động #00002!', desc: 'Bán thần đêm đỏ — màn đêm vĩnh hằng trải rộng từ mặt đất lên tận tầng mây.' },
+        { lv: 9, name: 'DS9: Huyết Nguyệt Chi Chủ', shortName: 'Huyết Nguyệt Chủ', cn: '序列九 · 血月之主', skill: 'THÀNH THẦN: Ngươi chính là vầng Huyết Nguyệt treo trên đỉnh đầu nhân gian và Tứ Đại Quỷ Thần!', desc: 'Nguyên tác xác nhận: Con đường duy nhất của Yên Đồ chắc chắn đăng lâm Thần Vị Danh Sách 9!' }
+      ]
+    },
+    mist: {
+      id: 'mist',
+      name: 'Nhánh Mê Vụ Chi Chủ',
+      shortName: 'Mê Vụ Chi Chủ',
+      cn: '迷雾之主 → 雾域主宰 → 迷雾之神',
+      color: '#22d3ee',
+      tagline: 'Nhánh rẽ chính thức #2 từ Thôn Thần Tượng (Ch.203) — Lấy sương mù làm lãnh địa, ẩn mình chi phối chiến trường!',
+      domainSkill: 'Thần Vực: Vụ Hải Tịch Diệt',
+      tiers: [
+        ...SEQUENCE_BASE,
+        { lv: 3, name: 'DS3: Mê Vụ Chi Chủ', shortName: 'Mê Vụ Chi Chủ', cn: '分支 · 迷雾之主', skill: 'Mở khóa Yên Trảm (3 điếu): Biển sương mù bủa vây, kẻ địch mất hoàn toàn phương hướng!', desc: 'Nguyên tác Ch.203: Tên nhánh rẽ chính thức được Thôn Trưởng Đầu To nhắc tới.' },
+        { lv: 4, name: 'DS4: Vụ Hải Hành Giả', shortName: 'Vụ Hải Hành Giả', cn: '序列四 · 雾海行者', skill: 'Bị động: Di chuyển tự tại trong sương mù quỷ dị, tăng mạnh né tránh & kháng ô nhiễm.', desc: 'Sương mù của quốc lộ không còn là tử địa — mà là sân nhà của ngươi.' },
+        { lv: 5, name: 'DS5: Ẩn Vụ Chi Ảnh', shortName: 'Ẩn Vụ Chi Ảnh', cn: '序列五 · 隐雾之影', skill: 'Bị động: Phân thân khói sương đủ sức lừa cả Giám Ngục Trưởng & Quỷ Vệ!', desc: 'Bóng người trong sương thật giả khó lường — chết rồi vẫn có thể hóa khói trở lại.' },
+        { lv: 6, name: 'DS6: Vô Giới Mê Chướng', shortName: 'Vô Giới Mê Chướng', cn: '序列六 · 无界迷障', skill: 'Bị động: Cô lập vùng thời gian của Đông Chi Quỷ Thần bên trong màn sương vô tận!', desc: 'Chạm tới ngưỡng giới hạn của nhân loại giữa Đệ Tam Ba Triều Tịch.' },
+        { lv: 7, name: 'DS7: Vụ Vực Chủ Tể', shortName: 'Vụ Vực Chủ Tể', cn: '序列七 · 雾域主宰', skill: 'Mở khóa Thần Vực (G · 5 điếu): Vụ Hải Tịch Diệt nhấn chìm cả 33 Quỷ Vệ!', desc: 'Cấp Cao: Sương mù không chỉ che giấu, mà còn nuốt chửng cả thần tính.' },
+        { lv: 8, name: 'DS8: Vạn Vụ Quy Nhất', shortName: 'Vạn Vụ Quy Nhất', cn: '序列八 · 万雾归一', skill: 'Bị động tối thượng: Thu gom toàn bộ sương mù trên tuyến quốc lộ làm vũ khí!', desc: 'Chúa tể thực sự của làn sương từng nuốt chửng biết bao đoàn xe.' },
+        { lv: 9, name: 'DS9: Mê Vụ Chi Thần', shortName: 'Mê Vụ Chi Thần', cn: '序列九 · 迷雾之神', skill: 'THÀNH THẦN: Một hơi thở tạo thành Vô Hạn Quỷ Vực, viết lại Thiết Luật quốc lộ!', desc: 'Từ người chạy trốn sương mù… thành chính vị Thần thống ngự màn sương!' }
       ]
     },
     ash: {
       id: 'ash',
-      name: 'Nhánh Yên Chi Sứ Đồ Thuần Khiết',
-      shortName: 'Yên Sứ Thuần Khiết',
-      cn: '寂烟使 → 永恒焚炉 → 太初灰烬神',
+      name: 'Nhánh Yên Chi Sứ Đồ (Phá Giới Tàn Khuyết)',
+      shortName: 'Yên Chi Sứ Đồ',
+      cn: '烟之使徒 → 薪火使徒 → 太初灰烬',
       color: '#f59e0b',
-      tagline: 'Đi thẳng con đường Yên Đồ thuần túy — đốt cháy vạn vật, lấy khói tàn luyện thành Thần Lô!',
+      tagline: 'Nguyên tác là chuỗi tàn khuyết dừng ở DS4 — nhưng với Hệ Thống Nâng Cấp, cứ đi thẳng tới DS9!',
       domainSkill: 'Thần Vực: Phần Yên Chi Giới',
       tiers: [
         ...SEQUENCE_BASE,
-        { lv: 3, name: 'DS3: Tịch Yên Sứ', shortName: 'Tịch Yên Sứ', cn: '分支 · 寂烟使', skill: 'Mở khóa Yên Trảm (3 điếu): Tàn lửa âm ỉ thiêu đốt linh thể Quỷ Dị.', desc: 'Trung thành với con đường đầu tiên. Không hoa mỹ, chỉ có khói đặc và tro nóng.' },
-        { lv: 4, name: 'DS4: Phần Yên Tế Tư', shortName: 'Phần Yên Tế Tư', cn: '序列四 · 焚烟祭司', skill: 'Bị động: Kháng lạnh Đông Chi Quỷ Thần và thiêu rụi ký sinh.', desc: 'Một điếu thuốc cháy tới tận đầu lọc cũng đủ thắp sáng cả con phố chết.' },
-        { lv: 5, name: 'DS5: Hôi Hỏa Thánh Đồ', shortName: 'Hôi Hỏa Thánh', cn: '序列五 · 灰火圣徒', skill: 'Bị động: Khói lửa hóa áo giáp, bảo vệ toàn bộ đoàn xe trong bóng tối.', desc: 'Cấp trung đỉnh phong: Kẻ địch chỉ thấy một màn tro tàn trước khi biến mất.' },
-        { lv: 6, name: 'DS6: Thương Khung Yên Hoàng', shortName: 'Yên Hoàng', cn: '序列六 · 苍穹烟皇', skill: 'Bị động: Đốt ngược thời gian đóng băng của Quỷ Vệ!', desc: 'Hơi thở phủ kín bầu trời Phù Đô, biến cả đêm đen thành vùng cấm của quỷ.' },
-        { lv: 7, name: 'DS7: Vĩnh Hằng Phần Lô', shortName: 'Phần Lô', cn: '序列七 · 永恒焚炉', skill: 'Mở khóa Thần Vực (G · 5 điếu): Phần Yên Chi Giới thiêu rụi mọi quỷ dị quanh xe!', desc: 'Cấp cao: Cơ thể hóa thành lò luyện bất diệt, nuốt khói nhả thần hỏa!' },
-        { lv: 8, name: 'DS8: Tận Thế Hỏa Ngục Chủ', shortName: 'Hỏa Ngục Chủ', cn: '序列八 · 末日火狱主', skill: 'Bị động: Một tia lửa thiêu rách cả một tầng của Thập Bát Tầng Địa Ngục!', desc: 'Áp sát Thần Vị. Quỷ Thần nhìn thấy làn khói xám kia cũng phải lùi ba bước.' },
-        { lv: 9, name: 'DS9: Thái Sơ Hôi Tẫn Thần', shortName: 'Thái Sơ Hôi Thần', cn: '序列九 · 太初灰烬神', skill: 'THÀNH THẦN: Vạn vật sinh ra từ lửa và trở về tro tàn dưới chân ngươi!', desc: 'Đỉnh cao Yên Chi Sứ Đồ — một điếu thuốc tàn định đoạt cả kỷ nguyên mới!' }
-      ]
-    },
-    bloodmoon: {
-      id: 'bloodmoon',
-      name: 'Nhánh Cấm Kỵ Thứ 3 · Huyết Nguyệt Chi Chủ',
-      shortName: 'Huyết Nguyệt Chủ',
-      cn: '血影侍者 → 永夜血君 → 血月之主',
-      color: '#ef4444',
-      tagline: 'Nhánh thứ 3 bí ẩn được đồn chắc chắn đi tới Thần Vị — biến chính Huyết Nguyệt thành vương miện!',
-      domainSkill: 'Thần Vực: Huyết Nguyệt Giáng Lâm',
-      tiers: [
-        ...SEQUENCE_BASE,
-        { lv: 3, name: 'DS3: Huyết Ảnh Thị Giả', shortName: 'Huyết Ảnh Thị', cn: '禁忌分支 · 血影侍者', skill: 'Mở khóa Yên Trảm (3 điếu): Trảm kích nhuộm ánh trăng đỏ rực xé nát oán linh!', desc: 'Điều cấm số 1: Đừng nhìn Huyết Nguyệt quá 3 giây. Nhưng nếu ngươi trở thành người hầu của nó thì sao?' },
-        { lv: 4, name: 'DS4: Huyết Đồng Khôi Lỗi Sư', shortName: 'Khôi Lỗi Sư', cn: '序列四 · 血瞳傀儡师', skill: 'Bị động: Đêm Huyết Nguyệt không còn đáng sợ — trái lại còn tăng sức mạnh!', desc: 'Thao túng cả bóng tối dưới cột đèn đường. Đi đường đêm như đi dạo công viên.' },
-        { lv: 5, name: 'DS5: Huyết Vực Chưởng Khống', shortName: 'Huyết Vực Chủ', cn: '序列五 · 血域掌控者', skill: 'Bị động: Kẻ bị nhìn trúng bởi mắt máu sẽ mất ý chí phản kháng.', desc: 'Bầu trời đỏ dần mỗi khi xe ngươi lăn bánh qua. Ngay cả người cùng đoàn cũng phải né xa.' },
-        { lv: 6, name: 'DS6: Huyết Nguyệt Hành Giả', shortName: 'Huyết Nguyệt Hành', cn: '序列六 · 血月行者', skill: 'Bị động: Bước đi tự tại giữa đêm dài, cắt đứt trói buộc của Tứ Đại Quỷ Thần!', desc: 'Thẳng tiến trên con đường chắc chắn dẫn tới Thần Vị được nhắc tới từ Ốc Đảo.' },
-        { lv: 7, name: 'DS7: Hồng Nguyệt Đại Tế Tư', shortName: 'Đại Tế Tư', cn: '序列七 · 红月大祭司', skill: 'Mở khóa Thần Vực (G · 5 điếu): Huyết Nguyệt Giáng Lâm áp chế toàn bộ Quỷ Vệ!', desc: 'Cấp cao: Gọi thẳng vầng trăng máu xuống mặt đường nghiền nát kẻ ngáng bước.' },
-        { lv: 8, name: 'DS8: Vĩnh Dạ Huyết Quân', shortName: 'Vĩnh Dạ Quân', cn: '序列八 · 永夜血君', skill: 'Bị động: Hút trọn sát khí Triều Tịch thành nguồn sức mạnh vô tận!', desc: 'Bán thần bóng đêm. Mọi quỷ dị dưới ánh trăng đều phải cúi đầu.' },
-        { lv: 9, name: 'DS9: Huyết Nguyệt Chi Chủ', shortName: 'Huyết Nguyệt Chủ', cn: '序列九 · 血月之主', skill: 'THÀNH THẦN: Ngươi chính là vầng Huyết Nguyệt treo trên đỉnh đầu nhân loại và quỷ dị!', desc: 'Một trong những con đường thành Thần tuyệt đối của tiểu thuyết — Huyết Nguyệt Chi Chủ!' }
+        { lv: 3, name: 'DS3: Tịch Yên Sứ', shortName: 'Tịch Yên Sứ', cn: '分支 · 寂烟使', skill: 'Mở khóa Yên Trảm (3 điếu): Tàn lửa âm ỉ thiêu đốt linh thể Quỷ Dị.', desc: 'Trung thành với con đường đầu tiên của Yên Chi Sứ Đồ.' },
+        { lv: 4, name: 'DS4: Phần Yên Giả', shortName: 'Phần Yên Giả', cn: '序列四 · 焚烟者', skill: 'Bị động: Kháng lạnh Đông Chi Quỷ Thần và thiêu rụi ký sinh.', desc: 'Nguyên tác: Giới hạn gốc của chuỗi tàn khuyết Yên Chi Sứ Đồ! Hệ Thống mở khóa bước tiếp.' },
+        { lv: 5, name: 'DS5: Hôi Tẫn Hành Giả', shortName: 'Hôi Tẫn Hành', cn: '序列五 · 灰烬行者', skill: 'Bị động: Hệ Thống phá vỡ vách ngăn chuỗi tàn khuyết! Khói lửa hóa áo giáp.', desc: 'Đi qua nơi người xưa chưa từng dám bước!' },
+        { lv: 6, name: 'DS6: Tân Hỏa Sứ Đồ', shortName: 'Tân Hỏa Sứ Đồ', cn: '序列六 · 薪火使徒', skill: 'Bị động: Cộng hưởng Ác Quỷ Tân Hỏa — đốt ngược thời gian đóng băng!', desc: 'Mượn lửa Ác Quỷ Tân Hỏa thắp sáng cả đêm Phù Đô.' },
+        { lv: 7, name: 'DS7: Vĩnh Hằng Phần Lô', shortName: 'Phần Lô', cn: '序列七 · 永恒焚炉', skill: 'Mở khóa Thần Vực (G · 5 điếu): Phần Yên Chi Giới thiêu rụi mọi quỷ dị quanh xe!', desc: 'Cấp Cao: Cơ thể hóa thành lò luyện bất diệt, nuốt khói nhả thần hỏa!' },
+        { lv: 8, name: 'DS8: Tẫn Diệt Chi Chủ', shortName: 'Tẫn Diệt Chủ', cn: '序列八 · 烬灭之主', skill: 'Bị động: Một tia lửa thiêu rách cả một tầng của Thập Bát Tầng Địa Ngục!', desc: 'Áp sát Thần Vị từ con đường từng bị xem là phế bỏ!' },
+        { lv: 9, name: 'DS9: Thái Sơ Hôi Tẫn', shortName: 'Thái Sơ Hôi Tẫn', cn: '序列九 · 太初灰烬', skill: 'THÀNH THẦN: Vạn vật sinh ra từ lửa và trở về tro tàn dưới chân ngươi!', desc: 'Chuỗi tàn khuyết? Dưới tay Hệ Thống, nó thành con đường Thái Sơ Hôi Tẫn!' }
       ]
     }
   };
 
-  // Default SEQUENCE_TIERS alias (Mist branch) for backwards compatibility
-  const SEQUENCE_TIERS = PATHWAY_BRANCHES.mist.tiers;
+  // Default SEQUENCE_TIERS alias -> Trần Dã's true canonical pathway (Huyết Nguyệt Chi Chủ)
+  const SEQUENCE_TIERS = PATHWAY_BRANCHES.bloodmoon.tiers;
 
-  // 4 Canonical World Pathways for SVG Overview Mode (leading to DS9 & mysterious DS0)
+  // 4 Canonical Novel Pathways side-by-side (DS1 -> DS9 -> DS0)
   const WORLD_PATHWAYS = [
-    {
-      id: 'mist',
-      name: 'Mê Vụ · Phá Cục',
-      owner: 'Trần Dã',
-      color: '#22d3ee',
-      steps: ['Yên Đồ', 'Vụ Chướng Sư', 'Mê Vụ Chi Chủ', 'Khủng Cụ Sứ', 'Phá Hư Giả', 'Phá Cục Giả', 'Vụ Hải Tịch Diệt', 'Khủng Cụ Vương', 'Hôi Tẫn Đế Tôn']
-    },
     {
       id: 'bloodmoon',
       name: 'Huyết Nguyệt Chi Chủ',
-      owner: 'Nhánh Cấm Kỵ #3',
+      owner: 'Trần Dã',
       color: '#ef4444',
-      steps: ['Yên Đồ', 'Vụ Chướng Sư', 'Huyết Ảnh Thị', 'Khôi Lỗi Sư', 'Huyết Vực Chủ', 'Huyết Nguyệt Hành', 'Đại Tế Tư', 'Vĩnh Dạ Quân', 'Huyết Nguyệt Chủ']
-    },
-    {
-      id: 'sword',
-      name: 'Kiếm Tiên · Diệt Sinh',
-      owner: 'Na Na / Giang Nhu',
-      color: '#f97316',
-      steps: ['Kiếm Đồ', 'Khai Phong Cảnh', 'Trảm Hồn Cảnh', 'Ngự Kiếm Cảnh', 'Lôi Âm Cảnh', 'Diệt Sinh Ma Tôn', 'Vạn Kiếm Quy Tông', 'Trảm Thần Kiếm Quân', 'Vô Thượng Kiếm Thần']
+      steps: ['Yên Đồ', 'Vụ Chướng Sư', 'Phi Chú', 'Khủng Cụ', 'Phệ Thần', 'Kiếp Nguyệt', 'Tai Ách', 'Vĩnh Dạ', 'Huyết Nguyệt Chủ']
     },
     {
       id: 'guide',
       name: 'Lĩnh Lộ Giả',
       owner: 'Chử Triệt',
       color: '#a78bfa',
-      steps: ['Cảm Nguy Giả', 'Thần Ẩn Giả', 'Lộ Trình Sứ', 'Thành Bảo Chi Chủ', 'Ẩn Bí Đại Sư', 'Định Hướng Giả', 'Vô Hạn Dẫn Lộ', 'Thế Giới La Bàn', 'Thiên Mệnh Dẫn Đường']
+      steps: ['Cảm Nguy Giả', 'Thần Ẩn Giả', 'Huyết Kính Tế Tự', 'Tí Hộ Đại Quan', 'Phá Cục Giả', 'Định Mệnh Quan', 'Tuần Giới Sứ', 'Vạn Đồ Chi Chủ', 'Chung Đồ Thần']
+    },
+    {
+      id: 'sword',
+      name: 'Kiếm Tiên',
+      owner: 'Thiến Thiến / Na Na',
+      color: '#22d3ee',
+      steps: ['Kiếm Đồ · Dưỡng', 'Khai Phong Cảnh', 'Ngự Khí · Kiếm Sư', 'Ngưng Cương · Tông', 'Lôi Âm · Kiếm Tôn', 'Phá Hư · Thánh', 'Trảm Đạo · Hoàng', 'Quy Nguyên · Đế', 'Kiếm Tiên Thần']
+    },
+    {
+      id: 'titan',
+      name: 'Huyết Nhục Thái Thản',
+      owner: 'Thiết Sư',
+      color: '#f59e0b',
+      steps: ['Huyết Nhục Học Đồ', 'Song Lô Cự Nhân', 'Tồi Thành Cự Nhân', 'Cuồng Huyết Thản', 'Bất Diệt Cự Thần', 'Hám Địa Ma Thần', 'Liệt Không Thản', 'Vạn Nhục Chi Tổ', 'Nguyên Sơ Thản']
     }
   ];
 
@@ -673,7 +673,7 @@
     {
       id: 'chuche',
       name: 'Đội Trưởng Chử Triệt',
-      role: 'Lĩnh Lộ Giả (DS1 → DS6+)',
+      role: 'Lĩnh Lộ Giả (Cảm Nguy → Thần Ẩn → Huyết Kính Tế Tự → Tí Hộ Đại Quan → Phá Cục Giả)',
       cn: '褚澈',
       avatar: '🧭',
       initialAffinity: 30,
@@ -684,7 +684,7 @@
     {
       id: 'nana',
       name: 'Từ Lệ Na (Na Na)',
-      role: 'Kiếm Tiên (DS2 → DS6+ Lôi Âm Cảnh)',
+      role: 'Kiếm Tiên (Khai Phong → Ngự Khí → Ngưng Cương → Lôi Âm Cảnh)',
       cn: '徐丽娜 / 娜娜',
       avatar: '⚔️',
       initialAffinity: 25,
@@ -695,24 +695,24 @@
     {
       id: 'tieshi',
       name: 'Thiết Sư / Cuồng Sư',
-      role: 'Cự Hán 2m Tiên Phong',
+      role: 'Huyết Nhục Thái Thản (Huyết Nhục Học Đồ → Song Lô Cự Nhân)',
       cn: '铁狮',
       avatar: '🦁',
       initialAffinity: 20,
       perkTitle: 'Cự Hán Sưu Tầm',
       perkDesc: '+25% Lương Thực & Nước Sạch khi Sưu Tầm.',
-      desc: 'Thân hình khổng lồ dám liều mạng vây công Thiên Thủ Giám Ngục Trưởng.'
+      desc: 'Thân hình hai mét hai, đầu thứ hai tỉnh táo cảnh giới sau lưng — dám liều mạng vây công Thiên Thủ Giám Ngục Trưởng.'
     },
     {
       id: 'pinkgirl',
-      name: 'Thiếu Nữ Tóc Hồng',
-      role: 'Ân Oán Rõ Ràng · Dị Giả Độc Hành',
-      cn: '粉毛少女',
+      name: 'Tôn Thiến Thiến (Thiếu Nữ Tóc Hồng)',
+      role: 'Kiếm Tiên (Khai Phong → Ngự Khí → Ngưng Cương → Lôi Âm → DS6)',
+      cn: '孙茜茜 / 粉毛少女',
       avatar: '🌸',
       initialAffinity: 15,
       perkTitle: 'Ân Oán Rõ Ràng',
       perkDesc: 'Giảm 25% sát thương Bão Cát & +10% KP chiến đấu.',
-      desc: 'Đồng minh đáng tin từ Sa Mạc Phong Sa đến tận chiến trường Thành Phố Cơ Giới.'
+      desc: 'Cầm Hỏa Long Kiếm ngang dọc sa mạc đến tận Phù Đô. Có ân tất báo, có oán tất trả.'
     },
     {
       id: 'qiangzi',
@@ -728,18 +728,18 @@
     {
       id: 'jiangrou',
       name: 'Giang Nhu (Giang Đại Ma Đầu)',
-      role: 'Diệt Sinh Đao · Chiến Thần DS6 → DS8+',
-      cn: '江柔 / 江大魔头',
+      role: 'Cổ Võ Giả (DS4 → DS6 · Diệt Sinh Đao)',
+      cn: '江柔 / 古武者',
       avatar: '👊',
       initialAffinity: 10,
       perkTitle: 'Diệt Sinh Chiến Thần',
       perkDesc: '+25% KP cho kỹ năng Yên Trảm & Thần Vực.',
-      desc: 'Một đôi chân lưu ly cầu vồng, hai thanh Diệt Sinh Đao đen kịt! Đừng dại cướp con mồi của bà cô điên này!'
+      desc: 'Cổ Võ Giả điên cuồng với đôi chân lưu ly cầu vồng và hai thanh Diệt Sinh Đao đen kịt!'
     },
     {
       id: 'xuwan_fan',
       name: 'Từ Uyển & Lão Phạm',
-      role: 'Đồng Minh Thập Bát Tầng Địa Ngục',
+      role: 'Khí Công Đại Sư (Lão Phạm) & Thể Lai Quỷ Dị (Từ Uyển)',
       cn: '徐婉 & 范老头',
       avatar: '🧬',
       initialAffinity: 10,
@@ -1063,26 +1063,26 @@
       trigger: { km: 860 },
       title: 'Thôn Thần Tượng — Ba Nhánh Rẽ Danh Sách 3!',
       cn: '第203章 · 分支序列抉择',
-      ruleHint: 'Thôn Trưởng Đầu To hé lộ 3 nhánh chính thức của Yên Chi Sứ Đồ khi tiến lên Danh Sách 3 → Danh Sách 9!',
-      text: 'Thôn Trưởng Đầu To cười khà khà rót chén nước chè:\n\n“Nhóc con, *Yên Chi Sứ Đồ* tới Danh Sách 3 sẽ mở ra **ba nhánh rẽ**: một là giữ nguyên *Yên Chi Sứ Đồ*, hai là chuyển sang *Mê Vụ Chi Chủ*… còn nhánh thứ ba, lão nghe đồn là **con đường cấm kỵ chắc chắn dẫn tới Thần Vị**!”\n\nHành trình tới Danh Sách 9 bắt đầu rẽ nhánh ngay tại đây!',
+      ruleHint: 'Thôn Trưởng Đầu To (Lĩnh Lộ Giả DS3: Huyết Kính Tế Tự) hé lộ 3 nhánh của Yên Đồ: Yên Chi Sứ Đồ (tàn khuyết DS4), Mê Vụ Chi Chủ, và nhánh cấm kỵ Huyết Nguyệt Chi Chủ!',
+      text: 'Thôn Trưởng Đầu To (Lĩnh Lộ Giả DS3 · Huyết Kính Tế Tự) cười khà khà rót chén nước chè:\n\n“Nhóc con, *Yên Chi Sứ Đồ* tới Danh Sách 3 sẽ mở ra **ba nhánh rẽ**: giữ nguyên *Yên Chi Sứ Đồ* (tàn khuyết dừng ở DS4!), chuyển sang *Mê Vụ Chi Chủ*… hoặc bước vào nhánh thứ ba cấm kỵ — **Huyết Nguyệt Chi Chủ (DS3: Phi Chú)**, con đường duy nhất chắc chắn lên **Danh Sách 9 Thành Thần**!”',
       choices: [
         {
-          label: 'Chọn Nhánh Mê Vụ & Phá Cục (Chính tuyến Trần Dã)',
-          sub: 'Đặt nhánh: Mê Vụ · Phá Cục | +1.800 KP, +6 Thuốc Lá, +12 Tinh Thần',
-          effect: { setBranch: 'mist', kp: 1800, cigarettes: 6, sanity: 12 },
-          result: '“Trong sương mù, kẻ nhìn thấy rõ nhất luôn là kẻ sống sót cuối cùng!” Đã định hướng **Nhánh Mê Vụ & Phá Cục**!'
-        },
-        {
-          label: 'Chọn Nhánh Yên Chi Sứ Đồ Thuần Khiết (Phần Lô Hôi Tẫn)',
-          sub: 'Đặt nhánh: Yên Sứ Thuần Khiết | +1.800 KP, +6 Thuốc Lá, +12 Tinh Thần',
-          effect: { setBranch: 'ash', kp: 1800, cigarettes: 6, sanity: 12 },
-          result: 'Khói lửa thuần khiết đốt cháy mọi tà khí! Đã định hướng **Nhánh Yên Chi Sứ Đồ Thuần Khiết**!'
-        },
-        {
-          label: 'Chọn Nhánh Cấm Kỵ Thứ 3: Huyết Nguyệt Chi Chủ!',
+          label: 'Chọn Huyết Nguyệt Chi Chủ — DS3: Phi Chú (Chính tuyến Trần Dã!)',
           sub: 'Đặt nhánh: Huyết Nguyệt Chủ | +1.800 KP, +6 Thuốc Lá, +12 Tinh Thần',
           effect: { setBranch: 'bloodmoon', kp: 1800, cigarettes: 6, sanity: 12 },
-          result: 'Máu và ánh trăng đỏ rực bừng sáng sau lưng bạn! Đã định hướng **Nhánh Huyết Nguyệt Chi Chủ**!'
+          result: 'Máu và ánh trăng đỏ rực bừng sáng sau lưng bạn! Đã chọn **Huyết Nguyệt Chi Chủ** (Phi Chú → Khủng Cụ → Phệ Thần → Huyết Nguyệt Chi Chủ)!'
+        },
+        {
+          label: 'Chọn Mê Vụ Chi Chủ (Nhánh rẽ #2 chính thức Ch.203)',
+          sub: 'Đặt nhánh: Mê Vụ Chi Chủ | +1.800 KP, +6 Thuốc Lá, +12 Tinh Thần',
+          effect: { setBranch: 'mist', kp: 1800, cigarettes: 6, sanity: 12 },
+          result: '“Trong sương mù, kẻ nhìn thấy rõ nhất luôn là kẻ sống sót cuối cùng!” Đã chọn **Mê Vụ Chi Chủ**!'
+        },
+        {
+          label: 'Chọn Yên Chi Sứ Đồ (Phá tường chuỗi tàn khuyết bằng Hệ Thống!)',
+          sub: 'Đặt nhánh: Yên Chi Sứ Đồ | +1.800 KP, +6 Thuốc Lá, +12 Tinh Thần',
+          effect: { setBranch: 'ash', kp: 1800, cigarettes: 6, sanity: 12 },
+          result: 'Chuỗi tàn khuyết thì đã sao? Có Hệ Thống nâng cấp, cứ đốt thẳng lên **Thái Sơ Hôi Tẫn (DS9)**!'
         }
       ]
     },
@@ -1093,7 +1093,7 @@
       title: 'Ốc Đảo Truyền Thuyết — Còi Báo Động Phòng Không',
       cn: '第300-406章 · 传说绿洲',
       ruleHint: '“Đừng tới Ốc Đảo!” — Lúc còi hú là lúc đạp lút ga!',
-      text: 'Mới sáng còn đua xe vui vẻ, tối đến **còi báo động phòng không** đã xé nát cả thành phố Ốc Đảo!\n\n“Vĩnh Chú khai mở!” — **Tăng Ác** rống lên trạng thái thứ ba (#01997)!',
+      text: 'Mới sáng còn đua xe vui vẻ, tối đến **còi báo động phòng không** đã xé nát cả thành phố Ốc Đảo!\n\nPhía trước là **Đinh Phó Thành Chủ (Huyết Nguyệt Chi Tử DS4)** săn lùng kẻ giữ *Huyết Nguyệt Chi Chủ*; phía sau **Chử Triệt** đang tiến tới **Tí Hộ Đại Quan**! “Vĩnh Chú khai mở!” — **Tăng Ác** rống lên trạng thái thứ ba (#01997)!',
       choices: [
         {
           label: 'Mở Vĩnh Chú càn quét thoát khỏi địa ngục cát!',
@@ -1151,10 +1151,10 @@
       id: 'story_cloud_corpse_forest',
       category: 'story',
       trigger: { km: 1540 },
-      title: 'Vân Trung Bí Văn & Na Na Lôi Âm Cảnh',
+      title: 'Vân Trung Bí Văn & Kiếm Tiên DS5 Lôi Âm Cảnh',
       cn: '第841-1141章 · 云中与人头尸林',
-      ruleHint: 'Kiếm Tiên Danh Sách 5 của Na Na là cây đinh thép chém rách Rừng Thi Đầu Người!',
-      text: 'Giữa bầu trời Vân Trung, sấm rền nổ tung! **Na Na** chính thức bước vào **Kiếm Tiên DS5 · Lôi Âm Cảnh**.\n\nBên dưới, hàng vạn đầu người treo trên cành khô đồng loạt mở mắt nhìn lên...',
+      ruleHint: 'Kiếm Tiên DS5 · Kiếm Tôn Lôi Âm Cảnh là cây đinh thép chém rách Rừng Thi Đầu Người!',
+      text: 'Giữa bầu trời Vân Trung, sấm rền nổ tung! **Tôn Thiến Thiến & Na Na** chạm tới **Kiếm Tiên DS5 · Kiếm Tôn Lôi Âm Cảnh**.\n\nBên dưới, hàng vạn đầu người treo trên cành khô đồng loạt mở mắt nhìn lên...',
       choices: [
         {
           label: 'Cùng Na Na dọn sạch lối ra Rừng Thi!',
@@ -1390,9 +1390,9 @@
       id: 'story_seq7_rite',
       category: 'story',
       trigger: { km: 3560 },
-      title: 'Nghi Thức Danh Sách 7 — Vụ Hải Tịch Diệt!',
+      title: 'Nghi Thức Danh Sách 7 — Vượt Ngưỡng Phàm Nhân!',
       cn: '续篇 · 晋升序列七！',
-      ruleHint: 'Từ Danh Sách 7 trở đi là Cấp Cao — mở khóa kỹ năng tối thượng Thần Vực (Phím G)!',
+      ruleHint: 'Từ Danh Sách 7 trở đi (Tai Ách / Vụ Vực Chủ Tể / Vĩnh Hằng Phần Lô) là Cấp Cao — mở khóa Thần Vực (Phím G)!',
       text: 'Màn sương xám phía sau lưng bỗng đông đặc lại thành một biển lớn.\n\n**Hệ Thống Nâng Cấp** vốn lạnh như máy tính bỗng hiện lên một dòng chữ đỏ chói:\n\n【Phát hiện ngưỡng cửa Danh Sách Cao Cấp (7 → 9)!】\n【Thứ ngươi sắp bước lên không còn là con đường sống sót nữa… mà là con đường THÀNH THẦN!】\n\nTrần Dã châm điếu thuốc, cười khẽ:\n“Mẹ nó chứ… sớm biết vậy lúc đầu tôi vay luôn 3.000 KP rồi!”',
       choices: [
         {
@@ -1423,7 +1423,7 @@
       title: 'Tông Thẳng Trùng Động #00002 — Phản Sát Nghị Hội Trầm Mặc!',
       cn: '续篇 · 编号002与沉默议会',
       ruleHint: 'Bách Quỷ Thực nuốt trưởng lão vọt lên #00088! Quái Vật Bán Tải lên #00199!',
-      text: 'Ba tên trưởng lão lòe loẹt của **Nghị Hội Trầm Mặc** chắn kín cửa **Trùng Động #00002**, cười ngọt xớt:\n\n“Trần tiểu hữu, nợ cũ chưa trả mà đã đòi lên Danh Sách 8 à?”\n\nTrần Dã chẳng thèm nói câu thứ hai.\nĐạp lút chân ga.\n**Quái Vật Bán Tải** gầm rống như dã thú, mọc ra chục cái xúc tu thần linh lao thẳng vào khe nứt không gian!\n\n“Nợ hả? Xuống bụng con đao của tao mà đòi!”',
+      text: 'Chử Triệt (**Lĩnh Lộ Giả DS5: Phá Cục Giả**) tái mặt thì thầm về điềm báo trong khe nứt — thi thể của chính Trần Dã và Tôn Thiến Thiến! Ngay lúc đó, ba tên trưởng lão lòe loẹt của **Nghị Hội Trầm Mặc** chắn kín cửa **Trùng Động #00002**, cười ngọt xớt:\n\n“Trần tiểu hữu, nợ cũ chưa trả mà đã đòi lên Danh Sách 8 à?”\n\nTrần Dã chẳng thèm nói câu thứ hai.\nĐạp lút chân ga.\n**Quái Vật Bán Tải** gầm rống lao thẳng vào khe nứt không gian!\n\n“Nợ hả? Xuống bụng con đao của tao mà đòi!”',
       choices: [
         {
           label: 'Thả Bách Quỷ Thực nuốt trọn trưởng lão & đâm thủng Trùng Động!',

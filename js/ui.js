@@ -12,7 +12,7 @@
   let activeLogFilter = 'all';
   let activeOddityFilter = 'all';
   let activePathView = 'tree'; // tree | world
-  let selectedPathNode = { branch: 'mist', lv: 1 };
+  let selectedPathNode = { branch: 'bloodmoon', lv: 3 };
   let lastFrameTime = performance.now();
   let toastTimer = null;
 
@@ -423,8 +423,8 @@
       // Tree View: DS1 -> DS2 -> 3-Branch Fork (DS3 -> DS9) -> Mysterious DS0 ???
       const W = 720;
       const H = 610;
-      const branchOrder = ['mist', 'ash', 'bloodmoon'];
-      const colX = { mist: 135, ash: 360, bloodmoon: 585 };
+      const branchOrder = ['bloodmoon', 'mist', 'ash'];
+      const colX = { bloodmoon: 135, mist: 360, ash: 585 };
       const rowY = lv => 555 - ((lv - 1) * 56); // DS1 at 555, DS9 at 107
       const nodeW = 152;
       const nodeH = 34;
@@ -512,7 +512,7 @@
         nodes += `<text class="path-col-title" x="${cx}" y="586" text-anchor="middle" fill="${pw.color}">${pw.name}</text>`;
         nodes += `<text class="path-col-sub" x="${cx}" y="599" text-anchor="middle">${pw.owner}</text>`;
         edges += `<path class="path-edge seq0" d="M${cx},${rowY(9) - nodeH / 2} C${cx},66 370,74 370,54" />`;
-        const isMyPath = (pw.id === 'mist' && activeBranchId !== 'bloodmoon') || (pw.id === 'bloodmoon' && activeBranchId === 'bloodmoon');
+        const isMyPath = pw.id === 'bloodmoon';
 
         for (let lv = 1; lv <= 9; lv++) {
           if (lv < 9) {

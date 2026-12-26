@@ -37,7 +37,7 @@
   function getSequenceBranch(state) {
     const id = state && state.sequenceBranch && Data.PATHWAY_BRANCHES[state.sequenceBranch]
       ? state.sequenceBranch
-      : 'mist';
+      : 'bloodmoon';
     return Data.PATHWAY_BRANCHES[id];
   }
 
@@ -193,7 +193,7 @@
         toolkit: 0
       },
       sequenceLevel: 0,
-      sequenceBranch: 'mist', // mist | ash | bloodmoon
+      sequenceBranch: 'bloodmoon', // bloodmoon (canonical) | mist | ash
       oddities: {},
 
       loan: {
@@ -254,7 +254,7 @@
     merged.log = Array.isArray(parsed.log) ? parsed.log : base.log;
     merged.sequenceBranch = (parsed.sequenceBranch && Data.PATHWAY_BRANCHES[parsed.sequenceBranch])
       ? parsed.sequenceBranch
-      : 'mist';
+      : 'bloodmoon';
     merged.godDomainCooldown = typeof parsed.godDomainCooldown === 'number' ? parsed.godDomainCooldown : 0;
     merged.version = 3;
     return merged;

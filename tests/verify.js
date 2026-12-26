@@ -44,17 +44,27 @@ assert.strictEqual(Data.RANDOM_EVENTS.length, 31);
 assert.strictEqual(Object.keys(Data.PATHWAY_BRANCHES).length, 3);
 assert.strictEqual(Data.WORLD_PATHWAYS.length, 4);
 
-console.log('2) Testing migrateState from v1 & v2 saves to v3...');
+console.log('2) Testing migrateState from v1 & v2 saves to v3 + canonical sequence names...');
 const v1 = { version: 1, difficulty: 'normal', day: 10, distanceKm: 300, kp: 500, npcAffinity: { chuche: 40 }, oddities: { cleaver: 0 } };
 const m1 = Engine.migrateState(v1);
 assert.strictEqual(m1.version, 3);
-assert.strictEqual(m1.sequenceBranch, 'mist');
+assert.strictEqual(m1.sequenceBranch, 'bloodmoon');
 assert.strictEqual(m1.godDomainCooldown, 0);
 const v2 = { version: 2, difficulty: 'bloodmoon', day: 55, distanceKm: 2850, sequenceLevel: 6, kp: 50000 };
 const m2 = Engine.migrateState(v2);
 assert.strictEqual(m2.version, 3);
 assert.strictEqual(m2.sequenceLevel, 6);
-assert.strictEqual(m2.sequenceBranch, 'mist');
+assert.strictEqual(m2.sequenceBranch, 'bloodmoon');
+
+// Canonical sequence title checks directly from novel
+assert.strictEqual(Data.PATHWAY_BRANCHES.bloodmoon.tiers[1].shortName, 'Yên Đồ');
+assert.strictEqual(Data.PATHWAY_BRANCHES.bloodmoon.tiers[2].shortName, 'Vụ Chướng Sư');
+assert.strictEqual(Data.PATHWAY_BRANCHES.bloodmoon.tiers[3].shortName, 'Phi Chú');
+assert.strictEqual(Data.PATHWAY_BRANCHES.bloodmoon.tiers[4].shortName, 'Khủng Cụ');
+assert.strictEqual(Data.PATHWAY_BRANCHES.mist.tiers[3].shortName, 'Mê Vụ Chi Chủ');
+assert.ok(Data.WORLD_PATHWAYS.some(p => p.steps.includes('Tí Hộ Đại Quan') && p.steps.includes('Phá Cục Giả')));
+assert.ok(Data.WORLD_PATHWAYS.some(p => p.steps.includes('Khai Phong Cảnh') && p.steps.includes('Ngưng Cương · Tông')));
+assert.ok(Data.WORLD_PATHWAYS.some(p => p.steps.includes('Huyết Nhục Học Đồ') && p.steps.includes('Song Lô Cự Nhân')));
 
 console.log('3) Testing all 3 Sequence Branches Lv1 -> Lv9 + godshard discount + Thần Vực...');
 for (const bid of ['mist', 'ash', 'bloodmoon']) {
@@ -100,11 +110,11 @@ assertNoNaN(st);
 
 console.log('5) Testing lore linkages (branch story, Zengwu sacrifice, ally perks, mechanic cover)...');
 {
-  // story_branch_choice sets branch
+  // story_branch_choice sets branch (index 0 = bloodmoon, 1 = mist, 2 = ash)
   const sb = Engine.createInitialState('normal');
   sb.activeEvent = Data.STORY_EVENTS.find(e => e.id === 'story_branch_choice');
-  assert.ok(Engine.applyEventChoice(sb, 2).ok);
-  assert.strictEqual(sb.sequenceBranch, 'bloodmoon', 'Choice 2 should set bloodmoon branch');
+  assert.ok(Engine.applyEventChoice(sb, 0).ok);
+  assert.strictEqual(sb.sequenceBranch, 'bloodmoon', 'Choice 0 should set bloodmoon branch');
   const bmEv = Data.RANDOM_EVENTS.find(e => e.id === 'anom_bloodmoon_gaze');
   const bmChoice = bmEv.choices.find(c => c.req && c.req.branch === 'bloodmoon');
   assert.ok(bmChoice && Engine.meetsRequirement(sb, bmChoice), 'bloodmoon branch choice must unlock');
