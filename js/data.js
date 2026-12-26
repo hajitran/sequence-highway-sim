@@ -1,7 +1,7 @@
 (function (root) {
   'use strict';
 
-  const GOAL_KM = 3000;
+  const GOAL_KM = 4500;
 
   const ZONES = [
     {
@@ -14,7 +14,7 @@
       anomalyRate: 0.04,
       sandstormChance: 0.0,
       mistChance: 0.14,
-      desc: 'Đoàn xe vừa thoát khỏi Giang Thành. Sóng radio cuối cùng vang lên cảnh báo về Thượng Hỗ.'
+      desc: 'Đoàn xe vừa thoát khỏi Giang Thành. Sóng radio rè rè vang lên lời cảnh báo cuối cùng về Thượng Hỗ.'
     },
     {
       id: 'xinghua_town',
@@ -26,7 +26,7 @@
       anomalyRate: 0.06,
       sandstormChance: 0.0,
       mistChance: 0.2,
-      desc: 'Thị trấn hoang vắng với bảng hiệu đen chữ trắng. Ban ngày ánh nắng còn giữ được chút an toàn.'
+      desc: 'Bảng hiệu đen chữ trắng rợn người. Ban ngày còn có chút ánh nắng giữ mạng, nhưng bóng tối đang nuốt dần từng cửa tiệm.'
     },
     {
       id: 'changshou_mist',
@@ -38,7 +38,7 @@
       anomalyRate: 0.08,
       sandstormChance: 0.04,
       mistChance: 0.34,
-      desc: 'Ngôi làng không có người sống. Khôi lỗi lưng gù và sương mù dày đặc nuốt chửng kẻ chậm chân.'
+      desc: 'Ngôi làng không có lấy một người sống. Tiếng khôi lỗi cọt kẹt vang lên sau cánh cửa gỗ mục — tụt lại là chết!'
     },
     {
       id: 'wind_desert',
@@ -50,7 +50,7 @@
       anomalyRate: 0.09,
       sandstormChance: 0.38,
       mistChance: 0.12,
-      desc: 'Bão cát mù trời, Bọ Cạp Mặt Người rình rập dưới cát đỏ. Những đoàn xe khác bắt đầu xuất hiện.'
+      desc: 'Bão cát mù trời, Bọ Cạp Mặt Người rình rập dưới lớp cát đỏ. Nhân tâm ở đây còn độc hơn cả quỷ dị.'
     },
     {
       id: 'legend_oasis',
@@ -62,7 +62,7 @@
       anomalyRate: 0.1,
       sandstormChance: 0.22,
       mistChance: 0.2,
-      desc: 'Thành phố ốc đảo được che chở bởi kết giới Lĩnh Lộ Giả — nhưng còi báo động phòng không sớm vang lên.'
+      desc: 'Nơi từng được gọi là thiên đường nhờ bốn vị Lĩnh Lộ Giả... cho đến khi còi báo động phòng không rú lên điên dại.'
     },
     {
       id: 'baiguishi_road',
@@ -74,7 +74,7 @@
       anomalyRate: 0.11,
       sandstormChance: 0.12,
       mistChance: 0.3,
-      desc: 'Tăng Ác vỡ nát, Bách Quỷ Thực ra đời. Quỷ dị trung và cao cấp tràn ngập hai bên quốc lộ.'
+      desc: 'Tăng Ác vỡ nát, Bách Quỷ Thực ra đời. Từ đây trở đi, không còn chuyện giảng đạo lý với quỷ dị nữa!'
     },
     {
       id: 'cloud_corpse_forest',
@@ -86,7 +86,7 @@
       anomalyRate: 0.12,
       sandstormChance: 0.08,
       mistChance: 0.38,
-      desc: 'Bí văn Vân Trung và khu rừng đầu người treo lủng lẳng. Bù Nhìn Hát Ca lững thững giữa đêm.'
+      desc: 'Hàng ngàn đầu người treo lủng lẳng trên cành khô. Bù Nhìn Hát Ca lững thững giữa đêm dưới ánh Huyết Nguyệt.'
     },
     {
       id: 'prison_district',
@@ -98,7 +98,7 @@
       anomalyRate: 0.13,
       sandstormChance: 0.05,
       mistChance: 0.32,
-      desc: 'Khu giam quỷ dị do Thiên Thủ Giám Ngục Trưởng thống trị. Nơi ẩn giấu dấu vết Kỳ Vật #00006.'
+      desc: 'Khu giam quỷ dị của Thiên Thủ Giám Ngục Trưởng. Nơi những đoàn xe lớn cũng chỉ là con mồi trong lồng.'
     },
     {
       id: 'mechanical_city',
@@ -110,7 +110,7 @@
       anomalyRate: 0.12,
       sandstormChance: 0.05,
       mistChance: 0.25,
-      desc: 'Pháo đài sắt thép nơi Viện Nghiên Cứu giam giữ Hắc Vô Thường (#00001) và Nghị Hội Trầm Mặc ẩn mình.'
+      desc: 'Bức tường sắt thép giam giữ #00001 Hắc Vô Thường. Lão già Nghị Hội Trầm Mặc cười hiền nhưng dao giấu sau lưng.'
     },
     {
       id: 'fudu_tide',
@@ -122,7 +122,7 @@
       anomalyRate: 0.14,
       sandstormChance: 0.06,
       mistChance: 0.36,
-      desc: 'Quỷ Dị Triều Tịch ập xuống nhân gian! Quỷ Vệ của Hạ Chi và Đông Chi Quỷ Thần cùng Người Ếch xuất hiện.'
+      desc: 'Triều tịch đổ bộ! Quỷ Vệ của Hạ Chi Quỷ Thần và lũ Người Ếch nham hiểm vây kín từng góc phố.'
     },
     {
       id: 'infinite_domain',
@@ -134,19 +134,55 @@
       anomalyRate: 0.15,
       sandstormChance: 0.04,
       mistChance: 0.42,
-      desc: 'Nơi cất giữ Chấp Niệm 0213, súng Ngạ Quỷ Đạo (#01956) và bí mật về #00002 Trùng Động Quỷ Dị & Thần Cách.'
+      desc: 'Chấp Niệm 0213, súng Ngạ Quỷ Đạo (#01956) và bí mật động trời về #00002 Trùng Động Quỷ Dị cùng Thần Cách!'
     },
     {
       id: 'eighteen_hell',
-      name: 'Thập Bát Tầng Địa Ngục',
-      cn: '十八层地狱 · 真实世界',
+      name: 'Thập Bát Tầng Địa Ngục · Tầng 5',
+      cn: '十八层地狱 · 第五层',
       startKm: 2820,
-      endKm: 3000,
+      endKm: 3150,
       convoyPace: 74,
       anomalyRate: 0.16,
       sandstormChance: 0.0,
       mistChance: 0.45,
-      desc: 'Đếm ngược đỏ rực! Xuyên qua tầng 13 → 12 → 11 → Tầng 5, đối mặt Đông Chi Quỷ Thần và khai chiến Thế Giới Chân Thật!'
+      desc: 'Đếm ngược đỏ rực trên bầu trời dừng ở 04:01:16! Phía trước là 32 Quỷ Vệ của Thu Chi Quỷ Thần và lưỡi đao đỏ rực của Giang Đại Ma Đầu!'
+    },
+    {
+      id: 'autumn_winter_palace',
+      name: 'Thu & Đông Quỷ Thần Điện',
+      cn: '秋冬诡神殿 · 序列七',
+      startKm: 3150,
+      endKm: 3600,
+      convoyPace: 78,
+      anomalyRate: 0.16,
+      sandstormChance: 0.02,
+      mistChance: 0.42,
+      desc: 'Băng tuyết thời gian đóng cứng từng hơi thở. Nơi nhân loại lần đầu tiên dám giăng bẫy săn ngược một vị Quỷ Thần!'
+    },
+    {
+      id: 'wormhole_002',
+      name: 'Trùng Động #00002 · Vô Hạn Quỷ Vực',
+      cn: '编号002 · 序列八',
+      startKm: 3600,
+      endKm: 4050,
+      convoyPace: 82,
+      anomalyRate: 0.17,
+      sandstormChance: 0.0,
+      mistChance: 0.46,
+      desc: 'Lao thẳng xe qua khe nứt không gian #00002! Chân thân Nghị Hội Trầm Mặc lộ diện giữa biển máu và tiếng gào của Bách Quỷ Thực.'
+    },
+    {
+      id: 'godhood_gate',
+      name: 'Thế Giới Chân Thật · Thần Vị Chi Môn',
+      cn: '真实世界 · 序列九神位',
+      startKm: 4050,
+      endKm: 4500,
+      convoyPace: 86,
+      anomalyRate: 0.18,
+      sandstormChance: 0.0,
+      mistChance: 0.48,
+      desc: 'Tứ Đại Quỷ Thần đồng loạt hàng lâm! Chỉ một bước nữa thôi — Danh Sách 9 Thành Thần... và đôi mắt lạnh lẽo của Danh Sách 0 phía trên vòm trời!'
     }
   ];
 
@@ -166,7 +202,7 @@
       mistImmune: false,
       grantOddity: null,
       promotePickupRank: null,
-      desc: 'Chiếc xe đạp gỉ sét duy nhất còn lại trong nhà xe. Không tốn xăng, nhưng rất khó bám đoàn khi tăng tốc.'
+      desc: 'Chiếc xe đạp gỉ sét duy nhất còn lại trong nhà xe. Không tốn xăng, nhưng đạp rạc cả chân cũng khó theo kịp đoàn.'
     },
     {
       tier: 1,
@@ -183,7 +219,7 @@
       mistImmune: false,
       grantOddity: null,
       promotePickupRank: null,
-      desc: 'Ba bánh lốp địa hình rộng, thùng chở hàng lớn và bộ truyền động trợ lực siêu nhẹ.'
+      desc: 'Ba bánh lốp địa hình rộng, thùng chở hàng lớn và bộ truyền động trợ lực nhẹ đến khó tin.'
     },
     {
       tier: 2,
@@ -200,7 +236,7 @@
       mistImmune: false,
       grantOddity: null,
       promotePickupRank: null,
-      desc: 'Có mái che nắng sương, đèn pha mạnh và mô-tơ điện lai cơ. Dùng Linh Kiện giảm tới 35% KP.'
+      desc: 'Mái che nắng sương, đèn pha chói mắt và mô-tơ điện lai cơ. Dùng Linh Kiện giảm tới 35% Điểm Sát Lục.'
     },
     {
       tier: 3,
@@ -217,7 +253,7 @@
       mistImmune: false,
       grantOddity: 'pickup',
       promotePickupRank: 0,
-      desc: 'Lột xác thành chiến xa bán tải bọc thép, thức tỉnh linh tính Kỳ Vật #02899!'
+      desc: 'Chiến xa bán tải bọc thép, thức tỉnh linh tính Kỳ Vật #02899! Từ nay kẻ nào chắn đường chỉ có nước bay lên trời.'
     },
     {
       tier: 4,
@@ -226,8 +262,8 @@
       kpCost: 6800,
       hours: 28,
       maxPartsDiscount: 7,
-      speed: 66,
-      cargo: 400,
+      speed: 68,
+      cargo: 420,
       staminaCost: 0,
       powerCost: 3.1,
       defense: 12,
@@ -239,19 +275,19 @@
     {
       tier: 5,
       name: 'Quái Vật Bán Tải Tối Thượng',
-      cn: '怪物皮卡 · 编号0785 神之触手',
+      cn: '怪物皮卡 · 编号0785 → 0199',
       kpCost: 13500,
       hours: 40,
       maxPartsDiscount: 10,
-      speed: 86,
-      cargo: 600,
+      speed: 92,
+      cargo: 640,
       staminaCost: 0,
-      powerCost: 3.6,
-      defense: 20,
+      powerCost: 3.5,
+      defense: 22,
       mistImmune: true,
       grantOddity: 'pickup',
       promotePickupRank: 4,
-      desc: 'Đỉnh cao tiến hóa chương 1786: #00785 Thần Chi Xúc Tu! Miễn nhiễm sương mù quỷ dị bình thường.'
+      desc: 'Đỉnh cao tiến hóa #00785 Thần Chi Xúc Tu! Xé nát màn sương quỷ dị bình thường — đủ sức lao xuyên Trùng Động #00002!'
     }
   ];
 
@@ -330,88 +366,145 @@
     }
   ];
 
-  // Con Đường Siêu Phàm · Yên Chi Sứ Đồ (Chuỗi 1 -> Chuỗi 6 Phá Cục Giả)
-  const SEQUENCE_TIERS = [
+  // Shared costs for Danh Sách 1 -> Danh Sách 9 (Thành Thần!)
+  const SEQUENCE_COSTS = [
+    { lv: 0, kpCost: 0, cigCost: 0, matCost: 0, anomalyBonus: 0, kpBonus: 0 },
+    { lv: 1, kpCost: 450, cigCost: 5, matCost: 0, anomalyBonus: 0.16, kpBonus: 0.12 },
+    { lv: 2, kpCost: 1100, cigCost: 8, matCost: 0, anomalyBonus: 0.3, kpBonus: 0.22 },
+    { lv: 3, kpCost: 2400, cigCost: 12, matCost: 0, anomalyBonus: 0.45, kpBonus: 0.36 },
+    { lv: 4, kpCost: 4800, cigCost: 16, matCost: 0, anomalyBonus: 0.62, kpBonus: 0.52 },
+    { lv: 5, kpCost: 9000, cigCost: 22, matCost: 0, anomalyBonus: 0.8, kpBonus: 0.72 },
+    { lv: 6, kpCost: 16000, cigCost: 30, matCost: 0, anomalyBonus: 1.0, kpBonus: 0.95 },
+    { lv: 7, kpCost: 28000, cigCost: 40, matCost: 4, anomalyBonus: 1.3, kpBonus: 1.25 },
+    { lv: 8, kpCost: 52000, cigCost: 55, matCost: 6, anomalyBonus: 1.65, kpBonus: 1.65 },
+    { lv: 9, kpCost: 95000, cigCost: 75, matCost: 10, anomalyBonus: 2.2, kpBonus: 2.3 }
+  ];
+
+  // Shared DS0-DS2 base for Con Đường Siêu Phàm · Yên Chi Sứ Đồ
+  const SEQUENCE_BASE = [
     {
       lv: 0,
       name: 'Chưa Thức Tỉnh (Người Thường)',
+      shortName: 'Phàm Nhân',
       cn: '未觉醒',
-      kpCost: 0,
-      cigCost: 0,
-      anomalyBonus: 0,
-      kpBonus: 0,
       skill: 'Hút Thuốc (1 điếu): Bình ổn tinh thần (+12 Tinh Thần, +4 Thể Lực).',
-      desc: 'Chỉ dựa vào Hệ Thống Nâng Cấp và vỏ bọc "Chuỗi Thợ Cơ Khí Giả".'
+      desc: 'Một thằng nhóc bình thường đạp Nhị Bát giữa tận thế — chỉ có Hệ Thống và vỏ bọc "Thợ Cơ Khí Giả".'
     },
     {
       lv: 1,
-      name: 'Chuỗi 1: Yên Đồ',
+      name: 'DS1: Yên Đồ',
+      shortName: 'Yên Đồ',
       cn: '超凡途径 · 烟徒',
-      kpCost: 450,
-      cigCost: 5,
-      anomalyBonus: 0.16,
-      kpBonus: 0.12,
       skill: 'Mở khóa Yên Ẩn (2 điếu): Yên Khí Mê Vụ & Yên Khí Mô Phỏng che giấu sinh khí 8h.',
-      desc: 'Con Đường Siêu Phàm · Yên Chi Sứ Đồ. Tác dụng phụ: thị lực mắt trái suy yếu dần.'
+      desc: 'Cấp thấp: Châm điếu thuốc, nhả làn khói xám. Đổi lấy khả năng sống sót, thị lực mắt trái mờ đi từng ngày.'
     },
     {
       lv: 2,
-      name: 'Chuỗi 2: Vụ Chướng Sư',
+      name: 'DS2: Vụ Chướng Sư',
+      shortName: 'Vụ Chướng Sư',
       cn: '超凡途径 · 雾障师',
-      kpCost: 1100,
-      cigCost: 8,
-      anomalyBonus: 0.3,
-      kpBonus: 0.22,
       skill: 'Bị động: Tuyệt Đối Tức Bế, Yên Khí Phân Thân & Tam Nhật Nhất Khí · Quy Yên.',
-      desc: 'Một hơi khói bao phủ trăm mét! Khả năng ẩn nấp và sinh tồn tăng vọt.'
-    },
-    {
-      lv: 3,
-      name: 'Chuỗi 3: Mê Vụ Chi Chủ · Huyết Đồng',
-      cn: '分支序列 · 迷雾之主',
-      kpCost: 2400,
-      cigCost: 12,
-      anomalyBonus: 0.45,
-      kpBonus: 0.36,
-      skill: 'Mở khóa Yên Trảm (3 điếu): Kết hợp Thâm Uyên Huyết Đồng chém tan Quỷ Dị, thu KP lớn!',
-      desc: 'Đứng trước ba nhánh Chuỗi 3, bạn chọn Mê Vụ Chi Chủ kết hợp nhãn lực Thâm Uyên.'
-    },
-    {
-      lv: 4,
-      name: 'Chuỗi 4: Khủng Cụ Sứ Giả',
-      cn: '序列四 · 恐惧之力',
-      kpCost: 4800,
-      cigCost: 16,
-      anomalyBonus: 0.62,
-      kpBonus: 0.52,
-      skill: 'Bị động: Sức mạnh Khủng Cụ áp chế Quỷ Dị trung-cao cấp, kháng ô nhiễm +40%.',
-      desc: 'Biến nỗi sợ của kẻ thù thành vũ khí. Danh hiệu "Hắc Tâm Trần" vang danh khắp Ốc Đảo.'
-    },
-    {
-      lv: 5,
-      name: 'Chuỗi 5: Phá Hư Dị Giả',
-      cn: '序列五 · 破局前夜',
-      kpCost: 9000,
-      cigCost: 22,
-      anomalyBonus: 0.8,
-      kpBonus: 0.72,
-      skill: 'Bị động: Đủ sức đối đầu Thiên Thủ Giám Ngục Trưởng & Quỷ Vệ của Quỷ Thần!',
-      desc: 'Cường giả đứng đầu chiến tuyến nhân loại, chuẩn bị chạm ngưỡng Phá Cục Giả.'
-    },
-    {
-      lv: 6,
-      name: 'Chuỗi 6: Phá Cục Giả',
-      cn: '序列六 · 破局者',
-      kpCost: 16000,
-      cigCost: 30,
-      anomalyBonus: 1.0,
-      kpBonus: 0.95,
-      skill: 'Tối thượng (Ch.1786): Phá giải gia tốc thời gian của Đông Chi Quỷ Thần & cường hóa cực đại Yên Trảm!',
-      desc: 'Cảnh giới tối thượng tính tới chương 1786! Đối đầu trực diện Thập Bát Tầng Địa Ngục.'
+      desc: 'Một hơi khói nuốt gọn trăm mét! Từ đây trở đi, rẽ nhánh Danh Sách 3 bắt đầu lộ diện...'
     }
   ];
 
-  // 12 Canonical Numbered Oddities (sorted by rankVal when owned!)
+  // 3 Selectable Pathways from Danh Sách 3 -> Danh Sách 9 (Thành Thần)
+  const PATHWAY_BRANCHES = {
+    mist: {
+      id: 'mist',
+      name: 'Nhánh Mê Vụ & Phá Cục',
+      shortName: 'Mê Vụ · Phá Cục',
+      cn: '迷雾之主 → 破局者 → 灰烬神位',
+      color: '#22d3ee',
+      tagline: 'Chính tuyến Trần Dã — Lấy khói làm màn, lấy mắt nhìn thấu tử cục, lấy đao chém rách quy tắc!',
+      domainSkill: 'Thần Vực: Phá Quy Tắc',
+      tiers: [
+        ...SEQUENCE_BASE,
+        { lv: 3, name: 'DS3: Mê Vụ Chi Chủ · Huyết Đồng', shortName: 'Mê Vụ Chi Chủ', cn: '分支 · 迷雾之主', skill: 'Mở khóa Yên Trảm (3 điếu): Thâm Uyên Huyết Đồng phối hợp lưỡi đao khói chém tan Quỷ Dị!', desc: 'Rẽ nhánh chính thống của Trần Dã. Trong sương mù, ngươi không biết ai là người, ai là quỷ — trừ ta.' },
+        { lv: 4, name: 'DS4: Khủng Cụ Sứ Giả', shortName: 'Khủng Cụ Sứ', cn: '序列四 · 恐惧之力', skill: 'Bị động: Khủng Cụ Chi Lực áp chế quỷ dị trung cấp, kháng ô nhiễm +40%.', desc: 'Cấp trung: Biến nỗi sợ của kẻ thù thành cơm ăn mỗi ngày. Cái tên "Hắc Tâm Trần" làm người ta mất ngủ.' },
+        { lv: 5, name: 'DS5: Phá Hư Dị Giả', shortName: 'Phá Hư Giả', cn: '序列五 · 破局前夜', skill: 'Bị động: Đủ sức đối đầu Thiên Thủ Giám Ngục Trưởng & Quỷ Vệ của Quỷ Thần!', desc: 'Một chân bước vào ngưỡng cửa đại lão. Gặp lại cố nhân? Khoan chào — rút đao trước đã!' },
+        { lv: 6, name: 'DS6: Phá Cục Giả', shortName: 'Phá Cục Giả', cn: '序列六 · 破局者', skill: 'Bị động: Nhìn thấu và bẻ gãy gia tốc thời gian của Đông Chi Quỷ Thần!', desc: '“Mọi thế cục tất sát đều có kẽ hở.” Kẻ phá cục chẳng bao giờ chơi theo luật của kẻ bày bàn!' },
+        { lv: 7, name: 'DS7: Vụ Hải Tịch Diệt Giả', shortName: 'Vụ Hải Tịch Diệt', cn: '序列七 · 雾海寂灭', skill: 'Mở khóa Thần Vực (G · 5 điếu): Kéo lùi màn sương, hồi đầy tâm cảnh & gom núi KP!', desc: 'Cấp cao: Bước đầu chạm tới quyền năng của Thần! Một hơi thở nhấn chìm cả 33 Quỷ Vệ.' },
+        { lv: 8, name: 'DS8: Thâm Uyên Khủng Cụ Vương', shortName: 'Khủng Cụ Vương', cn: '序列八 · 深渊恐惧王', skill: 'Bị động tối thượng: Chính diện đè ép Tứ Đại Quỷ Thần, xé rách Trùng Động #00002!', desc: 'Chỉ còn một bước nữa thôi! Đôi mắt máu phản chiếu cả Thập Bát Tầng Địa Ngục run rẩy.' },
+        { lv: 9, name: 'DS9: Hôi Tẫn Đế Tôn · Tân Thần', shortName: 'Hôi Tẫn Đế Tôn', cn: '序列九 · 灰烬神位', skill: 'THÀNH THẦN: Viết lại Thiết Luật quốc lộ, nghiền nát Quỷ Thần bằng một búng tay tro tàn!', desc: '“Thượng Hỗ mất rồi? Không sao — từ hôm nay, ta chính là quy tắc mới của nhân gian!”' }
+      ]
+    },
+    ash: {
+      id: 'ash',
+      name: 'Nhánh Yên Chi Sứ Đồ Thuần Khiết',
+      shortName: 'Yên Sứ Thuần Khiết',
+      cn: '寂烟使 → 永恒焚炉 → 太初灰烬神',
+      color: '#f59e0b',
+      tagline: 'Đi thẳng con đường Yên Đồ thuần túy — đốt cháy vạn vật, lấy khói tàn luyện thành Thần Lô!',
+      domainSkill: 'Thần Vực: Phần Yên Chi Giới',
+      tiers: [
+        ...SEQUENCE_BASE,
+        { lv: 3, name: 'DS3: Tịch Yên Sứ', shortName: 'Tịch Yên Sứ', cn: '分支 · 寂烟使', skill: 'Mở khóa Yên Trảm (3 điếu): Tàn lửa âm ỉ thiêu đốt linh thể Quỷ Dị.', desc: 'Trung thành với con đường đầu tiên. Không hoa mỹ, chỉ có khói đặc và tro nóng.' },
+        { lv: 4, name: 'DS4: Phần Yên Tế Tư', shortName: 'Phần Yên Tế Tư', cn: '序列四 · 焚烟祭司', skill: 'Bị động: Kháng lạnh Đông Chi Quỷ Thần và thiêu rụi ký sinh.', desc: 'Một điếu thuốc cháy tới tận đầu lọc cũng đủ thắp sáng cả con phố chết.' },
+        { lv: 5, name: 'DS5: Hôi Hỏa Thánh Đồ', shortName: 'Hôi Hỏa Thánh', cn: '序列五 · 灰火圣徒', skill: 'Bị động: Khói lửa hóa áo giáp, bảo vệ toàn bộ đoàn xe trong bóng tối.', desc: 'Cấp trung đỉnh phong: Kẻ địch chỉ thấy một màn tro tàn trước khi biến mất.' },
+        { lv: 6, name: 'DS6: Thương Khung Yên Hoàng', shortName: 'Yên Hoàng', cn: '序列六 · 苍穹烟皇', skill: 'Bị động: Đốt ngược thời gian đóng băng của Quỷ Vệ!', desc: 'Hơi thở phủ kín bầu trời Phù Đô, biến cả đêm đen thành vùng cấm của quỷ.' },
+        { lv: 7, name: 'DS7: Vĩnh Hằng Phần Lô', shortName: 'Phần Lô', cn: '序列七 · 永恒焚炉', skill: 'Mở khóa Thần Vực (G · 5 điếu): Phần Yên Chi Giới thiêu rụi mọi quỷ dị quanh xe!', desc: 'Cấp cao: Cơ thể hóa thành lò luyện bất diệt, nuốt khói nhả thần hỏa!' },
+        { lv: 8, name: 'DS8: Tận Thế Hỏa Ngục Chủ', shortName: 'Hỏa Ngục Chủ', cn: '序列八 · 末日火狱主', skill: 'Bị động: Một tia lửa thiêu rách cả một tầng của Thập Bát Tầng Địa Ngục!', desc: 'Áp sát Thần Vị. Quỷ Thần nhìn thấy làn khói xám kia cũng phải lùi ba bước.' },
+        { lv: 9, name: 'DS9: Thái Sơ Hôi Tẫn Thần', shortName: 'Thái Sơ Hôi Thần', cn: '序列九 · 太初灰烬神', skill: 'THÀNH THẦN: Vạn vật sinh ra từ lửa và trở về tro tàn dưới chân ngươi!', desc: 'Đỉnh cao Yên Chi Sứ Đồ — một điếu thuốc tàn định đoạt cả kỷ nguyên mới!' }
+      ]
+    },
+    bloodmoon: {
+      id: 'bloodmoon',
+      name: 'Nhánh Cấm Kỵ Thứ 3 · Huyết Nguyệt Chi Chủ',
+      shortName: 'Huyết Nguyệt Chủ',
+      cn: '血影侍者 → 永夜血君 → 血月之主',
+      color: '#ef4444',
+      tagline: 'Nhánh thứ 3 bí ẩn được đồn chắc chắn đi tới Thần Vị — biến chính Huyết Nguyệt thành vương miện!',
+      domainSkill: 'Thần Vực: Huyết Nguyệt Giáng Lâm',
+      tiers: [
+        ...SEQUENCE_BASE,
+        { lv: 3, name: 'DS3: Huyết Ảnh Thị Giả', shortName: 'Huyết Ảnh Thị', cn: '禁忌分支 · 血影侍者', skill: 'Mở khóa Yên Trảm (3 điếu): Trảm kích nhuộm ánh trăng đỏ rực xé nát oán linh!', desc: 'Điều cấm số 1: Đừng nhìn Huyết Nguyệt quá 3 giây. Nhưng nếu ngươi trở thành người hầu của nó thì sao?' },
+        { lv: 4, name: 'DS4: Huyết Đồng Khôi Lỗi Sư', shortName: 'Khôi Lỗi Sư', cn: '序列四 · 血瞳傀儡师', skill: 'Bị động: Đêm Huyết Nguyệt không còn đáng sợ — trái lại còn tăng sức mạnh!', desc: 'Thao túng cả bóng tối dưới cột đèn đường. Đi đường đêm như đi dạo công viên.' },
+        { lv: 5, name: 'DS5: Huyết Vực Chưởng Khống', shortName: 'Huyết Vực Chủ', cn: '序列五 · 血域掌控者', skill: 'Bị động: Kẻ bị nhìn trúng bởi mắt máu sẽ mất ý chí phản kháng.', desc: 'Bầu trời đỏ dần mỗi khi xe ngươi lăn bánh qua. Ngay cả người cùng đoàn cũng phải né xa.' },
+        { lv: 6, name: 'DS6: Huyết Nguyệt Hành Giả', shortName: 'Huyết Nguyệt Hành', cn: '序列六 · 血月行者', skill: 'Bị động: Bước đi tự tại giữa đêm dài, cắt đứt trói buộc của Tứ Đại Quỷ Thần!', desc: 'Thẳng tiến trên con đường chắc chắn dẫn tới Thần Vị được nhắc tới từ Ốc Đảo.' },
+        { lv: 7, name: 'DS7: Hồng Nguyệt Đại Tế Tư', shortName: 'Đại Tế Tư', cn: '序列七 · 红月大祭司', skill: 'Mở khóa Thần Vực (G · 5 điếu): Huyết Nguyệt Giáng Lâm áp chế toàn bộ Quỷ Vệ!', desc: 'Cấp cao: Gọi thẳng vầng trăng máu xuống mặt đường nghiền nát kẻ ngáng bước.' },
+        { lv: 8, name: 'DS8: Vĩnh Dạ Huyết Quân', shortName: 'Vĩnh Dạ Quân', cn: '序列八 · 永夜血君', skill: 'Bị động: Hút trọn sát khí Triều Tịch thành nguồn sức mạnh vô tận!', desc: 'Bán thần bóng đêm. Mọi quỷ dị dưới ánh trăng đều phải cúi đầu.' },
+        { lv: 9, name: 'DS9: Huyết Nguyệt Chi Chủ', shortName: 'Huyết Nguyệt Chủ', cn: '序列九 · 血月之主', skill: 'THÀNH THẦN: Ngươi chính là vầng Huyết Nguyệt treo trên đỉnh đầu nhân loại và quỷ dị!', desc: 'Một trong những con đường thành Thần tuyệt đối của tiểu thuyết — Huyết Nguyệt Chi Chủ!' }
+      ]
+    }
+  };
+
+  // Default SEQUENCE_TIERS alias (Mist branch) for backwards compatibility
+  const SEQUENCE_TIERS = PATHWAY_BRANCHES.mist.tiers;
+
+  // 4 Canonical World Pathways for SVG Overview Mode (leading to DS9 & mysterious DS0)
+  const WORLD_PATHWAYS = [
+    {
+      id: 'mist',
+      name: 'Mê Vụ · Phá Cục',
+      owner: 'Trần Dã',
+      color: '#22d3ee',
+      steps: ['Yên Đồ', 'Vụ Chướng Sư', 'Mê Vụ Chi Chủ', 'Khủng Cụ Sứ', 'Phá Hư Giả', 'Phá Cục Giả', 'Vụ Hải Tịch Diệt', 'Khủng Cụ Vương', 'Hôi Tẫn Đế Tôn']
+    },
+    {
+      id: 'bloodmoon',
+      name: 'Huyết Nguyệt Chi Chủ',
+      owner: 'Nhánh Cấm Kỵ #3',
+      color: '#ef4444',
+      steps: ['Yên Đồ', 'Vụ Chướng Sư', 'Huyết Ảnh Thị', 'Khôi Lỗi Sư', 'Huyết Vực Chủ', 'Huyết Nguyệt Hành', 'Đại Tế Tư', 'Vĩnh Dạ Quân', 'Huyết Nguyệt Chủ']
+    },
+    {
+      id: 'sword',
+      name: 'Kiếm Tiên · Diệt Sinh',
+      owner: 'Na Na / Giang Nhu',
+      color: '#f97316',
+      steps: ['Kiếm Đồ', 'Khai Phong Cảnh', 'Trảm Hồn Cảnh', 'Ngự Kiếm Cảnh', 'Lôi Âm Cảnh', 'Diệt Sinh Ma Tôn', 'Vạn Kiếm Quy Tông', 'Trảm Thần Kiếm Quân', 'Vô Thượng Kiếm Thần']
+    },
+    {
+      id: 'guide',
+      name: 'Lĩnh Lộ Giả',
+      owner: 'Chử Triệt',
+      color: '#a78bfa',
+      steps: ['Cảm Nguy Giả', 'Thần Ẩn Giả', 'Lộ Trình Sứ', 'Thành Bảo Chi Chủ', 'Ẩn Bí Đại Sư', 'Định Hướng Giả', 'Vô Hạn Dẫn Lộ', 'Thế Giới La Bàn', 'Thiên Mệnh Dẫn Đường']
+    }
+  ];
+
+  // 13 Canonical Numbered Oddities
   const ODDITIES = [
     {
       id: 'blackwuchang',
@@ -423,6 +516,17 @@
         { num: '#00001', rankVal: 1, label: 'Hắc Vô Thường (Phong Ấn)', kp: 0, mat: 0, kpBonus: 0.6, quote: '"Xiềng xích câu hồn rung chuyển... cả Quỷ Thần cũng phải kiêng kỵ!"' }
       ],
       effect: 'Át chủ bài Top #001 (Ch.1556)! +60% KP, chặn 1 đòn chí mạng & khắc chế Người Ếch / Quỷ Vệ.'
+    },
+    {
+      id: 'godshard',
+      name: 'Mảnh Thần Cách (Trùng Động)',
+      cn: '神格碎片 · 编号002',
+      icon: '👑',
+      forgeable: false,
+      ranks: [
+        { num: '#00002', rankVal: 2, label: 'Mảnh Thần Cách', kp: 0, mat: 0, kpBonus: 0.85, quote: '"Đừng hỏi thần là gì... giết một vị rồi tự mình ngồi lên là biết!"' }
+      ],
+      effect: 'Đoạt từ Đông Chi Quỷ Thần / Trùng Động #00002! Giảm 35% KP đột phá DS7–9 & +85% KP!'
     },
     {
       id: 'blackheart',
@@ -442,10 +546,10 @@
       icon: '🧪',
       forgeable: false,
       ranks: [
-        { num: '#00213', rankVal: 213, label: 'Chấp Niệm 0213', kp: 0, mat: 0, kpBonus: 0.25, quote: '"Thứ giúp nhân loại chạm tới Chuỗi Sáu...!"' },
+        { num: '#00213', rankVal: 213, label: 'Chấp Niệm 0213', kp: 0, mat: 0, kpBonus: 0.25, quote: '"Thứ giúp nhân loại chạm tới Danh Sách Sáu...!"' },
         { num: '#00213+', rankVal: 210, label: 'Chấp Niệm 0213 (Thăng Hoa)', kp: 3600, mat: 3, kpBonus: 0.4, quote: '"Dị thường đã thuần hóa — con đường Phá Cục mở rộng!"' }
       ],
-      effect: 'Dược tề dị thường then chốt (Ch.1712)! Giảm 35% KP đột phá Chuỗi 5–6 & +25~40% KP.'
+      effect: 'Dược tề dị thường then chốt (Ch.1712)! Giảm 35% KP đột phá DS5–6 & +25~40% KP.'
     },
     {
       id: 'baiguishi',
@@ -456,9 +560,10 @@
       ranks: [
         { num: '#04223', rankVal: 4223, label: 'Bách Quỷ Thực (Sơ Sinh)', kp: 1200, mat: 2, kpBonus: 0.25, quote: '"Mở hàm răng sắt... ta muốn nuốt quỷ dị!"' },
         { num: '#00932', rankVal: 932, label: 'Bách Quỷ Thực (Bách Quỷ Tù Lao)', kp: 2800, mat: 3, kpBonus: 0.4, quote: '"Đã tiến vào Top 1000! Chém đâu nuốt đó!"' },
-        { num: '#00777', rankVal: 777, label: 'Bách Quỷ Thực (Nuốt Hắc Vô Thường)', kp: 5200, mat: 5, kpBonus: 0.55, quote: '"Bánh xe vận mệnh đã xoay... đao hạng #00777 thức tỉnh!"' }
+        { num: '#00777', rankVal: 777, label: 'Bách Quỷ Thực (Nuốt Hắc Vô Thường)', kp: 5200, mat: 5, kpBonus: 0.55, quote: '"Bánh xe vận mệnh đã xoay... đao hạng #00777 thức tỉnh!"' },
+        { num: '#00088', rankVal: 88, label: 'Bách Quỷ Thực (Thí Thần Đao)', kp: 14000, mat: 6, kpBonus: 0.78, quote: '"Nuốt trưởng lão Nghị Hội... giờ đến lượt Quỷ Thần!"' }
       ],
-      effect: 'Bảo đao tối thượng (Ch.595–1562)! Hiến tế quỷ dị tăng cấp cực nhanh và cày KP bùng nổ.'
+      effect: 'Bảo đao sát quỷ tối thượng! Leo thẳng Top 100 (#00088) khi nuốt trưởng lão Nghị Hội.'
     },
     {
       id: 'pickup',
@@ -471,9 +576,10 @@
         { num: '#00899', rankVal: 899, label: 'Quái Vật Bán Tải', kp: 2200, mat: 2, kpBonus: 0.1, quote: '"Xúc tu bóng tối bắt đầu trườn ra từ khe điều hòa..."' },
         { num: '#00852', rankVal: 852, label: 'Quái Vật (Kỳ Vật Chi Tâm)', kp: 3200, mat: 3, kpBonus: 0.18, quote: '"Tăng thêm 48 thứ hạng! Đừng hòng chạm vào xe ta!"' },
         { num: '#00800', rankVal: 800, label: 'Quái Vật (Học Tập Hắc Động)', kp: 4500, mat: 4, kpBonus: 0.25, quote: '"Bắt chước cả Hắc Động của Giám Ngục Trưởng!"' },
-        { num: '#00785', rankVal: 785, label: 'Quái Vật (Thần Chi Xúc Tu)', kp: 6000, mat: 5, kpBonus: 0.35, quote: '"Thứ hạng #00785 — không còn là xe nữa, là Quái Vật!"' }
+        { num: '#00785', rankVal: 785, label: 'Quái Vật (Thần Chi Xúc Tu)', kp: 6000, mat: 5, kpBonus: 0.35, quote: '"Thứ hạng #00785 — không còn là xe nữa, là Quái Vật!"' },
+        { num: '#00199', rankVal: 199, label: 'Quái Vật (Xuyên Trùng Động)', kp: 12000, mat: 6, kpBonus: 0.55, quote: '"Húc thẳng vào Trùng Động #00002 mà không trầy sơn!"' }
       ],
-      effect: 'Mở khóa khi xe đạt Cấp 3; tự thăng hạng ở Cấp 4–5! Giảm tụt lại & tăng phòng thủ.'
+      effect: 'Mở khóa ở xe Cấp 3; tự thăng hạng ở Cấp 4–5! Có thể tiến hóa tới #00199 Xuyên Trùng Động.'
     },
     {
       id: 'radio',
@@ -510,8 +616,8 @@
         { num: '#04879', rankVal: 4879, label: 'Huyết Oán Sài Đao', kp: 500, mat: 1, kpBonus: 0.18, quote: '"Chém đi... ta ngửi thấy mùi máu bẩn thỉu."' },
         { num: '#02001', rankVal: 2001, label: 'Tăng Ác (Sơ Sinh)', kp: 1200, mat: 2, kpBonus: 0.28, quote: '"Hạng 2001? Quá thấp! Cho ta ăn thêm đi!"' },
         { num: '#02000', rankVal: 2000, label: 'Tăng Ác (Tàng Phong)', kp: 1800, mat: 2, kpBonus: 0.34, quote: '"Kính thưa chủ nhân, #2000 chưa phải điểm cuối đâu!"' },
-        { num: '#01997', rankVal: 1997, label: 'Tăng Ác (Vĩnh Chú)', kp: 2600, mat: 3, kpBonus: 0.4, quote: '"Vĩnh Chú khai mở — thứ hạng tiến vào Top 2000!"' },
-        { num: '#01986', rankVal: 1986, label: 'Tăng Ác (Đỉnh Phong)', kp: 3400, mat: 3, kpBonus: 0.48, quote: '"Từ một con dao phay rỉ sét tới huyền thoại #1986!"' }
+        { num: '#01997', rankVal: 1997, label: 'Tăng Ác (Vĩnh Chú)', kp: 2600, mat: 3, kpBonus: 0.4, quote: '"Vĩnh Chú khai mở — tiến vào Top 2000!"' },
+        { num: '#01986', rankVal: 1986, label: 'Tăng Ác (Đỉnh Phong)', kp: 3400, mat: 3, kpBonus: 0.48, quote: '"Từ dao phay rỉ sét tới huyền thoại #1986!"' }
       ],
       effect: 'Đao đồng hành giai đoạn đầu-giữa, tính cách như Husky nhưng cực kỳ trung thành.'
     },
@@ -567,19 +673,23 @@
     {
       id: 'chuche',
       name: 'Đội Trưởng Chử Triệt',
-      role: 'Lĩnh Lộ Giả (Chuỗi 1 → 4+)',
+      role: 'Lĩnh Lộ Giả (DS1 → DS6+)',
       cn: '褚澈',
       avatar: '🧭',
       initialAffinity: 30,
-      desc: 'Lãnh đạo đoàn xe ngoài mặt chính nghĩa nhưng tính toán cực sâu. Sở hữu Bật Lửa #05172 và xe nghe trộm.'
+      perkTitle: 'Cảm Nguy Dẫn Lộ',
+      perkDesc: 'Giảm 15% tỉ lệ gặp Quỷ Dị ngẫu nhiên & +15% lời giao dịch.',
+      desc: 'Lãnh đạo đoàn xe ngoài mặt chính nghĩa nhưng tính toán sâu không thấy đáy. Bẩn tính có tiếng: “Chử đội, ngươi bẩn thật đấy~~~”.'
     },
     {
       id: 'nana',
       name: 'Từ Lệ Na (Na Na)',
-      role: 'Kiếm Tiên (Chuỗi 2 → Chuỗi 5 Lôi Âm Cảnh)',
+      role: 'Kiếm Tiên (DS2 → DS6+ Lôi Âm Cảnh)',
       cn: '徐丽娜 / 娜娜',
       avatar: '⚔️',
       initialAffinity: 25,
+      perkTitle: 'Kiếm Tiên Hộ Tống',
+      perkDesc: '+15% Điểm Sát Lục khi xử lý Quỷ Dị & cốt truyện.',
       desc: 'Chiến lực kiếm đạo hàng đầu đoàn xe. Ít nói, trọng thực lực, vạn kiếm quy tông xé toạc bóng tối.'
     },
     {
@@ -589,6 +699,8 @@
       cn: '铁狮',
       avatar: '🦁',
       initialAffinity: 20,
+      perkTitle: 'Cự Hán Sưu Tầm',
+      perkDesc: '+25% Lương Thực & Nước Sạch khi Sưu Tầm.',
       desc: 'Thân hình khổng lồ dám liều mạng vây công Thiên Thủ Giám Ngục Trưởng.'
     },
     {
@@ -598,6 +710,8 @@
       cn: '粉毛少女',
       avatar: '🌸',
       initialAffinity: 15,
+      perkTitle: 'Ân Oán Rõ Ràng',
+      perkDesc: 'Giảm 25% sát thương Bão Cát & +10% KP chiến đấu.',
       desc: 'Đồng minh đáng tin từ Sa Mạc Phong Sa đến tận chiến trường Thành Phố Cơ Giới.'
     },
     {
@@ -607,16 +721,20 @@
       cn: '强子 & 佳佳',
       avatar: '🕶️',
       initialAffinity: -15,
+      perkTitle: null,
+      perkDesc: 'Kẻ cơ hội — không có phúc lợi đồng minh.',
       desc: 'Đôi nam nữ tham lam từng chèn cửa cướp xe ba gác của bạn ở Hạnh Hoa Trấn.'
     },
     {
       id: 'jiangrou',
-      name: 'Giang Nhu',
-      role: 'Chiến Thần Chuỗi 6 (Ch.1774)',
-      cn: '江柔',
+      name: 'Giang Nhu (Giang Đại Ma Đầu)',
+      role: 'Diệt Sinh Đao · Chiến Thần DS6 → DS8+',
+      cn: '江柔 / 江大魔头',
       avatar: '👊',
       initialAffinity: 10,
-      desc: 'Điên cuồng và cực mạnh — một quyền Chuỗi 6 làm rung chuyển cả chiến trường Đông Chi Quỷ Thần!'
+      perkTitle: 'Diệt Sinh Chiến Thần',
+      perkDesc: '+25% KP cho kỹ năng Yên Trảm & Thần Vực.',
+      desc: 'Một đôi chân lưu ly cầu vồng, hai thanh Diệt Sinh Đao đen kịt! Đừng dại cướp con mồi của bà cô điên này!'
     },
     {
       id: 'xuwan_fan',
@@ -625,7 +743,9 @@
       cn: '徐婉 & 范老头',
       avatar: '🧬',
       initialAffinity: 10,
-      desc: 'Cơ thể lai giữa thực vật, quỷ dị và con người — nắm giữ chìa khóa giải mã Tứ Đại Quỷ Thần.'
+      perkTitle: 'Phá Thời Gian',
+      perkDesc: 'Giảm 30% mất Tinh Thần ở Vực Thẳm (>= 2.600 km) & +1 HP/h khi cắm trại.',
+      desc: 'Lão Phạm mặt tỉnh bơ đẩy Bác Sĩ Hề làm lá chắn; Từ Uyển lai giữa thực vật, quỷ dị và người.'
     }
   ];
 
@@ -639,15 +759,15 @@
 
   const RADIO_LINES = [
     'Zzz... Thượng Hỗ đã thất thủ trở thành vùng cấm! Tuyệt đối không đi về hướng đó!',
-    'Thiết Luật Số 1 của đoàn xe: ĐỪNG TỤT LẠI! ĐỪNG TỤT LẠI! ĐỪNG TỤT LẠI!',
-    'Cảnh báo: Không nhìn thẳng Huyết Nguyệt quá 3 giây. Không chào cái bóng dưới cột đèn đường.',
-    'Cảnh báo mới: ĐỪNG TỚI ỐC ĐẢO TRUYỀN THUYẾT! Còi báo động phòng không đã vang lên!',
+    'Thiết Luật Số 1: ĐỪNG TỤT LẠI! ĐỪNG TỤT LẠI! ĐỪNG TỤT LẠI!',
     '“Tất cả những ai quen biết ta đều không thể xuất hiện không phòng bị trước mắt ta!”',
-    'Kỳ vật được đánh số càng gần 0, linh tính và uy lực càng khủng khiếp — #00001 Hắc Vô Thường!',
-    'Báo động đỏ từ Phù Đô: Đệ Tam Ba Quỷ Dị Triều Tịch đã chính thức khai mở!',
-    'Đông Chi Quỷ Thần có khả năng gia tốc thời gian kéo nhân loại xuống Thập Bát Tầng Địa Ngục!',
-    'Chỉ có đột phá Chuỗi Sáu — Phá Cục Giả — mới tìm thấy đáp án của Thế Giới Chân Thật!',
-    'Khoản vay của Nghị Hội Trầm Mặc chưa bao giờ là miễn phí... hãy luôn giữ cái đầu lạnh!'
+    'Cảnh báo mới: ĐỪNG TỚI ỐC ĐẢO TRUYỀN THUYẾT! Còi báo động phòng không đã hú lên rồi!',
+    '“Lần này lão nương muốn đánh cả một đám~~~!” — Giang Đại Ma Đầu vác Diệt Sinh Đao chắn trước cửa!',
+    'Đồng hồ đếm ngược trên bầu trời nhảy ngược từ 03:07:27 thành 04:01:16... Quỷ Vệ Thu Thần vẫn còn 32 con!',
+    '“Đừng hỏi Thần là gì... giết một vị rồi tự ngồi lên là biết!”',
+    'Cảnh báo đỏ: Tứ Đại Quỷ Thần đồng loạt hàng lâm! Con đường lên Danh Sách 9 chính thức mở máu!',
+    'Trùng Động #00002 đang hút ngược cả mặt đường... Này Quái Vật Bán Tải, đạp ga tông thẳng đi!',
+    'Zzz... Trên đỉnh của Danh Sách 9... dường như còn có một đôi mắt mang tên: DANH SÁCH 0...'
   ];
 
   const BARTER_ITEMS = [
@@ -691,18 +811,18 @@
       label: 'Đổi 16 Lương Thực → +1 Thuốc Lá',
       cost: { food: 16 },
       gain: { cigarettes: 1 },
-      desc: 'Khi đã có Nông Trại Mini, hãy gom thuốc lá để đột phá Chuỗi Yên Đồ!'
+      desc: 'Khi đã có Nông Trại Mini, gom thuốc lá để đột phá Danh Sách!'
     },
     {
       id: 'buy_anomaly_mat',
       label: 'Đổi 5 Thuốc Lá → +1 Vật Liệu Quỷ Dị',
       cost: { cigarettes: 5 },
       gain: { anomalyMat: 1 },
-      desc: 'Mảnh linh hạch sót lại từ thực thể dị thường — dùng rèn & thăng hạng Kỳ Vật!'
+      desc: 'Mảnh linh hạch sót lại từ thực thể dị thường — dùng rèn Kỳ Vật & đột phá DS7–9!'
     }
   ];
 
-  // 18 canonical Story Milestones spanning Chapter 1 -> Chapter 1786
+  // 24 Canonical + Author-Style Endgame Story Events (Ch.1 -> DS9 Thành Thần / Ch.2000!)
   const STORY_EVENTS = [
     {
       id: 'story_radio_fall',
@@ -710,20 +830,20 @@
       trigger: { km: 0, day: 1 },
       title: 'Phát Thanh Cuối Cùng & Hệ Thống Thức Tỉnh',
       cn: '第1章 · 车队第一铁律',
-      ruleHint: 'Hệ Thống cho phép vay trước 300 Điểm Sát Lục (hạn 30 ngày) — đủ nâng cấp Xe Đạp Nhị Bát thành Xe Ba Gác!',
-      text: '“Zzz... Bây giờ là 10:23 ngày 13/10/2030. Thượng Hỗ đã thất thủ trở thành vùng cấm! Không nhìn thẳng Huyết Nguyệt quá 3 giây, đừng chào bóng dưới đèn đường...”\n\n【Hệ Thống Nâng Cấp Điểm Sát Lục đã kích hoạt!】\n【Lần đầu sử dụng: Có thể vay 300 Điểm Sát Lục, thời hạn 30 ngày!】',
+      ruleHint: 'Hệ Thống cho phép vay trước 300 Điểm Sát Lục (hạn 30 ngày) — đủ nâng cấp Nhị Bát thành Xe Ba Gác!',
+      text: '“Zzz... Hiện tại là 10:23 ngày 13/10/2030. Thượng Hỗ đã thất thủ trở thành vùng cấm!”\n\nTiếng khóc tuyệt vọng lan khắp đoàn xe. Đúng lúc Trần Dã chạm tay vào tấm chăn cũ, một dòng chữ lạnh băng hiện lên trong đầu:\n\n【Hệ Thống Nâng Cấp Điểm Sát Lục kích hoạt!】\n【Lần đầu sử dụng: Có thể vay 300 Điểm Sát Lục, thời hạn 30 ngày!】\n\n……\nNgày mai còn chưa chắc sống nổi. Không vay mới là thằng ngốc!',
       choices: [
         {
           label: 'Vay ngay 300 Điểm Sát Lục! Sống qua hôm nay đã!',
           sub: '+300 Điểm Sát Lục (Nợ 300 KP, hạn ngày 31)',
           effect: { borrowLoan: true, sanity: 6, kpLog: 'Đã vay thành công 300 Điểm Sát Lục từ Hệ Thống!' },
-          result: 'Bạn bấm xác nhận ngay lập tức. Hãy mở tab Hệ Thống để nâng cấp Xe Đạp Nhị Bát (二八大杠) lên Xe Ba Gác Trợ Lực!'
+          result: 'Đỡ phải nghĩ nhiều! Mở tab Hệ Thống rồi nâng cấp ngay con Nhị Bát (二八大杠) lên Xe Ba Gác Địa Hình đi.'
         },
         {
-          label: 'Tạm chưa vay, giữ tỉnh táo và tiết kiệm vật tư',
+          label: 'Tạm chưa vay, giữ cái đầu lạnh trước đã',
           sub: '+10 Tinh Thần, +2 Nỏ Tiễn, +1 Thuốc Lá (vẫn có thể vay sau)',
           effect: { sanity: 10, bolts: 2, cigarettes: 1 },
-          result: 'Bạn vẫn có thể bấm nút Vay 300 Điểm Sát Lục bất cứ lúc nào khi cần.'
+          result: 'Cứ giữ đấy. Lúc nào bí quá bấm nút Vay 300 KP sau cũng chưa muộn.'
         }
       ]
     },
@@ -733,28 +853,28 @@
       trigger: { km: 155 },
       title: 'Thị Trấn Hạnh Hoa — Giấy Khóc Đồng',
       cn: '第3-6章 · 杏花镇',
-      ruleHint: 'Giấy Khóc Đồng sợ ánh nắng mặt trời! Coi chừng Cường Tử và Giai Giai bên ngoài cửa tiệm!',
-      text: 'Cổng chào loang lổ sơn đỏ: “Hạnh Hoa Trấn hoan nghênh quý khách”. Khi bạn vào tiệm thuốc lá ven đường vơ vét, hơi lạnh chết chóc áp sát sau gáy:\n\n“Nguyệt nương nương, chiếu quan sàng, A Đệ đợi kẹo khóc đứt ruột...”\n\nNgoài cửa kính, Cường Tử & Giai Giai đang định chèn gậy khóa cửa cướp xe bạn!',
+      ruleHint: 'Giấy Khóc Đồng sợ ánh nắng! Và coi chừng Cường Tử cùng Giai Giai bên ngoài cửa kính!',
+      text: 'Bảng hiệu đen chữ trắng. Mùi ẩm mốc nồng nặc. Sau gáy Trần Dã bỗng lạnh buốt như có con rắn băng bò ngang:\n\n“Nguyệt nương nương, chiếu quan sàng, A Đệ đợi kẹo khóc đứt ruột~~~”\n\nBên ngoài cửa kính, đôi nam nữ Cường Tử – Giai Giai đang hí hửng chèn gậy khóa cửa, tính nẫng luôn chiếc xe ba gác của anh.',
       choices: [
         {
-          label: 'Đá tung cửa kính lao vào ánh nắng & bắn hạ kẻ cướp xe',
+          label: 'Đá tung cửa lao vào nắng & tiễn luôn kẻ cướp xe!',
           sub: '-2 Nỏ Tiễn | +850 KP, +16 Lương Thực, +4 Thuốc Lá, +10 Tàn Nhẫn',
           req: { bolts: 2 },
           effect: { bolts: -2, kp: 850, food: 16, cigarettes: 4, water: 6, ruthlessness: 10, npc: { qiangzi: -30 } },
-          result: 'Ánh nắng xua tan hơi lạnh của Giấy Khóc Đồng. Bạn nã nỏ thẳng tay đoạt lại xe và chiến lợi phẩm!'
+          result: 'Kính vỡ tan tành! Trần Dã cười lạnh nã thẳng mũi tên. Mấy thằng ngu tưởng tận thế vẫn còn chỗ giảng đạo lý à?'
         },
         {
-          label: 'Chạy vội ra nắng, bỏ qua đồ sâu trong tiệm',
-          sub: 'An toàn: +6 Lương Thực, +2 Thuốc Lá, +160 KP',
+          label: 'Chạy vội ra nắng, bỏ đồ trong sâu',
+          sub: '+6 Lương Thực, +2 Thuốc Lá, +160 KP',
           effect: { food: 6, cigarettes: 2, kp: 160, stamina: -8 },
-          result: 'Bạn lăn ra ngoài vùng nắng gắt kịp lúc giữ lại mạng sống.'
+          result: 'Đồ mất còn tìm lại được. Mạng mất là hết!'
         },
         {
-          label: '[Hệ Thống] Mua phương án đối phó Giấy Khóc Đồng (300 KP)',
-          sub: 'Chi 300 KP → Lãi +250 KP, +1 Vật Liệu Quỷ Dị, +5 Thuốc Lá',
+          label: '[Hệ Thống] Mua phương án đối phó (300 KP)',
+          sub: 'Chi 300 KP → Lãi +250 KP, +1 VL Quỷ Dị, +5 Thuốc Lá',
           req: { kp: 300 },
           effect: { kp: 250, anomalyMat: 1, cigarettes: 5, food: 14, water: 10, sanity: 8 },
-          result: 'Dùng kẹo ném ngược vào bóng tối rồi rút lui vào nắng — một mảnh giấy mặt quỷ rụng lại!'
+          result: 'Viên kẹo bay ngược vào bóng tối, mảnh mặt giấy quỷ rụng lại trong vệt nắng!'
         }
       ]
     },
@@ -764,20 +884,20 @@
       trigger: { km: 245 },
       title: 'Thẩm Vấn Của Chử Triệt — Vỏ Bọc Thợ Cơ Khí',
       cn: '第10章 · 机械师序列',
-      ruleHint: 'Tuyệt đối KHÔNG để lộ Hệ Thống! Đóng vai Chuỗi Thợ Cơ Khí Giả là kế sách hoàn hảo.',
-      text: 'Đội trưởng Chử Triệt mời bạn lên chiếc SUV dẫn đầu: “Trần Dã, chiếc xe của cậu thay đổi kỳ lạ lắm... Phải chăng cậu đã thức tỉnh Chuỗi Thợ Cơ Khí?”',
+      ruleHint: 'Tuyệt đối đừng để lộ Hệ Thống! Cứ đóng vai Danh Sách Thợ Cơ Khí đi!',
+      text: 'Đội trưởng Chử Triệt rót chén trà nóng, đôi mắt cười mà không cười:\n\n“Trần Dã, con xe của cậu tiến hóa hơi bị kỳ lạ đấy... Phải chăng cậu vừa thức tỉnh Danh Sách Thợ Cơ Khí?”\n\nTên cáo già này đánh hơi nhạy thật!',
       choices: [
         {
-          label: 'Thuận nước đẩy thuyền: Nhận mình là Chuỗi Thợ Cơ Khí!',
-          sub: '+25 Uy Tín, +1 Linh Kiện, +3 Thuốc Lá, +15 thiện cảm Chử Triệt',
+          label: 'Mặt dày gật đầu: Đúng, tôi là Thợ Cơ Khí!',
+          sub: '+25 Uy Tín, +1 Linh Kiện, +3 Thuốc Lá, +15 Chử Triệt',
           effect: { reputation: 25, parts: 1, cigarettes: 3, npc: { chuche: 15 }, flag: 'mechanicCover' },
-          result: 'Từ hôm nay bạn có thể dùng việc sửa xe trong đoàn làm vỏ bọc kiếm thuốc lá và vật tư.'
+          result: 'Chử Triệt vỗ vai cười ha hả. Từ nay khỏi sợ bị nghi ngờ nữa — có vỏ bọc xịn rồi!'
         },
         {
-          label: 'Khiêm tốn giấu nghề, chỉ nhận sửa nhỏ lẻ',
+          label: 'Giả vờ khiêm tốn, chỉ nhận sửa vặt',
           sub: '+10 Uy Tín, +2 Thuốc Lá, +8 Tinh Thần',
           effect: { reputation: 10, cigarettes: 2, sanity: 8, npc: { chuche: 5 }, flag: 'mechanicCover' },
-          result: 'Trong tận thế, biết giấu bài mới sống lâu.'
+          result: 'Làm người ở tận thế, biết giấu bài mới sống dai.'
         }
       ]
     },
@@ -787,21 +907,21 @@
       trigger: { km: 340 },
       title: 'Bí Mật Kỳ Vật #01257: Radio Nghe Lén',
       cn: '第19章 · 奇物01257',
-      ruleHint: 'Radio #01257 giúp nhìn xuyên manh mối Quỷ Dị và mưu đồ trong đoàn xe.',
-      text: 'Giữa đêm tĩnh mịch, bạn bắt được một chiếc radio cổ tự phát ra tiếng thì thầm từ các xe khác — bản cộng hưởng của Kỳ Vật #01257!',
+      ruleHint: 'Radio #01257 giúp nhìn xuyên manh mối Quỷ Dị và âm mưu của đám người quanh xe.',
+      text: 'Đêm khuya trên quốc lộ, một chiếc radio cổ tự rít lên:\n\n“Zzz... thằng ở xe sau đang giấu nửa hộp bánh quy... zzz... đừng lại gần nó...”\n\nBản cộng hưởng của Kỳ Vật #01257!',
       choices: [
         {
-          label: 'Giấu kín và dùng Hệ Thống ổn định linh tính chiếc Radio',
-          sub: 'Chi 350 KP → Sở hữu Kỳ Vật #01257 Radio Nghe Lén!',
+          label: 'Giấu nhẹm rồi dùng Hệ Thống ổn định linh tính!',
+          sub: 'Chi 350 KP → Nhận #01257 Radio Nghe Lén!',
           req: { kp: 350 },
           effect: { kp: -350, grantOddity: 'radio', sanity: -4, kpLog: 'Đã thu phục Kỳ Vật #01257 Radio Nghe Lén!' },
-          result: '“Zzz... ta nghe thấy hết ý nghĩ xấu xa của kẻ quanh ngươi...”'
+          result: 'Đồ tốt thế này ngu gì dâng cho Chử đội!'
         },
         {
-          label: 'Giao thông tin cho Chử Triệt đổi lấy hậu đãi',
-          sub: '+25 Uy Tín, +5 Thuốc Lá, +2 Linh Kiện, +20 Chử Triệt',
+          label: 'Bán tin cho Chử Triệt kiếm hậu đãi',
+          sub: '+25 Uy Tín, +5 Thuốc Lá, +2 LK, +20 Chử Triệt',
           effect: { reputation: 25, cigarettes: 5, parts: 2, npc: { chuche: 20 } },
-          result: 'Vị thế của bạn trong đoàn xe tăng vọt!'
+          result: 'Cáo già cười tít mắt trả giá hậu hĩnh.'
         }
       ]
     },
@@ -811,28 +931,28 @@
       trigger: { km: 440 },
       title: 'Thôn Trường Thọ — Đại Đào Sát',
       cn: '第29-34章 · 长寿村大逃杀',
-      ruleHint: 'Ngôi làng này KHÔNG CÓ NGƯỜI SỐNG! Khôi lỗi lưng gù và thi khôi tấn công mọi kẻ chậm chân.',
-      text: 'Những bà lão lưng gù vặn cổ 180 độ — tất cả đều là Thi Khôi! Hai chị em sống sót quỳ trước mũi xe bạn khóc nức nở xin cứu mạng.',
+      ruleHint: 'Cả cái thôn này KHÔNG CÓ NGƯỜI SỐNG!',
+      text: 'Bà lão lưng gù bỗng vặn ngược cái cổ 180 độ cười khanh khách. Hai chị em sống sót quỳ sụp trước bánh xe gào khóc: “Trần Dã, cứu chị tôi đi!”\n\n……\nNhưng đèn hậu xe dẫn đầu đã khuất sau sương mù.',
       choices: [
         {
-          label: 'Lạnh lùng nhấn ga vượt vòng vây — Không tụt lại!',
+          label: 'Lạnh lùng nhấn ga — Thiết luật số 1: Đừng tụt lại!',
           sub: '+15 Tàn Nhẫn, +300 KP, -8 Uy Tín, giảm 12 tụt lại',
           effect: { ruthlessness: 15, kp: 300, reputation: -8, gap: -12, sanity: -6 },
-          result: 'Bạn gầm máy lao thẳng ra cổng thôn ngay trước khi bóng tối khép lại.'
+          result: 'Ta không phải thánh mẫu. Ai muốn chết thì tự ở lại.'
         },
         {
           label: 'Cùng Na Na chém mở đường máu!',
           sub: '-3 Nỏ Tiễn | +18 Uy Tín, +750 KP, +1 VL Quỷ Dị, +20 Na Na',
           req: { bolts: 3 },
           effect: { bolts: -3, hp: -12, kp: 750, anomalyMat: 1, reputation: 18, npc: { nana: 20 }, cigarettes: 4 },
-          result: 'Kiếm quang Na Na chém đôi con Khôi Lỗi Lưng Gù!'
+          result: 'Kiếm quang lạnh lẽo của Na Na chẻ đôi con Khôi Lỗi Lưng Gù!'
         },
         {
-          label: 'Thả khói cắt đuôi và đánh úp thu hoạch KP tối đa',
+          label: 'Thả khói đánh úp thu hoạch KP tối đa',
           sub: '-2 Thuốc Lá | +1.150 KP, +1 VL Quỷ Dị, +10 Tinh Thần',
           req: { cigarettes: 2 },
           effect: { cigarettes: -2, kp: 1150, anomalyMat: 1, sanity: 10, hp: -8 },
-          result: 'Làn khói cay xé làm mù đám thi khôi. Thu hoạch đậm Điểm Sát Lục!'
+          result: 'Chơi bẩn một chút mới sống khỏe được!'
         }
       ]
     },
@@ -840,22 +960,22 @@
       id: 'story_sequence_awakening',
       category: 'story',
       trigger: { km: 510 },
-      title: 'Dược Tề Chuỗi Siêu Phàm — Yên Chi Sứ Đồ',
+      title: 'Dược Tề Siêu Phàm — Yên Chi Sứ Đồ',
       cn: '第45-46章 · 超凡途径觉醒',
-      ruleHint: 'Con Đường Siêu Phàm · Yên Chi Sứ Đồ giúp dùng Thuốc Lá thi triển Yên Ẩn và Yên Trảm!',
-      text: 'Trong xác chiếc xe quân sự đổ nát, bạn tìm thấy một ống **Dược Tề Chuỗi Siêu Phàm (序列针剂)** phát ánh sáng xanh lam mờ ảo.',
+      ruleHint: 'Thức tỉnh Con Đường Siêu Phàm · Yên Chi Sứ Đồ! Nhớ chừa sẵn Thuốc Lá làm nhiên liệu.',
+      text: 'Trong xác chiếc xe quân sự nát bét, một ống **Dược Tề Danh Sách Siêu Phàm** lấp lánh ánh lam.\n\n“Có tác dụng phụ đấy...”\n“Nhưng không có sức mạnh thì chết chắc!”',
       choices: [
         {
-          label: 'Tiêm ngay! Thức tỉnh Con Đường Siêu Phàm · Yên Chi Sứ Đồ!',
-          sub: 'Lên ngay Chuỗi 1: Yên Đồ (hoặc +1 cấp), +5 Thuốc Lá, +450 KP',
+          label: 'Cắm thẳng vào cánh tay! Thức tỉnh Danh Sách 1: Yên Đồ!',
+          sub: 'Lên ngay DS1 (hoặc +1 bậc), +5 Thuốc Lá, +450 KP',
           effect: { advanceSequenceFree: true, cigarettes: 5, sanity: 12, kp: 450 },
-          result: 'Máu sôi trào như khói lửa! 【Thức tỉnh thành công: Con Đường Siêu Phàm · Yên Chi Sứ Đồ!】'
+          result: 'Máu sôi lên như khói lửa! Mắt trái hơi mờ đi... nhưng bàn tay đã có thể gom sương khói!'
         },
         {
-          label: 'Bán đấu giá ngầm lấy tài nguyên',
+          label: 'Bán đấu giá ngầm kiếm bộn KP & Linh Kiện',
           sub: '+1.000 KP, +3 Linh Kiện, +8 Thuốc Lá',
           effect: { kp: 1000, parts: 3, cigarettes: 8, reputation: 10 },
-          result: 'Bạn vẫn có thể tự đột phá Siêu Phàm trong tab Chuỗi & Kỳ Vật.'
+          result: 'Cầm tiền trước rồi tự nâng sau trong tab Chuỗi & Kỳ Vật cũng ổn!'
         }
       ]
     },
@@ -865,28 +985,28 @@
       trigger: { km: 610 },
       title: 'Sài Đao #04879 & Bật Lửa #05172',
       cn: '第66 / 97章 · 血怨柴刀与打火机',
-      ruleHint: 'Tích lũy Kỳ Vật chiến đấu là chìa khóa cày KP xuyên suốt trung-hậu kỳ!',
-      text: 'Sau trận phục kích đen ăn đen, hai phôi Kỳ Vật hiện lên trước Hệ Thống: thanh dao phay đẫm oán khí (**#04879**) và chiếc bật lửa kỳ quặc (**#05172 Bật Lửa Não Yêu Đương**).',
+      ruleHint: 'Cả hai đều có ích cực lớn cho giai đoạn đầu – giữa!',
+      text: 'Hậu quả của màn đen ăn đen: trước mặt Trần Dã bày ra thanh dao phay đẫm oán khí (**#04879**) và chiếc bật lửa não yêu đương (**#05172**).',
       choices: [
         {
           label: 'Rèn ngay Kỳ Vật #04879 Huyết Oán Sài Đao!',
-          sub: 'Chi 450 KP → Nhận #04879 Sài Đao + 1 VL Quỷ Dị',
+          sub: 'Chi 450 KP → Nhận #04879 + 1 VL Quỷ Dị',
           req: { kp: 450 },
           effect: { kp: -450, grantOddity: 'cleaver', anomalyMat: 1 },
           result: '“Chém đi... ta ngửi thấy mùi máu bẩn thỉu!”'
         },
         {
-          label: 'Lấy #05172 Bật Lửa Não Yêu Đương & 1 VL Quỷ Dị',
-          sub: 'Chi 350 KP → Nhận #05172 Bật Lửa (Cường hóa Yên Ẩn & Thuốc Lá)',
+          label: 'Lấy #05172 Bật Lửa Não Yêu Đương',
+          sub: 'Chi 350 KP → Nhận #05172 (cường hóa kỹ năng khói)',
           req: { kp: 350 },
           effect: { kp: -350, grantOddity: 'lighter', anomalyMat: 1, sanity: 8 },
-          result: 'Ngọn lửa hồng nhỏ giúp hơi khói Siêu Phàm bền bỉ hơn hẳn!'
+          result: 'Ngọn lửa hồng nhỏ giúp hơi khói Siêu Phàm dai dẳng khó tan!'
         },
         {
-          label: 'Đem cả hai trao đổi kiếm lời',
+          label: 'Đem cả hai đổi KP đi nâng xe',
           sub: '+750 KP, +2 Linh Kiện, +1 VL Quỷ Dị',
           effect: { kp: 750, parts: 2, anomalyMat: 1 },
-          result: 'Tiếp tục hành trình với túi KP rủng rỉnh.'
+          result: 'Tiền tươi thóc thật là sướng nhất!'
         }
       ]
     },
@@ -897,20 +1017,20 @@
       title: 'Bão Cát & Bọ Cạp Mặt Người',
       cn: '第68-73章 · 人面蝎',
       ruleHint: 'Da mặt Bọ Cạp Mặt Người là vật liệu Kỳ Vật cực hiếm!',
-      text: 'Giữa cơn bão cát đỏ rực, **Thiếu Nữ Tóc Hồng** đang bị đàn Bọ Cạp Mặt Người truy sát. Na Na vung kiếm che chắn giữa cát mù.',
+      text: 'Cát đỏ quất rát mặt. Cô gái tóc hồng vung đao chém bay một con **Bọ Cạp Mặt Người**, gầm lên: “Có ngon thì đừng chạy!”',
       choices: [
         {
-          label: 'Hợp lực tiêu diệt đầu đàn Bọ Cạp!',
-          sub: '+1.500 KP, +2 VL Quỷ Dị, +25 Thiếu Nữ Tóc Hồng, +6 Thuốc Lá',
+          label: 'Cùng Thiếu Nữ Tóc Hồng & Na Na giết sạch đầu đàn!',
+          sub: '+1.500 KP, +2 VL Quỷ Dị, +25 Tóc Hồng, +6 Thuốc Lá',
           effect: { hp: -10, kp: 1500, anomalyMat: 2, npc: { pinkgirl: 25, nana: 10 }, cigarettes: 6 },
-          result: 'Thiếu Nữ Tóc Hồng gật đầu: “Ân này tôi ghi nhớ!”'
+          result: 'Ân oán rõ ràng — từ hôm nay có thêm đồng minh đáng tin rồi!'
         },
         {
-          label: 'Thả khói rút lui an toàn cùng đoàn',
-          sub: '-2 Thuốc Lá | +650 KP, +1 Linh Kiện, -10 Tụt Lại',
+          label: 'Thả khói rút an toàn cùng đoàn',
+          sub: '-2 Thuốc Lá | +650 KP, +1 LK, -10 Tụt Lại',
           req: { cigarettes: 2 },
           effect: { cigarettes: -2, kp: 650, parts: 1, gap: -10 },
-          result: 'Thoát khỏi tâm bão cát không chút thương tích.'
+          result: 'Cứ sống sót qua bão cát trước đã!'
         }
       ]
     },
@@ -920,43 +1040,79 @@
       trigger: { km: 790 },
       title: 'Không Kình #00009 & Tăng Ác #02001',
       cn: '第104 & 183章 · 空鲸与憎恶',
-      ruleHint: 'Kỳ Vật Top 10 đi qua làm bầu trời biến sắc — cơ hội cho Sài Đao tiến hóa thành Tăng Ác!',
-      text: 'Một con cá voi khổng lồ nửa hư nửa thực lướt ngang mây xám — **#00009 Không Kình**! Cùng lúc đó, linh tính sót lại rung động thanh dao bên hông bạn, sẵn sàng tiến hóa thành **#02001 Tăng Ác**!',
+      ruleHint: 'Kỳ Vật Top 10 đi qua — cơ hội cho Sài Đao lên #02001 Tăng Ác!',
+      text: 'Cả đoàn xe câm nín. Trên mây xám, **#00009 Không Kình** lững thững bơi qua.\n\nThanh dao bên hông bỗng run lên bần bật như con Husky thấy xương:\n【Tăng Ác: “Chủ nhân! Hạng 2001 còn thấp quá, cho ta ăn thêm đi!”】',
       choices: [
         {
-          label: 'Hấp thu dư ba tiến hóa Sài Đao lên #02001 Tăng Ác!',
-          sub: '+1.800 KP, +2 VL Quỷ Dị, thăng hạng Tăng Ác #02001!',
+          label: 'Cho nó hấp thu dư ba lên #02001 Tăng Ác!',
+          sub: '+1.800 KP, +2 VL Quỷ Dị, thăng hạng #02001!',
           effect: { kp: 1800, anomalyMat: 2, upgradeOddityRank: { cleaver: 1 }, sanity: -6 },
-          result: '“Hạng 2001? Quá thấp! Ta sẽ còn leo cao hơn nữa!”'
+          result: 'Mắt dao sáng rực như điên!'
         },
         {
-          label: 'Tranh thủ nhặt vật tư các đoàn xe bỏ chạy đánh rơi',
-          sub: '+1.500 KP, +4 Linh Kiện, +20 Lương Thực, +20 Nước, +8 Thuốc Lá',
+          label: 'Tranh thủ hốt hòm đồ bọn đoàn xe khác bỏ chạy đánh rơi!',
+          sub: '+1.500 KP, +4 LK, +20 Lương Thực, +20 Nước, +8 Thuốc Lá',
           effect: { kp: 1500, parts: 4, food: 20, water: 20, cigarettes: 8 },
-          result: 'Khoang xe đầy ắp vật tư cao cấp!'
+          result: 'Kẻ khác hoảng loạn là lúc Trần Dã giàu lên!'
+        }
+      ]
+    },
+    {
+      id: 'story_branch_choice',
+      category: 'story',
+      trigger: { km: 860 },
+      title: 'Thôn Thần Tượng — Ba Nhánh Rẽ Danh Sách 3!',
+      cn: '第203章 · 分支序列抉择',
+      ruleHint: 'Thôn Trưởng Đầu To hé lộ 3 nhánh chính thức của Yên Chi Sứ Đồ khi tiến lên Danh Sách 3 → Danh Sách 9!',
+      text: 'Thôn Trưởng Đầu To cười khà khà rót chén nước chè:\n\n“Nhóc con, *Yên Chi Sứ Đồ* tới Danh Sách 3 sẽ mở ra **ba nhánh rẽ**: một là giữ nguyên *Yên Chi Sứ Đồ*, hai là chuyển sang *Mê Vụ Chi Chủ*… còn nhánh thứ ba, lão nghe đồn là **con đường cấm kỵ chắc chắn dẫn tới Thần Vị**!”\n\nHành trình tới Danh Sách 9 bắt đầu rẽ nhánh ngay tại đây!',
+      choices: [
+        {
+          label: 'Chọn Nhánh Mê Vụ & Phá Cục (Chính tuyến Trần Dã)',
+          sub: 'Đặt nhánh: Mê Vụ · Phá Cục | +1.800 KP, +6 Thuốc Lá, +12 Tinh Thần',
+          effect: { setBranch: 'mist', kp: 1800, cigarettes: 6, sanity: 12 },
+          result: '“Trong sương mù, kẻ nhìn thấy rõ nhất luôn là kẻ sống sót cuối cùng!” Đã định hướng **Nhánh Mê Vụ & Phá Cục**!'
+        },
+        {
+          label: 'Chọn Nhánh Yên Chi Sứ Đồ Thuần Khiết (Phần Lô Hôi Tẫn)',
+          sub: 'Đặt nhánh: Yên Sứ Thuần Khiết | +1.800 KP, +6 Thuốc Lá, +12 Tinh Thần',
+          effect: { setBranch: 'ash', kp: 1800, cigarettes: 6, sanity: 12 },
+          result: 'Khói lửa thuần khiết đốt cháy mọi tà khí! Đã định hướng **Nhánh Yên Chi Sứ Đồ Thuần Khiết**!'
+        },
+        {
+          label: 'Chọn Nhánh Cấm Kỵ Thứ 3: Huyết Nguyệt Chi Chủ!',
+          sub: 'Đặt nhánh: Huyết Nguyệt Chủ | +1.800 KP, +6 Thuốc Lá, +12 Tinh Thần',
+          effect: { setBranch: 'bloodmoon', kp: 1800, cigarettes: 6, sanity: 12 },
+          result: 'Máu và ánh trăng đỏ rực bừng sáng sau lưng bạn! Đã định hướng **Nhánh Huyết Nguyệt Chi Chủ**!'
         }
       ]
     },
     {
       id: 'story_oasis_city',
       category: 'story',
-      trigger: { km: 960 },
+      trigger: { km: 980 },
       title: 'Ốc Đảo Truyền Thuyết — Còi Báo Động Phòng Không',
       cn: '第300-406章 · 传说绿洲',
-      ruleHint: '“Đừng tới Ốc Đảo!” — Khi còi báo động rú lên, hãy bùng nổ tốc độ và Huyết Đồng!',
-      text: 'Thành phố Ốc Đảo từng được xem là thiên đường an toàn nhờ 4 Lĩnh Lộ Giả... nhưng ngay khi giải đua xe kết thúc, **còi báo động phòng không** xé toạc bầu trời! Quỷ dị tràn ngập nội thành, **Tăng Ác** mở trạng thái thứ ba: **Vĩnh Chú (#01997)**!',
+      ruleHint: '“Đừng tới Ốc Đảo!” — Lúc còi hú là lúc đạp lút ga!',
+      text: 'Mới sáng còn đua xe vui vẻ, tối đến **còi báo động phòng không** đã xé nát cả thành phố Ốc Đảo!\n\n“Vĩnh Chú khai mở!” — **Tăng Ác** rống lên trạng thái thứ ba (#01997)!',
       choices: [
         {
-          label: 'Phóng Quái Vật Bán Tải mở đường máu & kích hoạt Vĩnh Chú!',
-          sub: '+2.400 KP, +3 VL Quỷ Dị, thăng hạng Tăng Ác #01997, +10 Tàn Nhẫn',
+          label: 'Mở Vĩnh Chú càn quét thoát khỏi địa ngục cát!',
+          sub: '+2.400 KP, +3 VL Quỷ Dị, Tăng Ác lên #01997, +10 Tàn Nhẫn',
           effect: { kp: 2400, anomalyMat: 3, upgradeOddityRank: { cleaver: 3 }, ruthlessness: 10, hp: -8 },
-          result: 'Dưới ánh mắt kinh hãi của toàn Ốc Đảo, bạn xé toạc vòng vây rời khỏi địa ngục cát!'
+          result: 'Sau đêm nay, khắp quốc lộ truyền tai nhau biệt danh: “Hắc Tâm Trần”!'
         },
         {
-          label: 'Hợp tác với Chử Triệt gom tài nguyên rút sớm trước đợt càn quét',
-          sub: '+1.900 KP, +4 Linh Kiện, +10 Thuốc Lá, +15 Chử Triệt',
+          label: 'Bắt tay Chử Triệt rút sớm giữ toàn bộ vật tư',
+          sub: '+1.900 KP, +4 LK, +10 Thuốc Lá, +15 Chử Triệt',
           effect: { kp: 1900, parts: 4, cigarettes: 10, npc: { chuche: 15 }, gap: -12 },
-          result: 'Một bước rút lui hoàn hảo giữ trọn lực lượng.'
+          result: 'Chuồn trước khi cả Ốc Đảo nổ tung — quá chuẩn!'
+        },
+        {
+          label: '[#01257 Radio / Chử Triệt] Nghe trộm mật mã kho ngầm Ốc Đảo!',
+          sub: 'Cần Radio #01257 hoặc Chử Triệt >= 40 | +3.100 KP, +4 VL Quỷ Dị, +12 Thuốc Lá',
+          reqAny: { oddity: ['radio'], npc: { chuche: 40 } },
+          effect: { kp: 3100, anomalyMat: 4, cigarettes: 12, npc: { chuche: 15 }, gap: -15 },
+          result: 'Chiếc radio bắt gọn tần số thoát hiểm bí mật! Vơ sạch kho ngầm rồi lướt đi như cơn gió!'
         }
       ]
     },
@@ -966,21 +1122,28 @@
       trigger: { km: 1220 },
       title: 'Tăng Ác Vỡ Nát — Đao Danh: Bách Quỷ Thực!',
       cn: '第595-728章 · 百鬼喰诞生',
-      ruleHint: 'Bách Quỷ Thực (#04223 → #00932 → #00777) là thần binh sát quỷ đồng hành tới tận chương 1786!',
-      text: 'Trận chiến sinh tử khiến **Tăng Ác** vỡ nát! Nhưng giữa đống tro tàn, những chiếc răng sắt sắc lẹm từ từ khép lại thành một thanh trường đao sống — **Đao Danh: Bách Quỷ Thực (#04223)**!',
+      ruleHint: 'Bách Quỷ Thực (#04223 → #00932 → #00777 → #00088) là thần binh sát quỷ theo bạn tới Thần Vị!',
+      text: 'Một tiếng “rắc” vang lên làm Trần Dã im lặng thật lâu. **Tăng Ác** vỡ nát.\n\nNhưng giữa đống mảnh sắt lạnh ngắt, những chiếc răng nhọn lặng lẽ cạp lấy nhau thành một thanh trường đao sống —\n\n**Đao Danh: Bách Quỷ Thực (#04223)!**',
       choices: [
         {
-          label: 'Hiến tế 1 VL Quỷ Dị thức tỉnh Bách Quỷ Thực!',
-          sub: 'Nhận ngay #04223 Bách Quỷ Thực, +2.600 KP, +2 VL Quỷ Dị!',
-          effect: { grantOddity: 'baiguishi', kp: 2600, anomalyMat: 2, sanity: 8 },
-          result: '“Cạch... cạch...” Bách Quỷ Thực mở mắt đón nhận chủ nhân mới!'
+          label: '[Liên Kết Tăng Ác] Hiến tế tàn phiến Tăng Ác hợp đúc Bách Quỷ Thực (#00932)!',
+          sub: 'Cần Sài Đao/Tăng Ác | Nhận vĩnh viễn +15% KP (Tàn Hồn Tăng Ác) + #00932 + 3.200 KP!',
+          req: { oddity: 'cleaver' },
+          effect: { consumeOddity: 'cleaver', flag: 'tributeZengwu', grantOddity: 'baiguishi', upgradeOddityRank: { baiguishi: 1 }, kp: 3200, anomalyMat: 2, sanity: 10 },
+          result: '“Chủ nhân… đừng quên ta nhé…” Tàn hồn Tăng Ác hòa vào sống đao! 【Nhận buff vĩnh viễn: Tàn Hồn Tăng Ác (+15% KP)! Bách Quỷ Thực thẳng tiến #00932!】'
         },
         {
-          label: 'Đổ thêm 800 KP thúc ép nó nuốt quỷ dị tiến thẳng #00932!',
-          sub: 'Chi 800 KP → Nhận #00932 Bách Quỷ Thực (Bách Quỷ Tù Lao) + 3.200 KP',
+          label: 'Hiến tế 1 VL Quỷ Dị đánh thức Bách Quỷ Thực!',
+          sub: 'Nhận #04223 Bách Quỷ Thực, +2.600 KP, +2 VL Quỷ Dị!',
+          effect: { grantOddity: 'baiguishi', kp: 2600, anomalyMat: 2, sanity: 8 },
+          result: '“Cạch... cạch...” Thanh đao há miệng đòi ăn ngay phút đầu gặp chủ!'
+        },
+        {
+          label: 'Đổ thêm 800 KP thúc nó nuốt thẳng lên #00932!',
+          sub: 'Chi 800 KP → Nhận #00932 Bách Quỷ Thực + 3.200 KP',
           req: { kp: 800 },
           effect: { kp: 2400, grantOddity: 'baiguishi', upgradeOddityRank: { baiguishi: 1 }, anomalyMat: 2 },
-          result: 'Bách Quỷ Thực trực tiếp bước vào Top 1000 Kỳ Vật! Chiến lực tăng vọt!'
+          result: 'Tiến thẳng Top 1000 Kỳ Vật! Quỷ dị thấy nó là run rẩy!'
         }
       ]
     },
@@ -990,20 +1153,20 @@
       trigger: { km: 1540 },
       title: 'Vân Trung Bí Văn & Na Na Lôi Âm Cảnh',
       cn: '第841-1141章 · 云中与人头尸林',
-      ruleHint: 'Từ Lệ Na đột phá Kiếm Tiên Chuỗi 5 Lôi Âm Cảnh — sức mạnh tối quan trọng trước Rừng Thi Đầu Người!',
-      text: 'Giữa bầu trời Vân Trung đầy bí ẩn, **Na Na** bước vào **Kiếm Tiên Chuỗi 5 · Kiếm Tôn Lôi Âm Cảnh**! Bên dưới là **Rừng Thi Đầu Người** vô tận và những con Bù Nhìn Hát Ca lững thững.',
+      ruleHint: 'Kiếm Tiên Danh Sách 5 của Na Na là cây đinh thép chém rách Rừng Thi Đầu Người!',
+      text: 'Giữa bầu trời Vân Trung, sấm rền nổ tung! **Na Na** chính thức bước vào **Kiếm Tiên DS5 · Lôi Âm Cảnh**.\n\nBên dưới, hàng vạn đầu người treo trên cành khô đồng loạt mở mắt nhìn lên...',
       choices: [
         {
-          label: 'Hợp lực cùng Na Na quét sạch lối ra Rừng Thi!',
+          label: 'Cùng Na Na dọn sạch lối ra Rừng Thi!',
           sub: '+3.500 KP, +3 VL Quỷ Dị, +20 Na Na, +12 Thuốc Lá',
           effect: { kp: 3500, anomalyMat: 3, npc: { nana: 20 }, cigarettes: 12, hp: -10 },
-          result: 'Vạn kiếm quy tông vang rền như sấm sét, chém tan màn sương đầu người!'
+          result: 'Vạn kiếm quy tông! Cả khu rừng câm bặt!'
         },
         {
-          label: 'Dùng Yên Ẩn lách sâu qua vùng sương dày',
-          sub: '+2.400 KP, +20 Tinh Thần, +3 Linh Kiện',
+          label: 'Dùng Yên Ẩn lách sâu qua sương dày',
+          sub: '+2.400 KP, +20 Tinh Thần, +3 LK',
           effect: { kp: 2400, sanity: 20, parts: 3, gap: -10 },
-          result: 'Cả đoàn thoát khỏi Rừng Thi Đầu Người an toàn.'
+          result: 'Tụi đầu người còn chưa kịp hát đã mất dấu đoàn xe.'
         }
       ]
     },
@@ -1013,20 +1176,20 @@
       trigger: { km: 1840 },
       title: 'Vây Công Thiên Thủ Giám Ngục Trưởng',
       cn: '第1369-1441章 · 千手监狱长',
-      ruleHint: 'Quái Vật Bán Tải có khả năng HỌC TẬP cả Hắc Động của Giám Ngục Trưởng!',
-      text: 'Khu giam u ám run rẩy! **Thiên Thủ Giám Ngục Trưởng** mang hắc động sau lưng càn quét mọi đoàn xe. Thiết Sư gầm lên xông lên tiên phong. Đây cũng là nơi bạn nghe thấy truyền thuyết về **Kỳ Vật #00006**!',
+      ruleHint: 'Quái Vật Bán Tải có tật rất hay: thấy thứ gì ngon là nó bắt chước ngay!',
+      text: 'Khu giam nổ tung! **Thiên Thủ Giám Ngục Trưởng** mang Hắc Động sau lưng nghiền nát từng hàng xe.\n\nNhưng con **Quái Vật Bán Tải** của Trần Dã chẳng hề sợ — nó cũng... há ra một cái Hắc Động nhại theo!',
       choices: [
         {
-          label: 'Thả xúc tu Quái Vật Bán Tải nuốt chửng dư lực Hắc Động!',
-          sub: '+4.800 KP, +3 VL Quỷ Dị, thăng hạng Quái Vật Bán Tải #00800!',
-          effect: { kp: 4800, anomalyMat: 3, grantOddity: 'pickup', upgradeOddityRank: { pickup: 3 }, hp: -12 },
-          result: 'Quái Vật Bán Tải điên cuồng bắt chước Hắc Động của Giám Ngục Trưởng, vọt lên hạng #00800!'
+          label: 'Thả xúc tu Quái Vật Bán Tải nuốt luôn dư lực Hắc Động!',
+          sub: '+4.800 KP, +3 VL Quỷ Dị, thăng hạng #00800, +20 Thiết Sư!',
+          effect: { kp: 4800, anomalyMat: 3, grantOddity: 'pickup', upgradeOddityRank: { pickup: 3 }, npc: { tieshi: 20 }, hp: -12 },
+          result: 'Quái Vật Bán Tải học hư nhanh thật — vọt thẳng lên hạng #00800! Thiết Sư cười ầm ĩ đập vai bạn!'
         },
         {
-          label: 'Thu nhặt bảo vật trong máy bán hàng tự động khu giam',
-          sub: '+3.800 KP, nhận #02929 Kẹp Tóc Bướm, +2 Thuốc Men',
-          effect: { kp: 3800, grantOddity: 'butterfly', meds: 2, sanity: 10 },
-          result: 'Bạn vớt được #02929 Kẹp Tóc Bướm Người Chết quý hiếm giữa hỗn loạn!'
+          label: 'Vơ vét máy bán hàng tự động trong khu giam',
+          sub: '+3.800 KP, nhận #02929 Kẹp Tóc Bướm, +2 Thuốc Men, +10 Thiết Sư',
+          effect: { kp: 3800, grantOddity: 'butterfly', meds: 2, npc: { tieshi: 10 }, sanity: 10 },
+          result: 'Đánh nhau để bọn máu nóng lo, Trần Dã vớt đồ hiếm đã!'
         }
       ]
     },
@@ -1034,22 +1197,29 @@
       id: 'story_mechanical_city_wuchang',
       category: 'story',
       trigger: { km: 2140 },
-      title: 'Thành Phố Cơ Giới — Thôn Phệ Hắc Vô Thường (#00001)!',
+      title: 'Thành Phố Cơ Giới — Nuốt Hắc Vô Thường (#00001)!',
       cn: '第1487-1562章 · 黑无常与百鬼喰777',
-      ruleHint: 'Kỳ Vật #00001 Hắc Vô Thường là át chủ bài mạnh nhất bạn từng có!',
-      text: 'Sau bức tường sắt Thành Phố Cơ Giới, bạn đối diện chiếc lồng mang tấm biển lạnh lẽo: **“Hắc Vô Thường, Biến Hiệu: 001”**. Cùng lúc đó, **Bách Quỷ Thực** gầm lên đầy tham lam — nó muốn nuốt trọn Hắc Vô Thường!',
+      ruleHint: 'Kỳ Vật Top #00001 Hắc Vô Thường — át chủ bài lật kèo kinh điển!',
+      text: 'Bên cạnh chiếc lồng sắt ghi vỏn vẹn 5 chữ lạnh ngắt:\n\n**“Hắc Vô Thường, Số: 001.”**\n\nCon **Bách Quỷ Thực** trong tay Trần Dã nuốt nước miếng ừng ực. Cái thằng đao tham ăn này thật sự dám nhắm tới Top 1!',
       choices: [
         {
-          label: 'Liều mạng mở lồng! Cho Bách Quỷ Thực nuốt & phong ấn Hắc Vô Thường!',
+          label: 'Liều mạng mở lồng! Cho Bách Quỷ Thực nuốt & phong ấn #00001!',
           sub: 'Nhận #00001 Hắc Vô Thường + Bách Quỷ Thực #00777 + 6.500 KP!',
           effect: { grantOddity: ['blackwuchang', 'baiguishi'], upgradeOddityRank: { baiguishi: 2 }, kp: 6500, anomalyMat: 4, hp: -14, sanity: -10 },
-          result: 'Xiềng xích câu hồn gầm vang! 【Bách Quỷ Thực tiến hóa thành #00777! Bạn sở hữu át chủ bài Kỳ Vật #00001 Hắc Vô Thường!】'
+          result: 'Xiềng xích câu hồn rung chuyển trời đất! 【Bách Quỷ Thực tiến hóa thành #00777! Sở hữu át chủ bài #00001!】'
         },
         {
-          label: 'Chỉ hấp thu âm khí dư thừa & giữ an toàn',
-          sub: '+4.500 KP, +4 VL Quỷ Dị, +4 Linh Kiện, +20 Tinh Thần',
+          label: 'Thôi tém tém lại, hút ít âm khí rồi chuồn',
+          sub: '+4.500 KP, +4 VL Quỷ Dị, +4 LK, +20 Tinh Thần',
           effect: { kp: 4500, anomalyMat: 4, parts: 4, sanity: 20 },
-          result: 'An toàn rời Thành Phố Cơ Giới với kho tài nguyên dồi dào.'
+          result: 'Còn mạng là còn cơ hội quay lại.'
+        },
+        {
+          label: '[Thiếu Nữ Tóc Hồng] Đánh úp khóa chốt lồng sắt, đoạt trọn #00001!',
+          sub: 'Cần Thiếu Nữ Tóc Hồng >= 35 | Nhận #00001 + Bách Quỷ Thực #00777 + 8.500 KP!',
+          reqAny: { npc: { pinkgirl: 35 } },
+          effect: { grantOddity: ['blackwuchang', 'baiguishi'], upgradeOddityRank: { baiguishi: 2 }, kp: 8500, anomalyMat: 5, npc: { pinkgirl: 20 }, sanity: 10 },
+          result: 'Ân oán rõ ràng — cô ấy trả ân bằng một cú đánh chí mạng giữ chốt lồng, bạn không mất giọt máu nào!'
         }
       ]
     },
@@ -1059,21 +1229,21 @@
       trigger: { km: 2420 },
       title: 'Quỷ Dị Triều Tịch — Hắc Tâm (#00049) & Người Ếch',
       cn: '第1596-1709章 · 百万杀戮值',
-      ruleHint: 'Kỳ Vật Top 50 #00049 Hắc Tâm giúp bạn cày hàng núi Điểm Sát Lục giữa Triều Tịch!',
-      text: 'Triều tịch của Hạ Chi Quỷ Thần ập xuống Phù Đô! Giữa vòng vây của lũ **Người Ếch** nham hiểm, một trái tim đen kịt rớt xuống tay bạn: **【Kỳ Vật: Hắc Tâm · Hạng #00049】**! Bạn gào lên: “Ai bảo giết quỷ phải dùng nắm đấm?!”',
+      ruleHint: '“Ai bảo giết quỷ nhất định phải dùng nắm đấm?”',
+      text: 'Triều tịch Hạ Chi Quỷ Thần nhấn chìm Phù Đô! Giữa vòng vây lũ **Người Ếch** nham hiểm, trái tim đen kịt **#00049 Hắc Tâm** rơi gọn vào tay Trần Dã.\n\nCả đám người sống sót đứng hình nhìn anh cười như thằng điên:\n“Hắn... hắn còn là con người nữa không?!”',
       choices: [
         {
-          label: 'Kích hoạt #00049 Hắc Tâm & đồ sát bầy Người Ếch!',
+          label: 'Kích hoạt #00049 Hắc Tâm đồ sát bầy Người Ếch!',
           sub: 'Nhận #00049 Hắc Tâm + 12.000 KP + 4 VL Quỷ Dị!',
           effect: { grantOddity: 'blackheart', kp: 12000, anomalyMat: 4, hp: -10, sanity: -6 },
-          result: 'Hắc Tâm đập thình thịch! Điểm Sát Lục nhảy vọt điên cuồng như thác đổ!'
+          result: 'Điểm Sát Lục nổ như pháo hoa! Cày một trận đủ ăn cả đời!'
         },
         {
-          label: 'Tung xiềng Hắc Vô Thường càn quét toàn chiến trường!',
-          sub: 'Cần #00001 Hắc Vô Thường | +18.000 KP + #00049 Hắc Tâm + 5 VL Quỷ Dị!',
+          label: 'Lật lá bài #00001 Hắc Vô Thường càn sạch Phù Đô!',
+          sub: 'Cần #00001 Hắc Vô Thường | +18.000 KP + #00049 Hắc Tâm + 5 VL!',
           req: { oddity: 'blackwuchang' },
           effect: { grantOddity: 'blackheart', kp: 18000, anomalyMat: 5, reputation: 25 },
-          result: 'Cả Phù Đô run rẩy trước bóng dáng Hắc Vô Thường! “Trần Dã... hắn còn là con người nữa không?!”'
+          result: 'Một trận quét ngang trăm vạn Điểm Sát Lục!'
         }
       ]
     },
@@ -1081,22 +1251,22 @@
       id: 'story_obsession_vault',
       category: 'story',
       trigger: { km: 2660 },
-      title: 'Chấp Niệm 0213, Nữ Hỏa Thần & Kho Dị Thường',
+      title: 'Chấp Niệm 0213 & Súng Ngạ Quỷ Đạo (#01956)',
       cn: '第1712-1743章 · 执念0213与饿鬼道',
-      ruleHint: '“Chuỗi Sáu... mới là đáp án!” — Nâng cấp Chấp Niệm 0213 mở đường lên Phá Cục Giả!',
-      text: 'Tại Kho Dị Thường dưới lòng đất, Thành Chủ hé lộ bí mật chấn động về **#00002 Trùng Động Quỷ Dị**, **Vô Hạn Quỷ Vực** và **Thần Cách**. Trong tủ kính, khẩu súng **#01956 Ngạ Quỷ Đạo** thì thầm đòi ăn, còn ống **Chấp Niệm 0213** tỏa sáng trước mắt bạn!',
+      ruleHint: '“Danh Sách Sáu... mới là đáp án!”',
+      text: 'Lão Thành Chủ thở dài tới mức mí mắt cả đám giật liên hồi, hé lộ bí mật về **#00002 Trùng Động Quỷ Dị**, **Vô Hạn Quỷ Vực** và **Thần Cách**.\n\nTrong tủ kính, khẩu súng **#01956 Ngạ Quỷ Đạo** lầm bầm: “Đói... đói quá~~~!”',
       choices: [
         {
-          label: 'Lấy #00213 Chấp Niệm 0213 & nâng cấp súng #01956 Ngạ Quỷ Đạo!',
-          sub: 'Nhận #00213 Chấp Niệm + #01956 Ngạ Quỷ Đạo + 9.000 KP!',
+          label: 'Gom trọn #00213 Chấp Niệm & #01956 Ngạ Quỷ Đạo!',
+          sub: 'Nhận #00213 + #01956 + 9.000 KP + 3 VL Quỷ Dị!',
           effect: { grantOddity: ['obsession', 'crossbow'], upgradeOddityRank: { crossbow: 2 }, kp: 9000, anomalyMat: 3 },
-          result: '“Đói... đói quá...” Khẩu súng Ngạ Quỷ Đạo gầm vang! Chấp Niệm 0213 giảm 35% chi phí đột phá Chuỗi 5–6!'
+          result: '“Lục đạo luân chuyển, chỉ có ngạ quỷ là khổ nhất — nuốt sạch vạn vật, chẳng bao giờ no!”'
         },
         {
-          label: 'Đột phá khẩn cấp bằng Chấp Niệm 0213 (+1 cấp Chuỗi miễn phí!)',
-          sub: 'Nhận #00213 Chấp Niệm + +1 cấp Chuỗi Siêu Phàm + 6.000 KP',
+          label: 'Tiêm nâng cấp Chấp Niệm 0213 (+1 bậc Danh Sách miễn phí!)',
+          sub: 'Nhận #00213 + +1 Danh Sách + 6.000 KP',
           effect: { grantOddity: 'obsession', advanceSequenceFree: true, kp: 6000, sanity: 18 },
-          result: 'Lực lượng Siêu Phàm trong cơ thể bùng nổ hướng thẳng tới cảnh giới **Phá Cục Giả**!'
+          result: 'Tiến thẳng một bước về phía ngưỡng cửa **Phá Cục Giả**!'
         }
       ]
     },
@@ -1105,22 +1275,29 @@
       category: 'story',
       trigger: { km: 2830 },
       title: 'Đệ Tam Ba Triều Tịch — Thập Bát Tầng Địa Ngục!',
-      cn: '第1745-1762章 · 十八层地狱与冬之诡神',
-      ruleHint: 'Đông Chi Quỷ Thần là kẻ ghét nhân loại nhất — nó tăng tốc thời gian để kéo mọi người xuống địa ngục!',
-      text: 'Đếm ngược đỏ rực trên bầu trời Phù Đô chạm số 0! Toàn bộ quỷ dị Phù Đô đồng loạt chết sạch để mở màn **Đệ Tam Ba Quỷ Dị Triều Tịch**! Cả đoàn rơi thẳng vào **Thập Bát Tầng Địa Ngục** — chạm mặt **Bác Sĩ Hề** đầy thù hận và **Đông Chi Quỷ Thần**!',
+      cn: '第1745-1762章 · 冬之诡神现身',
+      ruleHint: 'Đông Chi Quỷ Thần tăng tốc thời gian để kéo tất cả xuống 18 tầng địa ngục!',
+      text: 'Đếm ngược đỏ rực rạch ngang trời! Toàn bộ quỷ dị Phù Đô đồng loạt chết sạch để mở màn **Đệ Tam Ba Triều Tịch**!\n\nBác Sĩ Hề rít lên trong cơn tủi nhục: “Cái thằng chó này dám bắt nạt ta?!” — Còn **Lão Phạm** mặt tỉnh bơ đẩy thẳng hắn lên làm bia đỡ đạn.',
       choices: [
         {
-          label: 'Bắt nạt Bác Sĩ Hề làm lá chắn & phá thời gian Đông Chi Quỷ Thần!',
+          label: 'Bắt Bác Sĩ Hề đứng trước cản hàn khí của Đông Chi Quỷ Thần!',
           sub: '+14.000 KP, +5 VL Quỷ Dị, +20 Từ Uyển & Lão Phạm, +15 Tinh Thần',
           effect: { kp: 14000, anomalyMat: 5, npc: { xuwan_fan: 20 }, sanity: 15, hp: -12 },
-          result: 'Bác Sĩ Hề căm phẫn tới run rẩy: “Thằng chó này dám bắt nạt ta?!” Bạn và Lão Phạm mở ra kẽ hở thoát khỏi dòng thời gian băng giá!'
+          result: 'Đông Chi Quỷ Thần chắc cũng không ngờ nhân loại bây giờ... còn bẩn hơn cả quỷ!'
         },
         {
-          label: 'Thổi khói Chuỗi Siêu Phàm che chắn toàn đội rút xuống Tầng 13',
+          label: 'Thổi khói bọc hậu toàn đội rút xuống Tầng 13',
           sub: '-3 Thuốc Lá | +9.500 KP, +25 Tinh Thần, -15 Tụt Lại',
           req: { cigarettes: 3 },
           effect: { cigarettes: -3, kp: 9500, sanity: 25, gap: -15 },
-          result: 'Không ai bị tụt lại giữa bóng tối của Đông Chi Quỷ Thần!'
+          result: 'Rút quân gọn gàng, không rớt lại một mống!'
+        },
+        {
+          label: '[#00213 Chấp Niệm] Ép ngược dư chấn hàn khí cường hóa thân thể!',
+          sub: 'Cần Chấp Niệm 0213 | +18.000 KP, +6 VL Quỷ Dị, +20 Tinh Thần',
+          req: { oddity: 'obsession' },
+          effect: { kp: 18000, anomalyMat: 6, sanity: 20 },
+          result: 'Liều thuốc dị thường phát sáng phản chấn ngược lại cả Đông Chi Quỷ Thần!'
         }
       ]
     },
@@ -1128,30 +1305,211 @@
       id: 'story_final_war_1786',
       category: 'story',
       trigger: { km: 2940 },
-      title: 'Chiến Tranh Toàn Diện — Tầng 5 & Khai Chiến Thế Giới Chân Thật!',
-      cn: '第1763-1786章 · 全面战争与真实世界',
-      ruleHint: 'Sự kiện mới nhất (Chương 1786)! Vượt qua Tầng 5 để chạm tới Thế Giới Chân Thật!',
-      text: 'Xuyên qua Tầng 13 → 12 → 11 → **Tầng 5**! **Giang Nhu** tung một quyền Chuỗi 6 chấn động cả không gian, **Từ Uyển** tính toán nhầm nhưng vẫn dốc toàn lực, **Quái Vật Bán Tải #00785** gầm vang bên cạnh **Bách Quỷ Thực #00777**! Trước mắt bạn là cánh cổng của **Thế Giới Chân Thật** — Trận chiến tối thượng khai màn!',
+      title: 'Ch.1786 — Giang Đại Ma Đầu Chém Tan Vụ Hải Cố Nhân!',
+      cn: '第1786章 · 开打2',
+      ruleHint: 'Bám sát chương mới nhất của tiểu thuyết — trước khi câu chuyện bứt tốc lên Danh Sách 7 → 9!',
+      text: '“TRẢM~~~!”\n\nĐôi chân dài ánh lưu ly cầu vồng lao thẳng lên trời! Hai thanh **Diệt Sinh Đao** đen kịt kéo vệt lửa xé toạc cự thủ, chém đứt cả cây gậy sắt lẫn đầu lâu khổng lồ của **Vụ Hải Cố Nhân**!\n\n“Phụt!”\nNó tan biến như bong bóng xà phòng.\n\nLão Phạm định lao lên thì bị Trần Dã giữ chặt vai:\n“Đừng động! Con mồi của Giang Đại Ma Đầu ai dám cướp là bà ta thù cả đời đấy!”',
       choices: [
         {
-          label: 'TOÀN LỰC KHAI CHIẾN! Phá Cục Giả tiến vào Thế Giới Chân Thật!',
-          sub: '+25.000 KP, +5 VL Quỷ Dị, +30 Giang Nhu & Từ Uyển, giảm 20 tụt lại!',
-          effect: { kp: 25000, anomalyMat: 5, npc: { jiangrou: 30, xuwan_fan: 25 }, gap: -20, sanity: 25, hp: 15 },
-          result: '“Lần này thật sự sắp tới đích rồi!” Ánh sáng từ Thế Giới Chân Thật bừng nở trước mũi xe bạn!'
+          label: 'Nhường sân cho Giang Nhu, dồn lực sẵn sàng nghênh 32 con còn lại!',
+          sub: '+18.000 KP, +4 VL Quỷ Dị, +30 Giang Nhu, +20 Tinh Thần',
+          effect: { kp: 18000, anomalyMat: 4, npc: { jiangrou: 30, xuwan_fan: 20 }, sanity: 20, gap: -15 },
+          result: 'Đồng hồ trời khựng lại: `03:07:27`… rồi nhảy ngược thành **`04:01:16`**! Gần một tiếng đồng hồ sống còn vừa được giành lại!'
         },
         {
-          label: 'Liên thủ hợp tác với thế lực bí ẩn ở Tầng 5 để giữ trọn lực lượng',
-          sub: '+15.000 KP, Hồi +30 HP & +30 Tinh Thần, +4 VL Quỷ Dị',
-          effect: { kp: 15000, hp: 30, sanity: 30, anomalyMat: 4, gap: -15 },
-          result: 'Cái tâm nhãn của Trần Dã giúp bạn vừa giữ nguyên bài tẩy vừa bứt tốc về đích!'
+          label: 'Âm thầm thu gom dư ba sương mù để cày KP trước!',
+          sub: '+22.000 KP, +3 VL Quỷ Dị, -10 Giang Nhu',
+          effect: { kp: 22000, anomalyMat: 3, npc: { jiangrou: -10 }, ruthlessness: 8 },
+          result: 'Giang Nhu liếc xéo một cái lạnh gáy — nhưng KP vào túi là thật!'
+        }
+      ]
+    },
+    // === 6 NEW AUTHOR-STYLE ENDGAME STORY EVENTS (DS6 -> DS9 THÀNH THẦN!) ===
+    {
+      id: 'story_33_autumn_guards',
+      category: 'story',
+      trigger: { km: 3020 },
+      title: 'Tầng 5 — Khai Chiến 32 Quỷ Vệ Của Thu Thần!',
+      cn: '续篇 · 秋神三十二诡卫',
+      ruleHint: 'Mặt đất rung chuyển — Lão Phạm bộc phát Danh Sách 6! Chuẩn bị tiến tới Danh Sách 7!',
+      text: 'Mặt đất dưới bánh xe rung lên từng đợt.\n\nGiữa những tòa cao ốc đổ nát, **32 bóng đen khổng lồ** của Thu Chi Quỷ Thần đồng loạt sải bước!\n\nLão Phạm nhắm mắt lẩm bẩm gì đó — khí tức **Danh Sách 6** bùng lên điên cuồng!\n\nMột thanh trường đao đen kịt chắn ngay trước mặt Trần Dã và Lão Phạm. Giang Nhu nhếch mép:\n\n“Đám này… toàn bộ đều là địa bàn của lão nương!”\n“Lần này, lão nương muốn đánh cả một đám~~~!”',
+      choices: [
+        {
+          label: 'Hít sâu một hơi: “Mẹ kiếp, chơi thật rồi!” — Rút Bách Quỷ Thực xông lên!',
+          sub: '+24.000 KP, +5 VL Quỷ Dị, +20 Giang Nhu & Lão Phạm, -10 HP',
+          effect: { kp: 24000, anomalyMat: 5, npc: { jiangrou: 20, xuwan_fan: 20 }, hp: -10, sanity: 15 },
+          result: 'Đêm đó không ai đếm nổi đã chém gục bao nhiêu Quỷ Vệ. Chỉ biết Bách Quỷ Thực no tới mức ợ ra khói đen!'
+        },
+        {
+          label: 'Giăng màn khói bọc hậu, phối hợp cắt lẻ từng con một!',
+          sub: '-4 Thuốc Lá | +19.000 KP, +4 VL Quỷ Dị, +25 Tinh Thần',
+          req: { cigarettes: 4 },
+          effect: { cigarettes: -4, kp: 19000, anomalyMat: 4, sanity: 25, gap: -15 },
+          result: 'Săn quỷ mà chơi công bằng thì ngu rồi. Đánh hội đồng mới là chân lý!'
+        },
+        {
+          label: '[Quái Vật Bán Tải] Tung Xúc Tu Quét Ngang Cả Phố!',
+          sub: 'Cần Kỳ Vật Bán Tải | +28.000 KP, +6 VL Quỷ Dị, giảm 18 tụt lại',
+          req: { oddity: 'pickup' },
+          effect: { kp: 28000, anomalyMat: 6, gap: -18, sanity: 15 },
+          result: 'Con xe gầm vang quật bay năm con Quỷ Vệ liền một lúc!'
+        }
+      ]
+    },
+    {
+      id: 'story_winter_god_hunt',
+      category: 'story',
+      trigger: { km: 3320 },
+      title: 'Săn Bắt Đông Chi Quỷ Thần — Đoạt Mảnh Thần Cách!',
+      cn: '续篇 · 围猎冬之诡神',
+      ruleHint: 'Mảnh Thần Cách (#00002) giảm 35% KP đột phá Danh Sách 7, 8, 9!',
+      text: 'Đông Chi Quỷ Thần căm thù nhân loại tới tận xương tủy — nó muốn đông cứng cả đồng hồ sống còn!\n\nNhưng nó quên mất một chuyện.\n\n**Trần Dã chưa bao giờ thích bị động chờ chết.**\n\nDùng **Bác Sĩ Hề** làm mồi nhử, **Na Na** và **Giang Nhu** chém đứt hai cánh băng, **Quái Vật Bán Tải** gầm vang đâm nát ngai tuyết! Một khối tinh thể lạnh buốt rực sáng rơi ra giữa không trung:\n\n**【Phát hiện Kỳ Vật #00002: Mảnh Thần Cách!】**',
+      choices: [
+        {
+          label: 'Lao thẳng tay chụp lấy Mảnh Thần Cách #00002!',
+          sub: 'Nhận #00002 Mảnh Thần Cách + 32.000 KP + 6 VL Quỷ Dị!',
+          effect: { grantOddity: 'godshard', kp: 32000, anomalyMat: 6, hp: -14, sanity: 15 },
+          result: 'Bàn tay phỏng lạnh tới tận tâm hồn, nhưng Hệ Thống phát ra tiếng vang chưa từng có:\n【Đã mở khóa quyền hạn đột phá Danh Sách 7 → Danh Sách 9!】'
+        },
+        {
+          label: 'Chia dư ba cho cả đội trước rồi mới thu lõi Thần Cách!',
+          sub: 'Nhận #00002 Mảnh Thần Cách + 26.000 KP + +25 toàn bộ đồng minh!',
+          effect: { grantOddity: 'godshard', kp: 26000, anomalyMat: 5, npc: { jiangrou: 25, nana: 25, xuwan_fan: 25 } },
+          result: 'Thế giới này không chỉ có mình Trần Dã muốn sống — và cả đám đồng minh cũng mạnh lên điên cuồng!'
+        },
+        {
+          label: '[Giang Đại Ma Đầu] Hiệp đồng song sát chặt đứt ngai tuyết!',
+          sub: 'Cần Giang Nhu >= 40 | #00002 + 40.000 KP + 7 VL Quỷ Dị!',
+          reqAny: { npc: { jiangrou: 40 } },
+          effect: { grantOddity: 'godshard', kp: 40000, anomalyMat: 7, npc: { jiangrou: 20 }, sanity: 25 },
+          result: 'Hai thanh Diệt Sinh Đao phối hợp Bách Quỷ Thực xé nát cả lớp băng thời gian!'
+        }
+      ]
+    },
+    {
+      id: 'story_seq7_rite',
+      category: 'story',
+      trigger: { km: 3560 },
+      title: 'Nghi Thức Danh Sách 7 — Vụ Hải Tịch Diệt!',
+      cn: '续篇 · 晋升序列七！',
+      ruleHint: 'Từ Danh Sách 7 trở đi là Cấp Cao — mở khóa kỹ năng tối thượng Thần Vực (Phím G)!',
+      text: 'Màn sương xám phía sau lưng bỗng đông đặc lại thành một biển lớn.\n\n**Hệ Thống Nâng Cấp** vốn lạnh như máy tính bỗng hiện lên một dòng chữ đỏ chói:\n\n【Phát hiện ngưỡng cửa Danh Sách Cao Cấp (7 → 9)!】\n【Thứ ngươi sắp bước lên không còn là con đường sống sót nữa… mà là con đường THÀNH THẦN!】\n\nTrần Dã châm điếu thuốc, cười khẽ:\n“Mẹ nó chứ… sớm biết vậy lúc đầu tôi vay luôn 3.000 KP rồi!”',
+      choices: [
+        {
+          label: 'CHỐT ĐƠN! Đột phá thẳng lên DANH SÁCH 7 (Mở khóa Thần Vực G)!',
+          sub: 'Lên ngay Danh Sách 7 (nếu đang dưới DS7) + 30.000 KP + 4 VL Quỷ Dị!',
+          effect: { advanceToSeq: 7, kp: 30000, anomalyMat: 4, sanity: 25, hp: 20 },
+          result: 'Hơi khói bung ra cả ngàn mét! Từ hôm nay, ngươi chính thức là cường giả **Danh Sách 7** — nhấn phím `G` để khai mở **Thần Vực**!'
+        },
+        {
+          label: 'Giữ nguyên nhịp thở, thu về núi tài nguyên để tự chọn nhánh!',
+          sub: '+48.000 KP, +6 VL Quỷ Dị, +25 Thuốc Lá!',
+          effect: { kp: 48000, anomalyMat: 6, cigarettes: 25, sanity: 15 },
+          result: 'Bạn có thể tự chọn một trong 3 nhánh trong sơ đồ **Con Đường Siêu Phàm** rồi tự đột phá!'
+        },
+        {
+          label: '[#00213 Chấp Niệm] Thuần hóa triệt để đẩy thẳng DS7 + 45.000 KP!',
+          sub: 'Cần Chấp Niệm 0213 | Lên DS7 + Thăng hạng #00213+ + 45.000 KP!',
+          req: { oddity: 'obsession' },
+          effect: { advanceToSeq: 7, upgradeOddityRank: { obsession: 1 }, kp: 45000, anomalyMat: 6, sanity: 30 },
+          result: 'Dược tề dị thường thăng hoa hoàn toàn — cảnh giới Danh Sách 7 mở tung không chút phản phệ!'
+        }
+      ]
+    },
+    {
+      id: 'story_wormhole_002',
+      category: 'story',
+      trigger: { km: 3820 },
+      title: 'Tông Thẳng Trùng Động #00002 — Phản Sát Nghị Hội Trầm Mặc!',
+      cn: '续篇 · 编号002与沉默议会',
+      ruleHint: 'Bách Quỷ Thực nuốt trưởng lão vọt lên #00088! Quái Vật Bán Tải lên #00199!',
+      text: 'Ba tên trưởng lão lòe loẹt của **Nghị Hội Trầm Mặc** chắn kín cửa **Trùng Động #00002**, cười ngọt xớt:\n\n“Trần tiểu hữu, nợ cũ chưa trả mà đã đòi lên Danh Sách 8 à?”\n\nTrần Dã chẳng thèm nói câu thứ hai.\nĐạp lút chân ga.\n**Quái Vật Bán Tải** gầm rống như dã thú, mọc ra chục cái xúc tu thần linh lao thẳng vào khe nứt không gian!\n\n“Nợ hả? Xuống bụng con đao của tao mà đòi!”',
+      choices: [
+        {
+          label: 'Thả Bách Quỷ Thực nuốt trọn trưởng lão & đâm thủng Trùng Động!',
+          sub: 'Bách Quỷ Thực #00088 + Quái Vật Bán Tải #00199 + 55.000 KP + 6 VL!',
+          effect: {
+            grantOddity: ['baiguishi', 'pickup'],
+            upgradeOddityRank: { baiguishi: 3, pickup: 5 },
+            kp: 55000,
+            anomalyMat: 6,
+            ruthlessness: 15,
+            hp: -10
+          },
+          result: 'Cả ba lão già chưa kịp đọc tên chiêu đã bị nuốt gọn! Bách Quỷ Thực nhảy vọt lên **#00088 Thí Thần Đao**, Quái Vật Bán Tải thành **#00199 Xuyên Trùng Động**!'
+        },
+        {
+          label: 'Cướp sạch kho báu Nghị Hội rồi phóng qua khe nứt!',
+          sub: '+70.000 KP, +8 VL Quỷ Dị, +30 Thuốc Lá, +25 Uy Tín',
+          effect: { kp: 70000, anomalyMat: 8, cigarettes: 30, reputation: 25, gap: -20 },
+          result: 'Cả đoàn xe lướt xuyên khe nứt #00002 như một đàn sói vừa cướp kho vàng!'
+        },
+        {
+          label: '[Quái Vật Bán Tải] Húc nát cổng không gian giữ trọn #00199!',
+          sub: 'Cần Kỳ Vật Bán Tải | Thăng hạng #00199 + 78.000 KP + 8 VL Quỷ Dị!',
+          req: { oddity: 'pickup' },
+          effect: { upgradeOddityRank: { pickup: 5 }, kp: 78000, anomalyMat: 8, gap: -25 },
+          result: 'Cú húc để đời xuyên qua cả vết nứt không gian!'
+        }
+      ]
+    },
+    {
+      id: 'story_seq9_ascension',
+      category: 'story',
+      trigger: { km: 4180 },
+      title: 'Tứ Đại Quỷ Thần Hàng Lâm — Đăng Thần Danh Sách 9!',
+      cn: '续篇 · 晋升序列九 · 成神！',
+      ruleHint: 'Khoảnh khắc lịch sử: Nhân loại lần đầu tiên có một vị TÂN THẦN Danh Sách 9!',
+      text: 'Bầu trời nứt làm bốn mảnh!\n**Xuân · Hạ · Thu · Đông — Tứ Đại Quỷ Thần** đồng loạt ép xuống quốc lộ!\n\nMặt đất nứt toác. Không khí đặc lại như chì. Cả hàng vạn người sống sót phía sau chỉ biết tuyệt vọng quỳ xuống.\n\nTrần Dã tựa lưng vào nóc Quái Vật Bán Tải, bật chiếc bật lửa cuối cùng, rít một hơi thật sâu.\nLàn khói bay thẳng lên trời, chạm mặt Tứ Đại Quỷ Thần.\n\n“Chơi lớn một ván cuối đi… Hệ Thống!”\n“**Ta muốn… DANH SÁCH 9!**”',
+      choices: [
+        {
+          label: 'ĐỐT CHÁY TẤT CẢ! ĐĂNG LÂM THẦN VỊ DANH SÁCH 9!',
+          sub: 'Lên ngay DANH SÁCH 9 (Thành Thần) + 90.000 KP + Hồi đầy HP & Tinh Thần!',
+          effect: { advanceToSeq: 9, kp: 90000, anomalyMat: 8, hp: 100, sanity: 100, gap: -25 },
+          result: 'Một tiếng chuông vang rền từ tận cùng hư không! Cả bốn vị Quỷ Thần đồng loạt khựng lại.\nTừ trên chiếc xe từng là một con Nhị Bát gỉ sét… một vị **Tân Thần Danh Sách 9** chậm rãi đứng dậy!'
+        },
+        {
+          label: 'Liên thủ cùng Kiếm Thần Na Na & Giang Nhu trước khi bước lên Thần Vị!',
+          sub: 'Lên ngay DS8 (tối thiểu) + 120.000 KP + 10 VL Quỷ Dị!',
+          effect: { advanceToSeq: 8, kp: 120000, anomalyMat: 10, hp: 40, sanity: 40, npc: { nana: 30, jiangrou: 30 } },
+          result: 'Bạn nắm chặt lợi thế tối đa — chỉ cần mở sơ đồ **Con Đường Siêu Phàm** để tự tay bấm nút Đăng Thần!'
+        },
+        {
+          label: '[Từ Uyển & Lão Phạm] Mượn trận pháp địa ngục đăng Thần hoàn mỹ!',
+          sub: 'Cần Từ Uyển & Lão Phạm >= 35 | Lên DS9 + 135.000 KP + 12 VL Quỷ Dị!',
+          reqAny: { npc: { xuwan_fan: 35 } },
+          effect: { advanceToSeq: 9, kp: 135000, anomalyMat: 12, hp: 100, sanity: 100, gap: -30 },
+          result: 'Lão Phạm mỉm cười hiếm hoi: “Lão già này đặt cược đúng người rồi!”'
+        }
+      ]
+    },
+    {
+      id: 'story_seq0_truth',
+      category: 'story',
+      trigger: { km: 4420 },
+      title: 'Thế Giới Chân Thật & Đôi Mắt Của Danh Sách 0!',
+      cn: '终章 · 真实世界与序列0',
+      ruleHint: 'Đại kết cục tuyến quốc lộ 4.500 km — nhưng câu chuyện vẫn chưa dừng lại…',
+      text: 'Tứ Đại Quỷ Thần lùi bước trước ánh thần uy rực rỡ. Cánh cổng **Thế Giới Chân Thật** cuối cùng mở rộng trước mũi xe!\n\nThế nhưng… ngay khi cả đoàn chuẩn bị reo hò, Trần Dã bỗng ngẩng phắt đầu lên.\n\nPhía trên cả Thần Vị Danh Sách 9.\nPhía trên cả tầng mây đỏ máu.\nMột đôi mắt lạnh lẽo không mang chút cảm xúc nào đang lặng lẽ nhìn xuống —\n\n**DANH SÁCH 0!**\n\nTrần Dã nhếch mép cười khẩy:\n“Ồ? Chưa hết à? Đợi tao nâng cấp xong con xe đã rồi nói tiếp!”',
+      choices: [
+        {
+          label: 'Khắc lại Thiết Luật Mới cho nhân loại & lao tới Thế Giới Chân Thật!',
+          sub: '+150.000 KP, +50 Uy Tín, giảm 30 tụt lại — Khai mở kỷ nguyên Tân Thần!',
+          effect: { kp: 150000, reputation: 50, gap: -30, sanity: 50, hp: 50 },
+          result: 'Dù phía trên có cả Danh Sách 0 đi nữa… đoàn xe này vẫn sẽ tiếp tục tiến về phía trước! KHÔNG AI ĐƯỢC TỤT LẠI!'
+        },
+        {
+          label: 'Thu gọn sương mù, găm lại một mũi tên hẹn ngày đồ sát Danh Sách 0!',
+          sub: '+150.000 KP, +20 Tàn Nhẫn, +10 VL Quỷ Dị!',
+          effect: { kp: 150000, ruthlessness: 20, anomalyMat: 10, gap: -30, sanity: 50 },
+          result: 'Lưỡi Bách Quỷ Thực ngân lên tiếng cười khàn đục: “Chủ nhân… lần sau ta muốn ăn thử xem Danh Sách 0 có vị gì!”'
         }
       ]
     }
   ];
 
-  // 28 Random Events (Anomalies, Scavenge, Convoy & Late-game factions)
+  // 31 Random Events (includes 4 new high-tier author-style events!)
   const RANDOM_EVENTS = [
-    // --- RULE-BASED ANOMALIES ---
     {
       id: 'anom_scissor_woman',
       category: 'anomaly',
@@ -1159,34 +1517,12 @@
       title: 'Bạch Y Tiễn Đao Nữ',
       cn: '白衣剪刀女',
       ruleHint: 'Đừng trả lời khi ả hỏi "Em có đẹp không?". Ánh sáng mạnh hoặc Kỳ Vật có thể đẩy lùi.',
-      text: 'Dưới màn sương mờ, một bóng áo trắng cầm cây kéo khổng lồ lê lết cạnh vệ đường: “Anh ơi... miệng em rách rồi, có đẹp không...?”',
+      text: 'Dưới màn sương mờ, bóng áo trắng cầm cây kéo khổng lồ dính máu lê lết cạnh đường: “Anh ơi... miệng em rách rồi, có đẹp không...?”',
       choices: [
-        {
-          label: 'Ngậm chặt miệng, lao thẳng qua vùng sáng',
-          sub: '-8 Tinh Thần, +280 KP',
-          effect: { sanity: -8, kp: 280 },
-          result: 'Tiếng kéo cắt sát sau lưng nhưng không chạm được vào bạn.'
-        },
-        {
-          label: 'Dùng Kỳ Vật / Yên Trảm đả thương trực diện!',
-          sub: 'Cần: Kỳ Vật chiến đấu hoặc Chuỗi 3+ | +950 KP, +1 VL Quỷ Dị',
-          reqAny: { oddity: ['cleaver', 'baiguishi', 'crossbow', 'blackwuchang'], seqLv: 3 },
-          effect: { kp: 950, anomalyMat: 1, sanity: 4 },
-          result: 'Linh tính bùng nổ xé rách tà áo trắng! 【Đả thương Quỷ Dị: +950 Điểm Sát Lục!】'
-        },
-        {
-          label: '[Hệ Thống] Mua phương án đối phó (300 KP)',
-          sub: 'Chi 300 KP → Lãi +350 KP, +1 VL Quỷ Dị',
-          req: { kp: 300 },
-          effect: { kp: 350, anomalyMat: 1, sanity: 5 },
-          result: 'Ném gương vỡ sang vệ đường đối diện, ả bị kẹt lại ngắm hình phản chiếu méo mó!'
-        },
-        {
-          label: 'Bắn nỏ thường vào ả',
-          sub: '-2 Nỏ Tiễn, -16 Sinh Lực, -12 Tinh Thần, +200 KP',
-          effect: { bolts: -2, hp: -16, sanity: -12, kp: 200 },
-          result: 'Mũi tên xuyên qua không khí! Bạn bị thương nhẹ.'
-        }
+        { label: 'Ngậm chặt miệng, lao thẳng qua vùng sáng', sub: '-8 Tinh Thần, +280 KP', effect: { sanity: -8, kp: 280 }, result: 'Tiếng kéo cắt sát sau lưng nhưng không chạm tới bạn.' },
+        { label: 'Dùng Kỳ Vật / Yên Trảm đả thương trực diện!', sub: 'Cần Kỳ Vật chiến đấu hoặc DS3+ | +950 KP, +1 VL Quỷ Dị', reqAny: { oddity: ['cleaver', 'baiguishi', 'crossbow', 'blackwuchang'], seqLv: 3 }, effect: { kp: 950, anomalyMat: 1, sanity: 4 }, result: 'Linh tính bùng nổ xé rách tà áo trắng! 【Đả thương Quỷ Dị: +950 KP!】' },
+        { label: '[Hệ Thống] Mua phương án đối phó (300 KP)', sub: 'Chi 300 KP → Lãi +350 KP, +1 VL Quỷ Dị', req: { kp: 300 }, effect: { kp: 350, anomalyMat: 1, sanity: 5 }, result: 'Ném gương vỡ sang vệ đường, ả mắc kẹt ngắm hình phản chiếu méo mó!' },
+        { label: 'Bắn nỏ thường vào ả', sub: '-2 Nỏ Tiễn, -16 HP, -12 Tinh Thần, +200 KP', effect: { bolts: -2, hp: -16, sanity: -12, kp: 200 }, result: 'Mũi tên xuyên qua không khí! Bạn bị quẹt lạnh.' }
       ]
     },
     {
@@ -1197,28 +1533,11 @@
       title: 'Cái Bóng Dưới Cột Đèn Đường',
       cn: '路灯下的影子',
       ruleHint: 'Điều cấm số 2: KHÔNG BAO GIỜ chào hỏi cái bóng dưới đèn đường!',
-      text: 'Cột đèn đường bỏ hoang bỗng bật sáng vàng vọt. Một cái bóng dài bất thường vẫy tay chào bạn.',
+      text: 'Cột đèn đường bỏ hoang bỗng bật sáng vàng vọt. Một cái bóng dài bất thường vẫy tay chào bạn thân thiết.',
       choices: [
-        {
-          label: 'Cúi đầu làm ngơ, tăng tốc lướt qua',
-          sub: '-6 Tinh Thần, +240 KP',
-          effect: { sanity: -6, kp: 240 },
-          result: 'Bóng đen đứng yên bất lực khi bạn giữ vững khoảng cách.'
-        },
-        {
-          label: 'Dùng Yên Ẩn (2 Thuốc Lá) xóa dấu vết sinh khí',
-          sub: 'Cần Chuỗi 1+ & 2 Thuốc Lá | +540 KP, +10 Tinh Thần',
-          req: { seqLv: 1, cigarettes: 2 },
-          effect: { cigarettes: -2, kp: 540, sanity: 10 },
-          result: 'Làn khói che mờ hoàn toàn khiến cái bóng mất mục tiêu.'
-        },
-        {
-          label: 'Bật đèn pha / Đèn Lồng Tị Vụ phản chiếu',
-          sub: 'Cần Điện >= 12 hoặc Đèn Lồng | +420 KP, -5 Điện',
-          reqAny: { power: 12, oddity: ['lantern'] },
-          effect: { power: -5, kp: 420, sanity: 6 },
-          result: 'Luồng sáng mạnh phá tan vùng bóng tối dị thường!'
-        }
+        { label: 'Cúi đầu làm ngơ, tăng tốc lướt qua', sub: '-6 Tinh Thần, +240 KP', effect: { sanity: -6, kp: 240 }, result: 'Bóng đen đứng yên bất lực.' },
+        { label: 'Dùng Yên Ẩn (2 Thuốc Lá) xóa sinh khí', sub: 'Cần DS1+ & 2 Thuốc Lá | +540 KP, +10 Tinh Thần', req: { seqLv: 1, cigarettes: 2 }, effect: { cigarettes: -2, kp: 540, sanity: 10 }, result: 'Làn khói che mờ hoàn toàn!' },
+        { label: 'Bật đèn pha / Đèn Lồng Tị Vụ phản chiếu', sub: 'Cần Điện >= 12 hoặc Đèn Lồng | +420 KP, -5 Điện', reqAny: { power: 12, oddity: ['lantern'] }, effect: { power: -5, kp: 420, sanity: 6 }, result: 'Ánh sáng mạnh phá tan vùng bóng tối!' }
       ]
     },
     {
@@ -1231,25 +1550,10 @@
       ruleHint: 'Điều cấm số 3: Đừng tin người thân đã chết đột nhiên sống lại!',
       text: 'Từ màn sương đen bên trái vang lên giọng nói quen thuộc: “Mở cửa xe đi... lạnh quá...”',
       choices: [
-        {
-          label: 'Bịt tai bằng chăn dày, nhìn thẳng về trước',
-          sub: '-8 Tinh Thần, +260 KP',
-          effect: { sanity: -8, kp: 260 },
-          result: 'Tiếng khóc biến thành tiếng cười ghê rợn rồi tan biến.'
-        },
-        {
-          label: 'Châm 1 điếu thuốc trấn tĩnh tinh thần',
-          sub: 'Chi 1 Thuốc Lá | +12 Tinh Thần, +320 KP',
-          req: { cigarettes: 1 },
-          effect: { cigarettes: -1, sanity: 12, kp: 320 },
-          result: 'Khói thuốc cay nồng đánh thức lý trí, ảo giác vỡ tan.'
-        },
-        {
-          label: 'Dừng xe kiểm tra',
-          sub: 'NGUY HIỂM! -20 Sinh Lực, -16 Tinh Thần, +12 Tụt Lại',
-          effect: { hp: -20, sanity: -16, gap: 12, kp: 150 },
-          result: 'Bàn tay xám ngoét vươn ra bóp cổ bạn!'
-        }
+        { label: 'Bịt tai bằng chăn dày, nhìn thẳng về trước', sub: '-8 Tinh Thần, +260 KP', effect: { sanity: -8, kp: 260 }, result: 'Tiếng khóc biến thành tiếng cười ghê rợn rồi tan biến.' },
+        { label: 'Châm 1 điếu thuốc trấn tĩnh', sub: '-1 Thuốc Lá | +12 Tinh Thần, +320 KP', req: { cigarettes: 1 }, effect: { cigarettes: -1, sanity: 12, kp: 320 }, result: 'Khói thuốc cay nồng đánh thức lý trí!' },
+        { label: '[#02929 Kẹp Tóc Bướm] Cánh bướm chặn đứng lời nguyền!', sub: 'Cần #02929 | +15 Tinh Thần, +780 KP, +1 VL Quỷ Dị', req: { oddity: 'butterfly' }, effect: { sanity: 15, kp: 780, anomalyMat: 1 }, result: 'Cánh bướm xanh rung nhẹ, tiếng giả giọng người chết vỡ vụn!' },
+        { label: 'Dừng xe kiểm tra', sub: 'NGUY HIỂM! -20 HP, -16 Tinh Thần, +12 Tụt Lại', effect: { hp: -20, sanity: -16, gap: 12, kp: 150 }, result: 'Bàn tay xám ngoét vươn ra bóp cổ bạn!' }
       ]
     },
     {
@@ -1260,27 +1564,13 @@
       title: 'Huyết Nguyệt Ngưng Thị',
       cn: '红月凝视',
       ruleHint: 'Điều cấm số 1: KHÔNG nhìn thẳng Huyết Nguyệt quá 3 giây!',
-      text: 'Mặt trăng đỏ rực như con mắt khổng lồ đổ xuống đường, thôi thúc bạn ngẩng đầu nhìn thẳng...',
+      text: 'Mặt trăng đỏ rực như con mắt khổng lồ đổ xuống đường, thôi thúc bạn ngẩng đầu...',
       choices: [
-        {
-          label: 'Kéo sụp chăn che kín đầu',
-          sub: '-5 Tinh Thần, +220 KP',
-          effect: { sanity: -5, kp: 220 },
-          result: 'Bạn vẫn giữ trọn sự tỉnh táo.'
-        },
-        {
-          label: 'Dùng Kính Râm #15988 hoặc Thuốc Lá hóa giải',
-          sub: 'Chi 1 Thuốc Lá | +10 Tinh Thần, +380 KP',
-          req: { cigarettes: 1 },
-          effect: { cigarettes: -1, sanity: 10, kp: 380 },
-          result: 'Khói thuốc và kính râm lọc sạch ánh đỏ thôi miên!'
-        },
-        {
-          label: 'Nhìn trộm tìm quy luật',
-          sub: '-16 Tinh Thần, +520 KP, +1 VL Quỷ Dị',
-          effect: { sanity: -16, kp: 520, anomalyMat: 1 },
-          result: 'Ghi nhớ được dao động linh tính của Huyết Nguyệt!'
-        }
+        { label: 'Kéo sụp chăn che kín đầu', sub: '-5 Tinh Thần, +220 KP', effect: { sanity: -5, kp: 220 }, result: 'Bạn giữ trọn sự tỉnh táo.' },
+        { label: 'Dùng Thuốc Lá hóa giải', sub: '-1 Thuốc Lá | +10 Tinh Thần, +380 KP', req: { cigarettes: 1 }, effect: { cigarettes: -1, sanity: 10, kp: 380 }, result: 'Khói thuốc lọc sạch ánh đỏ thôi miên!' },
+        { label: '[#15988 Kính Râm] Đánh bóng mắt kính cười khẩy nhìn trăng!', sub: 'Cần #15988 | +14 Tinh Thần, +620 KP', req: { oddity: 'sunglasses' }, effect: { sanity: 14, kp: 620 }, result: 'Kính râm ưa sạch sẽ tự hất văng luôn cả ô nhiễm ánh đỏ!' },
+        { label: '[Nhánh Huyết Nguyệt] Hấp thu thẳng thần lực mặt trăng đỏ!', sub: 'Cần nhánh Huyết Nguyệt | +1.200 KP, +15 Tinh Thần, +1 VL Quỷ Dị', req: { branch: 'bloodmoon' }, effect: { kp: 1200, sanity: 15, anomalyMat: 1 }, result: 'Huyết Nguyệt chiếu xuống người ngươi… mà chẳng dám làm hại!' },
+        { label: 'Nhìn trộm tìm quy luật', sub: '-16 Tinh Thần, +520 KP, +1 VL Quỷ Dị', effect: { sanity: -16, kp: 520, anomalyMat: 1 }, result: 'Ghi nhớ được dao động linh tính của Huyết Nguyệt!' }
       ]
     },
     {
@@ -1289,29 +1579,12 @@
       minKm: 280,
       title: 'Thi Khôi Chặn Đường',
       cn: '尸傀拦截',
-      ruleHint: 'Thi Khôi yếu hơn Quỷ Dị thuần túy — xe nâng cấp hoặc hỏa lực đánh tan chúng!',
+      ruleHint: 'Xe nâng cấp hoặc hỏa lực đánh tan chúng dễ dàng!',
       text: 'Ba con Thi Khôi mặt xám vác cuốc sắt chắn ngang quốc lộ.',
       choices: [
-        {
-          label: 'Đạp hết ga húc văng chúng!',
-          sub: 'Cần Xe >= Cấp 2 | +700 KP, -5 Điện',
-          req: { vehicleTier: 2 },
-          effect: { kp: 700, power: -5, hp: -4 },
-          result: 'Khung xe bọc thép hất tung đám Thi Khôi!'
-        },
-        {
-          label: 'Chiến đấu bằng Vũ Khí / Kỳ Vật!',
-          sub: '-2 Nỏ Tiễn | +850 KP, +1 VL Quỷ Dị',
-          req: { bolts: 2 },
-          effect: { bolts: -2, hp: -8, kp: 850, anomalyMat: 1 },
-          result: 'Hạ gục cả ba con Thi Khôi và thu hồi lõi âm khí!'
-        },
-        {
-          label: 'Lách sang lề đường chạy thoát',
-          sub: '+8 Tụt Lại, -10 Thể Lực, +160 KP',
-          effect: { gap: 8, stamina: -10, kp: 160 },
-          result: 'Thoát thân an toàn.'
-        }
+        { label: 'Đạp hết ga húc văng chúng!', sub: 'Cần Xe >= Cấp 2 | +700 KP, -5 Điện', req: { vehicleTier: 2 }, effect: { kp: 700, power: -5, hp: -4 }, result: 'Hất tung đám Thi Khôi lên tận ngọn cây!' },
+        { label: 'Chiến đấu bằng Vũ Khí / Kỳ Vật!', sub: '-2 Nỏ Tiễn | +850 KP, +1 VL Quỷ Dị', req: { bolts: 2 }, effect: { bolts: -2, hp: -8, kp: 850, anomalyMat: 1 }, result: 'Thu hồi một lõi âm khí ngon lành!' },
+        { label: 'Lách sang lề đường chạy thoát', sub: '+8 Tụt Lại, -10 Thể Lực, +160 KP', effect: { gap: 8, stamina: -10, kp: 160 }, result: 'Thoát thân an toàn.' }
       ]
     },
     {
@@ -1321,29 +1594,12 @@
       nightOnly: true,
       title: 'Quỷ Mở Cửa',
       cn: '开门诡',
-      ruleHint: 'Đừng để bất kỳ cánh cửa nào trên xe mở toang khi nghe tiếng gõ!',
-      text: '“Cộc, cộc, cộc...” Một bàn tay lạnh ngắt lần lượt thử vặn cả 5 cánh cửa của chiếc xe giữa đêm khuya.',
+      ruleHint: 'Đừng để cánh cửa nào mở toang khi nghe tiếng gõ!',
+      text: '“Cộc, cộc, cộc...” Bàn tay lạnh ngắt lần lượt thử vặn cả 5 cánh cửa của xe giữa đêm khuya.',
       choices: [
-        {
-          label: 'Khóa chặt bên trong & để Xúc Tu Quái Vật giữ chốt!',
-          sub: 'Cần Xe >= Cấp 3 | +1.100 KP, +1 VL Quỷ Dị',
-          req: { vehicleTier: 3 },
-          effect: { kp: 1100, anomalyMat: 1, sanity: 5 },
-          result: 'Quái Vật Bán Tải gầm lên nuốt luôn cánh tay quỷ dị ngoài cửa!'
-        },
-        {
-          label: 'Dùng Kỳ Vật chém thẳng ra ngoài!',
-          sub: 'Cần Sài Đao/Bách Quỷ Thực/Hỏa Khí | +1.400 KP, +1 VL Quỷ Dị',
-          reqAny: { oddity: ['cleaver', 'baiguishi', 'crossbow'] },
-          effect: { kp: 1400, anomalyMat: 1 },
-          result: 'Tiếng hét thảm thiết vang lên khi lưỡi đao chặt đứt bàn tay mở cửa!'
-        },
-        {
-          label: 'Tăng tốc rũ bỏ bóng tối',
-          sub: '-12 Tinh Thần, -8 Điện, +450 KP',
-          effect: { sanity: -12, power: -8, kp: 450 },
-          result: 'Thoát được màn gõ cửa kinh hoàng!'
-        }
+        { label: 'Để Xúc Tu Quái Vật Bán Tải giữ chốt!', sub: 'Cần Xe >= Cấp 3 | +1.100 KP, +1 VL Quỷ Dị', req: { vehicleTier: 3 }, effect: { kp: 1100, anomalyMat: 1, sanity: 5 }, result: 'Con xe gầm lên nuốt luôn cánh tay quỷ dị ngoài cửa!' },
+        { label: 'Dùng Kỳ Vật chém thẳng ra ngoài!', sub: 'Cần Sài Đao/Bách Quỷ Thực/Hỏa Khí | +1.400 KP, +1 VL', reqAny: { oddity: ['cleaver', 'baiguishi', 'crossbow'] }, effect: { kp: 1400, anomalyMat: 1 }, result: 'Chặt đứt bàn tay mở cửa!' },
+        { label: 'Tăng tốc rũ bỏ bóng tối', sub: '-12 Tinh Thần, -8 Điện, +450 KP', effect: { sanity: -12, power: -8, kp: 450 }, result: 'Thoát màn gõ cửa kinh hoàng!' }
       ]
     },
     {
@@ -1352,29 +1608,12 @@
       minKm: 120,
       title: 'Tiếng Hát Giấy Khóc Đồng',
       cn: '纸哭童再来',
-      ruleHint: 'Ném đồ ngọt hoặc dùng ánh nắng / Kỳ Vật!',
-      text: '“Nguyệt nương nương, chiếu quan sàng...” Một hình nhân giấy mỏng dính chặt bên thành xe.',
+      ruleHint: 'Ném đồ ngọt hoặc dùng Kỳ Vật!',
+      text: '“Nguyệt nương nương, chiếu quan sàng...” Hình nhân giấy mỏng dính chặt bên thành xe.',
       choices: [
-        {
-          label: 'Ném 4 Lương Thực (đồ ngọt) đánh lạc hướng',
-          sub: '-4 Lương Thực | +400 KP, an toàn',
-          req: { food: 4 },
-          effect: { food: -4, kp: 400, sanity: 4 },
-          result: '“Hi hi... có kẹo ăn rồi...” Con quỷ buông xe!'
-        },
-        {
-          label: 'Dùng Kỳ Vật / Yên Trảm xé nát hình nhân!',
-          sub: 'Cần Kỳ Vật hoặc Chuỗi 3+ | +950 KP, +1 VL Quỷ Dị',
-          reqAny: { oddity: ['cleaver', 'baiguishi', 'crossbow'], seqLv: 3 },
-          effect: { kp: 950, anomalyMat: 1, sanity: 6 },
-          result: 'Hình nhân giấy bốc cháy giữa làn khói đỏ thẫm!'
-        },
-        {
-          label: 'Đẩy tay gạt khỏi xe',
-          sub: '-12 Sinh Lực, -10 Tinh Thần, +200 KP',
-          effect: { hp: -12, sanity: -10, kp: 200 },
-          result: 'Cạnh giấy rạch nhẹ cánh tay bạn trước khi bị gió thổi bay.'
-        }
+        { label: 'Ném 4 Lương Thực đánh lạc hướng', sub: '-4 Lương Thực | +400 KP', req: { food: 4 }, effect: { food: -4, kp: 400, sanity: 4 }, result: '“Hi hi... có kẹo ăn rồi...” Con quỷ buông xe!' },
+        { label: 'Dùng Kỳ Vật / Yên Trảm xé nát hình nhân!', sub: 'Cần Kỳ Vật hoặc DS3+ | +950 KP, +1 VL Quỷ Dị', reqAny: { oddity: ['cleaver', 'baiguishi', 'crossbow'], seqLv: 3 }, effect: { kp: 950, anomalyMat: 1, sanity: 6 }, result: 'Bốc cháy giữa làn khói đỏ thẫm!' },
+        { label: 'Đẩy tay gạt khỏi xe', sub: '-12 HP, -10 Tinh Thần, +200 KP', effect: { hp: -12, sanity: -10, kp: 200 }, result: 'Cạnh giấy rạch nhẹ cánh tay bạn.' }
       ]
     },
     {
@@ -1383,23 +1622,12 @@
       minKm: 900,
       title: 'Bù Nhìn Hát Ca',
       cn: '唱歌的稻草人',
-      ruleHint: 'Phá nhịp điệu bài hát bằng khói, hỏa khí hoặc tốc độ cao.',
+      ruleHint: 'Phá nhịp điệu bài hát bằng khói hoặc Kỳ Vật.',
       text: 'Con bù nhìn rơm lắc lư giữa đường hát đi hát lại một điệu đồng dao quái đản.',
       choices: [
-        {
-          label: 'Dùng Kỳ Vật tấn công trực diện!',
-          sub: 'Cần Sài Đao/Bách Quỷ Thực/Hỏa Khí | +1.600 KP, +2 VL Quỷ Dị',
-          reqAny: { oddity: ['cleaver', 'baiguishi', 'crossbow'] },
-          effect: { kp: 1600, anomalyMat: 2, sanity: 6 },
-          result: 'Khúc hát đứt gãy chói tai, rớt lại 2 mảnh vật liệu cực hiếm!'
-        },
-        {
-          label: 'Thả khói 3 Thuốc Lá cắt đứt sóng âm',
-          sub: '-3 Thuốc Lá | +850 KP, +12 Tinh Thần',
-          req: { cigarettes: 3 },
-          effect: { cigarettes: -3, kp: 850, sanity: 12 },
-          result: 'Lướt qua an toàn không chút xây xát!'
-        }
+        { label: 'Dùng Kỳ Vật tấn công trực diện!', sub: 'Cần Sài Đao/Bách Quỷ Thực/Hỏa Khí | +1.600 KP, +2 VL', reqAny: { oddity: ['cleaver', 'baiguishi', 'crossbow'] }, effect: { kp: 1600, anomalyMat: 2, sanity: 6 }, result: 'Khúc hát đứt gãy chói tai!' },
+        { label: '[#02929 Kẹp Tóc Bướm] Cắt đứt giai điệu thôi miên!', sub: 'Cần #02929 | +1.900 KP, +2 VL Quỷ Dị, +15 Tinh Thần', req: { oddity: 'butterfly' }, effect: { kp: 1900, anomalyMat: 2, sanity: 15 }, result: 'Tiếng hát tắt ngấm trước đôi cánh bướm xanh!' },
+        { label: 'Thả khói 3 Thuốc Lá cắt đứt sóng âm', sub: '-3 Thuốc Lá | +850 KP, +12 Tinh Thần', req: { cigarettes: 3 }, effect: { cigarettes: -3, kp: 850, sanity: 12 }, result: 'Lướt qua an toàn!' }
       ]
     },
     {
@@ -1408,22 +1636,11 @@
       minKm: 1300,
       title: 'Đàn Tiếu Diện Cương (#0317)',
       cn: '笑面僵 · 编号0317',
-      ruleHint: 'Đặc tính: Quỷ dị sống theo bầy đàn — đừng để bị bao vây!',
-      text: 'Hàng chục xác sống nhe răng cười toe toét tràn từ hai bên khe núi xuống như thủy triều!',
+      ruleHint: 'Sống theo bầy đàn — đừng để bị bao vây!',
+      text: 'Hàng chục xác sống nhe răng cười toe toét tràn xuống như thủy triều!',
       choices: [
-        {
-          label: 'Rút Bách Quỷ Thực / Hắc Vô Thường cày KP!',
-          sub: 'Cần Bách Quỷ Thực hoặc Hắc Vô Thường | +3.600 KP, +2 VL Quỷ Dị',
-          reqAny: { oddity: ['baiguishi', 'blackwuchang'] },
-          effect: { kp: 3600, anomalyMat: 2, sanity: 5 },
-          result: 'Lưỡi đao gầm vang nuốt chửng cả bầy Tiếu Diện Cương!'
-        },
-        {
-          label: 'Nhấn ga xuyên vòng vây',
-          sub: '-10 Điện, +1.200 KP, -8 Sinh Lực',
-          effect: { power: -10, kp: 1200, hp: -8 },
-          result: 'Phá vây thành công khỏi lũ quỷ cười!'
-        }
+        { label: 'Rút Bách Quỷ Thực / Hắc Vô Thường cày KP!', sub: 'Cần Bách Quỷ Thực hoặc Hắc Vô Thường | +3.600 KP, +2 VL', reqAny: { oddity: ['baiguishi', 'blackwuchang'] }, effect: { kp: 3600, anomalyMat: 2, sanity: 5 }, result: 'Nuốt chửng cả bầy Tiếu Diện Cương!' },
+        { label: 'Nhấn ga xuyên vòng vây', sub: '-10 Điện, +1.200 KP, -8 HP', effect: { power: -10, kp: 1200, hp: -8 }, result: 'Phá vây thành công!' }
       ]
     },
     {
@@ -1432,23 +1649,11 @@
       minKm: 2250,
       title: 'Trinh Sát Người Ếch',
       cn: '阴险青蛙人',
-      ruleHint: 'Người Ếch cực kỳ xảo quyệt, phải ra đòn dứt khoát bằng Hắc Vô Thường hoặc Chuỗi 5+!',
-      text: 'Một bóng Người Ếch da nhớp nháp bám lén dưới gầm xe bạn, lăm le đánh úp sau lưng!',
+      ruleHint: 'Người Ếch cực kỳ xảo quyệt, phải ra đòn dứt khoát!',
+      text: 'Một bóng Người Ếch da nhớp nháp bám lén dưới gầm xe bạn, lăm le đánh úp!',
       choices: [
-        {
-          label: 'Tung xiềng Hắc Vô Thường hoặc Chuỗi 5+ nghiền nát!',
-          sub: 'Cần #00001 Hắc Vô Thường hoặc Chuỗi 5+ | +5.500 KP, +3 VL Quỷ Dị',
-          reqAny: { oddity: ['blackwuchang'], seqLv: 5 },
-          effect: { kp: 5500, anomalyMat: 3, sanity: 8 },
-          result: 'Người Ếch còn chưa kịp há mồm đã bị khóa chặt nghiền thành tro bụi!'
-        },
-        {
-          label: 'Tăng tốc đột ngột & bắn Ngạ Quỷ Đạo / Hỏa Khí',
-          sub: '-3 Nỏ Tiễn | +2.800 KP, +1 VL Quỷ Dị, -10 HP',
-          req: { bolts: 3 },
-          effect: { bolts: -3, kp: 2800, anomalyMat: 1, hp: -10 },
-          result: 'Đuổi bay tên trinh sát nham hiểm!'
-        }
+        { label: 'Tung xiềng Hắc Vô Thường hoặc DS5+ nghiền nát!', sub: 'Cần #00001 hoặc DS5+ | +5.500 KP, +3 VL', reqAny: { oddity: ['blackwuchang'], seqLv: 5 }, effect: { kp: 5500, anomalyMat: 3, sanity: 8 }, result: 'Chưa kịp há mồm đã biến thành tro bụi!' },
+        { label: 'Tăng tốc bắn Hỏa Khí', sub: '-3 Nỏ Tiễn | +2.800 KP, +1 VL, -10 HP', req: { bolts: 3 }, effect: { bolts: -3, kp: 2800, anomalyMat: 1, hp: -10 }, result: 'Đuổi bay tên trinh sát nham hiểm!' }
       ]
     },
     {
@@ -1457,412 +1662,88 @@
       minKm: 2480,
       title: 'Quỷ Vệ Của Đông Chi Quỷ Thần',
       cn: '冬之诡神的诡卫',
-      ruleHint: 'Quỷ Vệ phát tán hơi lạnh làm chậm dòng chảy thời gian của người thường.',
-      text: 'Hơi sương trắng xóa đóng băng cả mặt kính xe! Một gã Quỷ Vệ khoác áo băng đen đứng sừng sững giữa quốc lộ.',
+      ruleHint: 'Hơi lạnh làm chậm dòng thời gian của người thường!',
+      text: 'Sương trắng đóng băng mặt kính xe! Một gã Quỷ Vệ khoác áo băng đen đứng sừng sững giữa đường.',
       choices: [
-        {
-          label: 'Chống trả bằng Phá Cục / Hắc Tâm / Bách Quỷ Thực!',
-          sub: 'Cần #00049 Hắc Tâm hoặc #00777 Bách Quỷ Thực hoặc Chuỗi 6 | +7.200 KP, +3 VL Quỷ Dị',
-          reqAny: { oddity: ['blackheart', 'baiguishi'], seqLv: 6 },
-          effect: { kp: 7200, anomalyMat: 3, hp: -8 },
-          result: 'Lưỡi đao chém tan hàn khí của Quỷ Thần! 【Hạ sát Quỷ Vệ: +7.200 KP!】'
-        },
-        {
-          label: 'Đốt 3 Thuốc Lá + Chấp Niệm rút lui an toàn',
-          sub: '-3 Thuốc Lá | +2.500 KP, -10 Tinh Thần',
-          req: { cigarettes: 3 },
-          effect: { cigarettes: -3, kp: 2500, sanity: -10 },
-          result: 'Thoát khỏi vùng đóng băng thời gian trong gang tấc!'
-        }
+        { label: 'Chống trả bằng Phá Cục / Hắc Tâm / Bách Quỷ Thực!', sub: 'Cần Hắc Tâm / Bách Quỷ Thực / DS6+ | +7.200 KP, +3 VL', reqAny: { oddity: ['blackheart', 'baiguishi'], seqLv: 6 }, effect: { kp: 7200, anomalyMat: 3, hp: -8 }, result: 'Chém tan hàn khí của Quỷ Thần!' },
+        { label: '[Nhánh Yên Sứ Thuần Khiết] Đốt tan băng giá bằng Phần Lô!', sub: 'Cần nhánh Yên Sứ Thuần Khiết | +9.000 KP, +4 VL Quỷ Dị', req: { branch: 'ash' }, effect: { kp: 9000, anomalyMat: 4, sanity: 10 }, result: 'Ngọn lửa tro tàn khắc chế hoàn toàn hàn khí Đông Chi Quỷ Thần!' },
+        { label: 'Đốt 3 Thuốc Lá rút lui an toàn', sub: '-3 Thuốc Lá | +2.500 KP, -10 Tinh Thần', req: { cigarettes: 3 }, effect: { cigarettes: -3, kp: 2500, sanity: -10 }, result: 'Thoát khỏi vùng đóng băng thời gian!' }
+      ]
+    },
+    // === 4 NEW AUTHOR-STYLE HIGH-TIER EVENTS (3000 - 4500 km) ===
+    {
+      id: 'anom_autumn_guard_pack',
+      category: 'anomaly',
+      minKm: 3000,
+      title: 'Đội Quỷ Vệ Thu Thần Tuần Đêm',
+      cn: '秋之诡卫',
+      ruleHint: 'Quỷ Vệ của Thu Chi Quỷ Thần di chuyển theo tốp — đánh nhanh gọn bằng Thần Vực hoặc DS7+!',
+      text: 'Tiếng lá khô rơi lạo xạo ngay giữa… hầm địa ngục. Ba bóng Quỷ Vệ cao bốn mét lừ lừ tiến lại, đôi mắt không có đồng tử khóa chặt nóc xe Trần Dã.',
+      choices: [
+        { label: 'Rút Bách Quỷ Thực / Mảnh Thần Cách chém thẳng!', sub: 'Cần #00002 / Bách Quỷ Thực / DS7+ | +14.000 KP, +4 VL', reqAny: { oddity: ['godshard', 'baiguishi'], seqLv: 7 }, effect: { kp: 14000, anomalyMat: 4, sanity: 8 }, result: 'Lưỡi đao xé tan tiếng lá khô! “Điểm Sát Lục nhảy nhanh quá… sắp sướng bằng trúng số rồi!”' },
+        { label: '[Nhánh Mê Vụ] Cô lập từng con giữa biển sương Phá Cục!', sub: 'Cần nhánh Mê Vụ | +18.000 KP, +5 VL Quỷ Dị', req: { branch: 'mist' }, effect: { kp: 18000, anomalyMat: 5, sanity: 15 }, result: 'Bọn Quỷ Vệ không thấy mặt nhau đã lần lượt nằm xuống!' },
+        { label: 'Thả khói giả chết lách qua bên hông', sub: '-4 Thuốc Lá | +5.500 KP, -6 Tinh Thần', req: { cigarettes: 4 }, effect: { cigarettes: -4, kp: 5500, sanity: -6 }, result: 'Một chiêu cũ nhưng vẫn cực kỳ hiệu quả!' }
+      ]
+    },
+    {
+      id: 'anom_time_crack',
+      category: 'anomaly',
+      minKm: 3200,
+      title: 'Khe Nứt Gia Tốc Thời Gian',
+      cn: '时间裂缝',
+      ruleHint: 'Thời gian vặn xoắn! Có #00002 Mảnh Thần Cách hoặc DS6+ sẽ lợi dụng ngược lại được!',
+      text: 'Đồng hồ trên bảng táp-lô quay ngược điên cuồng! Một giây bên ngoài bằng cả phút trong vùng dị thường — ngay cả râu Trần Dã cũng mọc dài thêm một phân.',
+      choices: [
+        { label: 'Dùng Mảnh Thần Cách / DS6+ đóng băng lại khe nứt!', sub: 'Cần #00002 hoặc DS6+ | +16.000 KP, +4 VL, +20 Tinh Thần', reqAny: { oddity: ['godshard'], seqLv: 6 }, effect: { kp: 16000, anomalyMat: 4, sanity: 20 }, result: 'Kẻ khác sợ thời gian nuốt chửng, còn ngươi lại… vớt được một đống tài nguyên từ tương lai!' },
+        { label: 'Đạp hết ga xuyên qua luôn!', sub: '-14 Điện, -10 HP, +6.000 KP', effect: { power: -14, hp: -10, kp: 6000 }, result: 'Mặt trắng bệch nhưng xe vẫn nguyên vẹn!' }
+      ]
+    },
+    {
+      id: 'convoy_jiangrou_duel',
+      category: 'convoy',
+      minKm: 3100,
+      title: 'Giang Đại Ma Đầu Đòi Đánh Tay Đôi',
+      cn: '江大魔头的执念',
+      ruleHint: 'Đừng dại từ chối thô lỗ — bà cô này đánh thật đấy~~~',
+      text: 'Giang Nhu chống hai thanh Diệt Sinh Đao xuống mặt đường, mắt lưu ly cầu vồng sáng quắc:\n\n“Trần Dã, ra đây đánh một trận! Lần trước cậu cướp mất con mồi ngon của tôi đấy!”\n\nLão Phạm lặng lẽ lùi lại 50 mét.',
+      choices: [
+        { label: 'Mặt dày ném ra 5 điếu thuốc & nhường bà ta 1 con Quỷ Vệ to!', sub: '-5 Thuốc Lá | +25 Giang Nhu, +15.000 KP, +2 VL Quỷ Dị', req: { cigarettes: 5 }, effect: { cigarettes: -5, npc: { jiangrou: 25 }, kp: 15000, anomalyMat: 2 }, result: 'Bà cô điên hài lòng nhếch mép: “Biết điều đấy!” — Đổi lại mạng sống yên ổn cả chặng!' },
+        { label: 'Chơi thật! Đấu một chiêu thử thực lực!', sub: '-15 HP | +22.000 KP, +3 VL Quỷ Dị, +20 Giang Nhu', effect: { hp: -15, kp: 22000, anomalyMat: 3, npc: { jiangrou: 20 } }, result: 'Tiếng kim loại nổ vang trời! Cả hai cười lớn giữa bụi mù — quá sướng!' }
+      ]
+    },
+    {
+      id: 'anom_silent_elder_ambush',
+      category: 'anomaly',
+      minKm: 3550,
+      title: 'Trưởng Lão Nghị Hội Trầm Mặc Đòi Nợ',
+      cn: '沉默议会追债',
+      ruleHint: 'Gặp lại đám lão già lòe loẹt đòi lãi cắt cổ — cứ đánh trước tính sau!',
+      text: 'Một tên trưởng lão mặc áo hoa sặc sỡ bật ra từ Trùng Động, phe phẩy tờ khế ước: “Khách quý nợ bọn ta một mạng người…”',
+      choices: [
+        { label: 'Phóng Quái Vật Bán Tải / Bách Quỷ Thực đè bẹp tại chỗ!', sub: 'Cần Xe Cấp 5 / Bách Quỷ Thực / DS7+ | +26.000 KP, +5 VL Quỷ Dị', reqAny: { oddity: ['baiguishi', 'godshard'], seqLv: 7 }, effect: { kp: 26000, anomalyMat: 5, ruthlessness: 12 }, result: 'Tờ khế ước cháy thành tro! “Khế ước? Tao chính là người viết lại quy tắc đây!”' },
+        { label: 'Trả 6 Thuốc Lá cho xong chuyện', sub: '-6 Thuốc Lá | +8.000 KP', req: { cigarettes: 6 }, effect: { cigarettes: -6, kp: 8000 }, result: 'Giữ thể lực cho trận đánh Quỷ Thần!' }
       ]
     },
 
     // --- SCAVENGING EVENTS ---
-    {
-      id: 'scav_tobacco_shop',
-      category: 'scavenge',
-      minKm: 0,
-      title: 'Tiệm Thuốc Lá & Tạp Hóa Ven Đường',
-      cn: '烟酒副食店',
-      ruleHint: 'Thuốc lá là tiền tệ quý nhất tận thế và nhiên liệu của Yên Chi Sứ Đồ.',
-      text: 'Ánh nắng chiếu rọi ngay quầy kính đầy ắp bao thuốc lá và gói mì ăn liền. Phía sau tiệm tối đen như mực.',
-      choices: [
-        {
-          label: 'Vơ vét nhanh vùng có nắng rồi rút ngay!',
-          sub: '+4 Thuốc Lá, +14 Lương Thực, +8 Nước Sạch',
-          effect: { cigarettes: 4, food: 14, water: 8, stamina: -6 },
-          result: 'Nhét đầy ba lô trước khi ánh nắng rút đi!'
-        },
-        {
-          label: 'Mò vào kho tối lấy thêm hàng',
-          sub: '+8 Thuốc Lá, +22 Lương Thực, +1 Thuốc Men | -10 HP, -8 Tinh Thần',
-          effect: { cigarettes: 8, food: 22, meds: 1, hp: -10, sanity: -8, kp: 200 },
-          result: 'Vồ được cả cây thuốc lá nguyên seal và hộp thuốc y tế!'
-        }
-      ]
-    },
-    {
-      id: 'scav_scrapyard',
-      category: 'scavenge',
-      minKm: 50,
-      title: 'Bãi Xe Phế Liệu Bên Quốc Lộ',
-      cn: '废弃修车场',
-      text: 'Hàng chục chiếc ô tô hết xăng và xe máy rỉ sét nằm ngổn ngang giữa nắng trưa.',
-      choices: [
-        {
-          label: 'Tháo dỡ cẩn thận lấy Linh Kiện & Điện',
-          sub: '+2 Linh Kiện Xe, +22 Điện, -10 Thể Lực',
-          effect: { parts: 2, power: 22, stamina: -10 },
-          result: 'Thu được hai cụm phụ tùng ngon lành và bình ắc-quy đầy điện!'
-        },
-        {
-          label: 'Lùng nhanh đỡ tốn sức',
-          sub: '+1 Linh Kiện Xe, +10 Điện, +5 Nỏ Tiễn',
-          effect: { parts: 1, power: 10, bolts: 5, stamina: -4 },
-          result: 'Nhanh gọn, an toàn.'
-        }
-      ]
-    },
-    {
-      id: 'scav_pharmacy',
-      category: 'scavenge',
-      minKm: 100,
-      title: 'Nhà Thuốc Đổ Nát',
-      cn: '破败药房',
-      text: 'Biển chữ thập đỏ lủng lẳng trước gió, tầng dưới còn nguyên vài hộp kháng sinh.',
-      choices: [
-        {
-          label: 'Sưu tầm Thuốc Men & Nước Cất',
-          sub: '+2 Thuốc Men, +10 Nước Sạch, +8 HP',
-          effect: { meds: 2, water: 10, hp: 8, stamina: -6 },
-          result: 'Thuốc kháng sinh và nước cất sạch cứu mạng!'
-        },
-        {
-          label: 'Lục tủ lạnh y tế kiếm dung dịch dị thường',
-          sub: '+1 Thuốc Men, +1 VL Quỷ Dị, -8 Tinh Thần',
-          effect: { meds: 1, anomalyMat: 1, sanity: -8 },
-          result: 'Một ống hóa chất phát sáng mờ — cực hợp để rèn Kỳ Vật!'
-        }
-      ]
-    },
-    {
-      id: 'scav_gas_station',
-      category: 'scavenge',
-      minKm: 180,
-      title: 'Trạm Dịch Vụ & Cửa Hàng Tiện Lợi',
-      cn: '高速服务区',
-      text: 'Trạm dừng vắng lặng với mái che rộng lớn.',
-      choices: [
-        {
-          label: 'Hốt trọn dãy nước khoáng & pin sạc',
-          sub: '+16 Nước Sạch, +14 Lương Thực, +28 Điện',
-          effect: { water: 16, food: 14, power: 28, stamina: -8 },
-          result: 'Khoang xe nặng trĩu chiến lợi phẩm!'
-        },
-        {
-          label: 'Kiểm tra buồng sửa xe tìm công cụ quý',
-          sub: '+2 Linh Kiện, +3 Thuốc Lá, +6 Nỏ Tiễn',
-          effect: { parts: 2, cigarettes: 3, bolts: 6, stamina: -8 },
-          result: 'Nhặt được hai bộ phụ tùng chuẩn và vài gói thuốc lá.'
-        }
-      ]
-    },
-    {
-      id: 'scav_supermarket',
-      category: 'scavenge',
-      minKm: 140,
-      title: 'Siêu Thị Ngập Bóng Tối',
-      cn: '大型商超',
-      text: 'Thiết Sư gầm lên xông vào cửa siêu thị tối om đầy hàng hóa.',
-      choices: [
-        {
-          label: 'Theo sát Thiết Sư đánh nhanh rút gọn',
-          sub: '+24 Lương Thực, +18 Nước, +4 Thuốc Lá, +1 LK | -10 HP, +10 Thiết Sư',
-          effect: { food: 24, water: 18, cigarettes: 4, parts: 1, hp: -10, npc: { tieshi: 10 }, kp: 260 },
-          result: 'Thiết Sư cười ha hả: “Thằng nhóc khá lắm!”'
-        },
-        {
-          label: 'Chỉ lấy hàng quanh cửa kính sáng',
-          sub: '+10 Lương Thực, +10 Nước Sạch',
-          effect: { food: 10, water: 10 },
-          result: 'Thận trọng là trên hết.'
-        }
-      ]
-    },
-    {
-      id: 'scav_military_crate',
-      category: 'scavenge',
-      minKm: 350,
-      title: 'Thùng Tiếp Tế Quân Sự Rơi Vãi',
-      cn: '遗落物资箱',
-      text: 'Chiếc xe bọc thép lật nhào dưới mương, rơi ra hòm sắt khóa hờ.',
-      choices: [
-        {
-          label: 'Cạy khóa lấy vũ khí & đạn dược',
-          sub: '+12 Nỏ Tiễn, +2 Linh Kiện, +2 Thuốc Men, +240 KP',
-          effect: { bolts: 12, parts: 2, meds: 2, kp: 240, stamina: -6 },
-          result: 'Toàn đồ tốt còn nguyên bao bì!'
-        },
-        {
-          label: 'Tìm lõi năng lượng & tài liệu Siêu Phàm',
-          sub: '+35 Điện, +1 VL Quỷ Dị, +420 KP',
-          effect: { power: 35, anomalyMat: 1, kp: 420, stamina: -6 },
-          result: 'Lõi pin quân dụng và ghi chép quý về Kỳ Vật!'
-        }
-      ]
-    },
-    {
-      id: 'scav_abnormal_cache',
-      category: 'scavenge',
-      minKm: 1100,
-      title: 'Mảnh Vỡ Kho Dị Thường',
-      cn: '异常项目碎片',
-      ruleHint: 'Cơ hội nhặt miễn phí các Kỳ Vật phụ trợ hiếm như Kính Râm #15988 hoặc Kẹp Tóc Bướm #02929!',
-      text: 'Một chiếc xe nghiên cứu bị bỏ lại chứa đầy hộp bảo quản dán nhãn “Dị Thường”.',
-      choices: [
-        {
-          label: 'Lấy #15988 Kính Râm Chống Gió Ưa Sạch Sẽ + Vật Liệu',
-          sub: 'Nhận #15988 Kính Râm, +2 VL Quỷ Dị, +600 KP',
-          effect: { grantOddity: 'sunglasses', anomalyMat: 2, kp: 600 },
-          result: 'Kính râm tự động đánh bật mọi hạt bụi bẩn và lọc ánh đỏ Huyết Nguyệt!'
-        },
-        {
-          label: 'Lấy #02929 Kẹp Tóc Bướm Người Chết',
-          sub: 'Nhận #02929 Kẹp Tóc Bướm, +1 VL Quỷ Dị, +12 Tinh Thần',
-          effect: { grantOddity: 'butterfly', anomalyMat: 1, sanity: 12 },
-          result: 'Cánh bướm xanh khẽ rung, bảo hộ tâm trí bạn giữa màn đêm!'
-        },
-        {
-          label: 'Vơ vét sạch Vật Liệu Quỷ Dị & Linh Kiện',
-          sub: '+3 VL Quỷ Dị, +3 Linh Kiện, +1.100 KP',
-          effect: { anomalyMat: 3, parts: 3, kp: 1100 },
-          result: 'Một chuyến thu hoạch cực phẩm!'
-        }
-      ]
-    },
+    { id: 'scav_tobacco_shop', category: 'scavenge', minKm: 0, title: 'Tiệm Thuốc Lá & Tạp Hóa Ven Đường', cn: '烟酒副食店', ruleHint: 'Thuốc lá là tiền tệ cứng và nhiên liệu của Yên Chi Sứ Đồ.', text: 'Ánh nắng chiếu rọi quầy kính đầy ắp bao thuốc lá và gói mì. Phía sau tiệm tối đen như mực.', choices: [{ label: 'Vơ vét nhanh vùng có nắng rồi rút ngay!', sub: '+4 Thuốc Lá, +14 Lương Thực, +8 Nước', effect: { cigarettes: 4, food: 14, water: 8, stamina: -6 }, result: 'Nhét đầy ba lô trước khi ánh nắng rút đi!' }, { label: 'Mò vào kho tối lấy thêm hàng', sub: '+8 Thuốc Lá, +22 Lương Thực, +1 Thuốc | -10 HP, -8 Tinh Thần', effect: { cigarettes: 8, food: 22, meds: 1, hp: -10, sanity: -8, kp: 200 }, result: 'Vồ được cả cây thuốc lá nguyên seal!' }] },
+    { id: 'scav_scrapyard', category: 'scavenge', minKm: 50, title: 'Bãi Xe Phế Liệu Bên Quốc Lộ', cn: '废弃修车场', text: 'Hàng chục ô tô hết xăng nằm ngổn ngang giữa nắng trưa.', choices: [{ label: 'Tháo dỡ lấy Linh Kiện & Điện', sub: '+2 LK, +22 Điện, -10 Thể Lực', effect: { parts: 2, power: 22, stamina: -10 }, result: 'Thu được hai cụm phụ tùng ngon lành!' }, { label: 'Lùng nhanh đỡ tốn sức', sub: '+1 LK, +10 Điện, +5 Nỏ Tiễn', effect: { parts: 1, power: 10, bolts: 5, stamina: -4 }, result: 'Nhanh gọn, an toàn.' }] },
+    { id: 'scav_pharmacy', category: 'scavenge', minKm: 100, title: 'Nhà Thuốc Đổ Nát', cn: '破败药房', text: 'Biển chữ thập đỏ lủng lẳng trước gió, tầng dưới còn nguyên vài hộp kháng sinh.', choices: [{ label: 'Sưu tầm Thuốc Men & Nước Cất', sub: '+2 Thuốc, +10 Nước, +8 HP', effect: { meds: 2, water: 10, hp: 8, stamina: -6 }, result: 'Thuốc kháng sinh cứu mạng!' }, { label: 'Lục tủ lạnh kiếm dung dịch dị thường', sub: '+1 Thuốc, +1 VL Quỷ Dị, -8 Tinh Thần', effect: { meds: 1, anomalyMat: 1, sanity: -8 }, result: 'Cực hợp để rèn Kỳ Vật!' }] },
+    { id: 'scav_gas_station', category: 'scavenge', minKm: 180, title: 'Trạm Dịch Vụ & Cửa Hàng Tiện Lợi', cn: '高速服务区', text: 'Trạm dừng vắng lặng với mái che rộng lớn.', choices: [{ label: 'Hốt trọn nước khoáng & pin sạc', sub: '+16 Nước, +14 Lương Thực, +28 Điện', effect: { water: 16, food: 14, power: 28, stamina: -8 }, result: 'Khoang xe nặng trĩu chiến lợi phẩm!' }, { label: 'Kiểm tra buồng sửa xe tìm công cụ quý', sub: '+2 LK, +3 Thuốc Lá, +6 Nỏ Tiễn', effect: { parts: 2, cigarettes: 3, bolts: 6, stamina: -8 }, result: 'Hai bộ phụ tùng chuẩn!' }] },
+    { id: 'scav_supermarket', category: 'scavenge', minKm: 140, title: 'Siêu Thị Ngập Bóng Tối', cn: '大型商超', text: 'Thiết Sư gầm lên xông vào cửa siêu thị tối om đầy hàng hóa.', choices: [{ label: 'Theo sát Thiết Sư đánh nhanh rút gọn', sub: '+24 Lương Thực, +18 Nước, +4 Thuốc, +1 LK | -10 HP, +10 Thiết Sư', effect: { food: 24, water: 18, cigarettes: 4, parts: 1, hp: -10, npc: { tieshi: 10 }, kp: 260 }, result: 'Thiết Sư cười ha hả: “Thằng nhóc khá lắm!”' }, { label: 'Chỉ lấy hàng quanh cửa kính sáng', sub: '+10 Lương Thực, +10 Nước', effect: { food: 10, water: 10 }, result: 'Thận trọng là trên hết.' }] },
+    { id: 'scav_military_crate', category: 'scavenge', minKm: 350, title: 'Thùng Tiếp Tế Quân Sự Rơi Vãi', cn: '遗落物资箱', text: 'Chiếc xe bọc thép lật nhào dưới mương, rơi ra hòm sắt khóa hờ.', choices: [{ label: 'Cạy khóa lấy vũ khí & đạn dược', sub: '+12 Nỏ Tiễn, +2 LK, +2 Thuốc, +240 KP', effect: { bolts: 12, parts: 2, meds: 2, kp: 240, stamina: -6 }, result: 'Toàn đồ tốt còn nguyên bao bì!' }, { label: 'Tìm lõi năng lượng & tài liệu Siêu Phàm', sub: '+35 Điện, +1 VL Quỷ Dị, +420 KP', effect: { power: 35, anomalyMat: 1, kp: 420, stamina: -6 }, result: 'Lõi pin quân dụng và ghi chép quý!' }] },
+    { id: 'scav_abnormal_cache', category: 'scavenge', minKm: 1100, title: 'Mảnh Vỡ Kho Dị Thường', cn: '异常项目碎片', ruleHint: 'Cơ hội nhặt Kỳ Vật phụ trợ hiếm #15988 / #02929!', text: 'Một chiếc xe nghiên cứu bị bỏ lại chứa đầy hộp dán nhãn “Dị Thường”.', choices: [{ label: 'Lấy #15988 Kính Râm Chống Gió Ưa Sạch Sẽ', sub: 'Nhận #15988, +2 VL Quỷ Dị, +600 KP', effect: { grantOddity: 'sunglasses', anomalyMat: 2, kp: 600 }, result: 'Tự động đánh bật mọi hạt bụi bẩn!' }, { label: 'Lấy #02929 Kẹp Tóc Bướm Người Chết', sub: 'Nhận #02929, +1 VL, +12 Tinh Thần', effect: { grantOddity: 'butterfly', anomalyMat: 1, sanity: 12 }, result: 'Bảo hộ tâm trí giữa màn đêm!' }, { label: 'Vơ vét sạch VL Quỷ Dị & Linh Kiện', sub: '+3 VL Quỷ Dị, +3 LK, +1.100 KP', effect: { anomalyMat: 3, parts: 3, kp: 1100 }, result: 'Một chuyến thu hoạch cực phẩm!' }] },
 
     // --- HUMAN & CONVOY DRAMA ---
-    {
-      id: 'human_night_thief',
-      category: 'convoy',
-      minKm: 30,
-      nightOnly: true,
-      title: 'Kẻ Trộm Vật Tư Nửa Đêm',
-      cn: '深夜盗贼',
-      text: 'Một bóng người rón rén định rạch ba lô lương thực trên xe bạn lúc 2 giờ sáng!',
-      choices: [
-        {
-          label: 'Nổ nỏ trừng phạt không nương tay!',
-          sub: '-1 Nỏ Tiễn | +750 KP, +3 Thuốc Lá, +1 Linh Kiện, +10 Tàn Nhẫn',
-          req: { bolts: 1 },
-          effect: { bolts: -1, kp: 750, cigarettes: 3, parts: 1, ruthlessness: 10, reputation: 5 },
-          result: 'Cả khu trại im phăng phắc. 【Hạ sát kẻ địch: +750 Điểm Sát Lục!】'
-        },
-        {
-          label: 'Đá văng bắt cống nạp vật tư',
-          sub: '+2 Thuốc Lá, +8 Lương Thực, +8 Uy Tín',
-          effect: { cigarettes: 2, food: 8, reputation: 8 },
-          result: 'Tên trộm run rẩy móc sạch túi xin tha mạng.'
-        }
-      ]
-    },
-    {
-      id: 'human_bandit_ambush',
-      category: 'convoy',
-      minKm: 150,
-      title: 'Nhóm Cướp Chặn Đường Thu Phí',
-      cn: '劫匪路障',
-      text: 'Vài gã cầm gậy sắt chặn ngang hẻm núi: “Đưa 3 bao thuốc lá hoặc bỏ xe!”',
-      choices: [
-        {
-          label: 'Tấn công phủ đầu! Cày Điểm Sát Lục!',
-          sub: '-2 Nỏ Tiễn | +1.150 KP, +4 Thuốc Lá, +2 LK, +15 Lương Thực',
-          req: { bolts: 2 },
-          effect: { bolts: -2, hp: -8, kp: 1150, cigarettes: 4, parts: 2, food: 15, ruthlessness: 8 },
-          result: 'Cú đánh lạnh lùng chớp nhoáng dọn sạch nhóm cướp!'
-        },
-        {
-          label: 'Ném 3 Thuốc Lá rồi chạy thẳng',
-          sub: '-3 Thuốc Lá | An toàn tuyệt đối',
-          req: { cigarettes: 3 },
-          effect: { cigarettes: -3 },
-          result: 'Giữ nguyên khoảng cách với đoàn xe là ưu tiên số 1.'
-        },
-        {
-          label: 'Gọi Thiết Sư & Na Na quay lại nghiền nát!',
-          sub: 'Cần Thiện Cảm Na Na/Thiết Sư >= 30 | +700 KP, +3 Thuốc Lá, +10 Uy Tín',
-          reqAny: { npc: { nana: 30, tieshi: 30 } },
-          effect: { kp: 700, cigarettes: 3, reputation: 10 },
-          result: 'Ánh kiếm Na Na khiến cả bọn quỳ rạp van xin!'
-        }
-      ]
-    },
-    {
-      id: 'human_broken_car',
-      category: 'convoy',
-      minKm: 90,
-      title: 'Xe Trong Đoàn Bị Hỏng',
-      cn: '机械师显身手',
-      text: 'Chiếc SUV chở vật tư bỗng chết máy bốc khói: “Trần Dã, Thợ Cơ Khí ơi, xem giúp đi!”',
-      choices: [
-        {
-          label: 'Giả vờ mày mò rồi dùng Hệ Thống khắc phục',
-          sub: '-8 Thể Lực | +20 Uy Tín, +4 Thuốc Lá, +10 Lương Thực, +10 Chử Triệt',
-          effect: { stamina: -8, reputation: 20, cigarettes: 4, food: 10, npc: { chuche: 10 } },
-          result: 'Mọi người càng tin chắc bạn là Chuỗi Thợ Cơ Khí thực thụ!'
-        },
-        {
-          label: 'Lấy cớ hết phụ tùng, chỉ nhận đổi Linh Kiện',
-          sub: '+2 Linh Kiện, +2 Thuốc Lá, +5 Uy Tín',
-          effect: { parts: 2, cigarettes: 2, reputation: 5 },
-          result: 'Hốt gọn phụ tùng hiếm!'
-        }
-      ]
-    },
-    {
-      id: 'human_chuche_ration',
-      category: 'convoy',
-      minKm: 130,
-      title: 'Phân Chia Vật Tư Đoàn Xe',
-      cn: '分配物资',
-      text: 'Chử Triệt mở khoang hậu SUV chia chiến lợi phẩm thu được hôm qua.',
-      choices: [
-        {
-          label: 'Đòi đúng phần xứng đáng của Thợ Cơ Khí!',
-          sub: '+14 Lương Thực, +12 Nước Sạch, +3 Thuốc Lá, +1 Linh Kiện',
-          effect: { food: 14, water: 12, cigarettes: 3, parts: 1 },
-          result: 'Chử Triệt gật đầu nể trọng.'
-        },
-        {
-          label: 'Nhường bớt đồ ăn đổi Uy Tín & Thuốc Lá',
-          sub: '+18 Uy Tín, +5 Thuốc Lá, +10 Chử Triệt',
-          effect: { reputation: 18, cigarettes: 5, npc: { chuche: 10 } },
-          result: 'Nhiều người thầm cảm kích biếu bạn thuốc lá giấu kỹ.'
-        }
-      ]
-    },
-    {
-      id: 'human_straggler_plea',
-      category: 'convoy',
-      minKm: 60,
-      title: 'Người Sống Sót Xin Đi Nhờ',
-      cn: '掉队求救',
-      text: 'Một người đàn ông xe gãy trục nằm cạnh lề đường vẫy tay thảm thiết.',
-      choices: [
-        {
-          label: 'Kéo lên thùng xe một đoạn đổi vật tư',
-          sub: '-12 Thể Lực | +3 Thuốc Lá, +1 LK, +15 Uy Tín, +6 Tụt Lại',
-          effect: { stamina: -12, cigarettes: 3, parts: 1, reputation: 15, gap: 6 },
-          result: 'Ông ta trao toàn bộ đồ nghề để cảm tạ.'
-        },
-        {
-          label: 'Tàn nhẫn lướt qua — Không tụt lại!',
-          sub: '+8 Tàn Nhẫn, +5 Tinh Thần',
-          effect: { ruthlessness: 8, sanity: 5 },
-          result: 'Bạn không quay đầu lại.'
-        }
-      ]
-    },
-    {
-      id: 'human_rival_convoy',
-      category: 'convoy',
-      minKm: 420,
-      title: 'Gặp Gỡ Đoàn Xe Di Cư Khác',
-      cn: '遭遇其他车队',
-      text: 'Đèn pha của một đoàn xe lạ rọi sáng bên sườn đồi.',
-      choices: [
-        {
-          label: 'Đổi 3 Thuốc Lá lấy 2 VL Quỷ Dị hiếm',
-          sub: '-3 Thuốc Lá | +2 VL Quỷ Dị, +1 Linh Kiện',
-          req: { cigarettes: 3 },
-          effect: { cigarettes: -3, anomalyMat: 2, parts: 1 },
-          result: 'Giao dịch chớp nhoáng trong im lặng!'
-        },
-        {
-          label: 'Thám thính tình báo tuyến đường',
-          sub: '+15 Tinh Thần, +450 KP, +10 Uy Tín',
-          effect: { sanity: 15, kp: 450, reputation: 10 },
-          result: 'Nắm rõ ổ quỷ dị phía trước.'
-        },
-        {
-          label: 'Đánh úp nếu dám liều!',
-          sub: '-3 Nỏ Tiễn | +1.600 KP, +6 Thuốc Lá, +2 LK, -12 HP',
-          req: { bolts: 3 },
-          effect: { bolts: -3, hp: -12, kp: 1600, cigarettes: 6, parts: 2, ruthlessness: 12 },
-          result: 'Thu hoạch đậm rồi rút vào màn đêm!'
-        }
-      ]
-    },
-    {
-      id: 'human_pinkgirl_trade',
-      category: 'convoy',
-      minKm: 520,
-      title: 'Giao Dịch Cùng Thiếu Nữ Tóc Hồng',
-      cn: '粉毛少女',
-      text: 'Cô gái tóc hồng ném một bọc vải nhỏ lên ghế phụ: “Hàng hợp với kiểu người lạnh lùng như anh.”',
-      choices: [
-        {
-          label: 'Mua bằng 2 Thuốc Lá & 10 Lương Thực',
-          sub: '-2 Thuốc Lá, -10 Lương Thực | +1 VL Quỷ Dị, +650 KP, +15 Thiện Cảm',
-          req: { cigarettes: 2, food: 10 },
-          effect: { cigarettes: -2, food: -10, anomalyMat: 1, kp: 650, npc: { pinkgirl: 15 } },
-          result: 'Mảnh xương quỷ dị còn ấm nóng — giá quá hời!'
-        },
-        {
-          label: 'Mời cô ấy 1 điếu thuốc giao hảo',
-          sub: '-1 Thuốc Lá | +12 Thiện Cảm, +10 Tinh Thần',
-          req: { cigarettes: 1 },
-          effect: { cigarettes: -1, sanity: 10, npc: { pinkgirl: 12 } },
-          result: 'Cô ấy bật cười rít một hơi khói dài rồi vẫy tay.'
-        }
-      ]
-    },
-    {
-      id: 'human_qiangzi_scheme',
-      category: 'convoy',
-      minKm: 210,
-      title: 'Trò Đểu Của Cường Tử & Giai Giai',
-      cn: '心机挑拨',
-      text: 'Giai Giai bóng gió trước cả đoàn rằng bạn “giấu thuốc men không chia”.',
-      choices: [
-        {
-          label: 'Chĩa thẳng nỏ tay khiến cả hai im bặt!',
-          sub: '+12 Tàn Nhẫn, +12 Uy Tín, +380 KP',
-          effect: { ruthlessness: 12, reputation: 12, kp: 380, npc: { qiangzi: -20 } },
-          result: 'Không một kẻ nào dám hó hé!'
-        },
-        {
-          label: 'Vạch trần chúng trộm nước sáng nay',
-          sub: '+20 Uy Tín, +2 Thuốc Lá, +10 Tinh Thần',
-          effect: { reputation: 20, cigarettes: 2, sanity: 10, npc: { qiangzi: -25 } },
-          result: 'Cả đoàn đồng loạt quay lưng mắng chửi đôi gian phu!'
-        }
-      ]
-    },
-    {
-      id: 'convoy_silent_council_loan',
-      category: 'convoy',
-      minKm: 2000,
-      title: 'Khoản Vay Của Nghị Hội Trầm Mặc',
-      cn: '第1728章 · 沉默议会的贷款',
-      ruleHint: 'Gã trưởng lão lòe loẹt của Nghị Hội Trầm Mặc rất thích cho vay giá cắt cổ...',
-      text: 'Một gã trưởng lão ăn mặc sặc sỡ của **Nghị Hội Trầm Mặc** bất ngờ chặn xe mỉm cười: “Khách quý muốn mượn ít vốn lên Chuỗi Sáu không?”',
-      choices: [
-        {
-          label: 'Chấp nhận trao đổi sòng phẳng: 4 Thuốc Lá đổi 4.500 KP!',
-          sub: '-4 Thuốc Lá | +4.500 KP, +1 VL Quỷ Dị',
-          req: { cigarettes: 4 },
-          effect: { cigarettes: -4, kp: 4500, anomalyMat: 1 },
-          result: 'Giao dịch kết thúc gọn lẹ — không dính nợ miệng sói!'
-        },
-        {
-          label: 'Lạnh lùng cười khẩy từ chối: Ta có Hệ Thống riêng rồi!',
-          sub: '+12 Tinh Thần, +1.500 KP (cảnh giác cao)',
-          effect: { sanity: 12, kp: 1500 },
-          result: 'Trưởng lão nhún vai rút vào bóng tối.'
-        }
-      ]
-    }
+    { id: 'human_night_thief', category: 'convoy', minKm: 30, nightOnly: true, title: 'Kẻ Trộm Vật Tư Nửa Đêm', cn: '深夜盗贼', text: 'Một bóng người rón rén định rạch ba lô lúc 2 giờ sáng!', choices: [{ label: 'Nổ nỏ trừng phạt không nương tay!', sub: '-1 Nỏ Tiễn | +750 KP, +3 Thuốc, +1 LK, +10 Tàn Nhẫn', req: { bolts: 1 }, effect: { bolts: -1, kp: 750, cigarettes: 3, parts: 1, ruthlessness: 10, reputation: 5 }, result: 'Cả khu trại im phăng phắc. 【Hạ sát kẻ địch: +750 KP!】' }, { label: 'Đá văng bắt cống nạp vật tư', sub: '+2 Thuốc, +8 Lương Thực, +8 Uy Tín', effect: { cigarettes: 2, food: 8, reputation: 8 }, result: 'Tên trộm run rẩy móc sạch túi.' }, { label: '[#01257 Radio] Bắt thóp cả đồng bọn sau xe!', sub: 'Cần Radio #01257 | +1.200 KP, +4 Thuốc, +2 LK', req: { oddity: 'radio' }, effect: { kp: 1200, cigarettes: 4, parts: 2, reputation: 12 }, result: 'Radio nghe lén tóm trọn cả ổ trộm!' }] },
+    { id: 'human_bandit_ambush', category: 'convoy', minKm: 150, title: 'Nhóm Cướp Chặn Đường Thu Phí', cn: '劫匪路障', text: 'Vài gã cầm gậy sắt chặn ngang hẻm núi: “Đưa 3 bao thuốc hoặc bỏ xe!”', choices: [{ label: 'Tấn công phủ đầu cày KP!', sub: '-2 Nỏ Tiễn | +1.150 KP, +4 Thuốc, +2 LK, +15 Lương Thực', req: { bolts: 2 }, effect: { bolts: -2, hp: -8, kp: 1150, cigarettes: 4, parts: 2, food: 15, ruthlessness: 8 }, result: 'Dọn sạch nhóm cướp trong nửa phút!' }, { label: 'Ném 3 Thuốc Lá rồi chạy thẳng', sub: '-3 Thuốc Lá | An toàn', req: { cigarettes: 3 }, effect: { cigarettes: -3 }, result: 'Giữ nguyên khoảng cách đoàn xe.' }, { label: '[#05172 Bật Lửa] Bật lửa hồng khiến thủ lĩnh đứng hình!', sub: 'Cần Bật Lửa #05172 | +950 KP, +3 Thuốc, +1 LK', req: { oddity: 'lighter' }, effect: { kp: 950, cigarettes: 3, parts: 1, sanity: 6 }, result: 'Bọn cướp nhìn nhau ngơ ngác trước ánh lửa hồng, bạn đạp ga vọt mất!' }, { label: 'Gọi Thiết Sư & Na Na nghiền nát!', sub: 'Cần Na Na/Thiết Sư >= 30 | +700 KP, +3 Thuốc, +10 Uy Tín', reqAny: { npc: { nana: 30, tieshi: 30 } }, effect: { kp: 700, cigarettes: 3, reputation: 10 }, result: 'Cả bọn quỳ rạp van xin!' }] },
+    { id: 'human_broken_car', category: 'convoy', minKm: 90, title: 'Xe Trong Đoàn Bị Hỏng', cn: '机械师显身手', text: 'Chiếc SUV chở vật tư chết máy bốc khói: “Trần Dã, xem giúp đi!”', choices: [{ label: 'Giả vờ mày mò rồi dùng Hệ Thống khắc phục', sub: '-8 Thể Lực | +20 Uy Tín, +4 Thuốc, +10 Lương Thực, +10 Chử Triệt', effect: { stamina: -8, reputation: 20, cigarettes: 4, food: 10, npc: { chuche: 10 } }, result: 'Mọi người càng tin bạn là Thợ Cơ Khí thực thụ!' }, { label: 'Lấy cớ hết phụ tùng, chỉ nhận đổi Linh Kiện', sub: '+2 LK, +2 Thuốc, +5 Uy Tín', effect: { parts: 2, cigarettes: 2, reputation: 5 }, result: 'Hốt gọn phụ tùng hiếm!' }] },
+    { id: 'human_chuche_ration', category: 'convoy', minKm: 130, title: 'Phân Chia Vật Tư Đoàn Xe', cn: '分配物资', text: 'Chử Triệt mở khoang hậu SUV chia chiến lợi phẩm hôm qua.', choices: [{ label: 'Đòi đúng phần của Thợ Cơ Khí!', sub: '+14 Lương Thực, +12 Nước, +3 Thuốc, +1 LK', effect: { food: 14, water: 12, cigarettes: 3, parts: 1 }, result: 'Chử Triệt gật đầu nể trọng.' }, { label: 'Nhường bớt đồ ăn đổi Uy Tín & Thuốc Lá', sub: '+18 Uy Tín, +5 Thuốc, +10 Chử Triệt', effect: { reputation: 18, cigarettes: 5, npc: { chuche: 10 } }, result: 'Thu về cả thuốc lá giấu kỹ.' }] },
+    { id: 'human_straggler_plea', category: 'convoy', minKm: 60, title: 'Người Sống Sót Xin Đi Nhờ', cn: '掉队求救', text: 'Một người đàn ông xe gãy trục nằm cạnh lề đường vẫy tay thảm thiết.', choices: [{ label: 'Kéo lên thùng xe đổi vật tư', sub: '-12 Thể Lực | +3 Thuốc, +1 LK, +15 Uy Tín, +6 Tụt Lại', effect: { stamina: -12, cigarettes: 3, parts: 1, reputation: 15, gap: 6 }, result: 'Ông ta trao toàn bộ đồ nghề để cảm tạ.' }, { label: 'Tàn nhẫn lướt qua — Không tụt lại!', sub: '+8 Tàn Nhẫn, +5 Tinh Thần', effect: { ruthlessness: 8, sanity: 5 }, result: 'Bạn không quay đầu lại.' }] },
+    { id: 'human_rival_convoy', category: 'convoy', minKm: 420, title: 'Gặp Gỡ Đoàn Xe Di Cư Khác', cn: '遭遇其他车队', text: 'Đèn pha của một đoàn xe lạ rọi sáng bên sườn đồi.', choices: [{ label: 'Đổi 3 Thuốc Lá lấy 2 VL Quỷ Dị hiếm', sub: '-3 Thuốc Lá | +2 VL, +1 LK', req: { cigarettes: 3 }, effect: { cigarettes: -3, anomalyMat: 2, parts: 1 }, result: 'Giao dịch chớp nhoáng!' }, { label: 'Thám thính tình báo tuyến đường', sub: '+15 Tinh Thần, +450 KP, +10 Uy Tín', effect: { sanity: 15, kp: 450, reputation: 10 }, result: 'Nắm rõ ổ quỷ dị phía trước.' }, { label: 'Đánh úp nếu dám liều!', sub: '-3 Nỏ Tiễn | +1.600 KP, +6 Thuốc, +2 LK, -12 HP', req: { bolts: 3 }, effect: { bolts: -3, hp: -12, kp: 1600, cigarettes: 6, parts: 2, ruthlessness: 12 }, result: 'Thu hoạch đậm rồi rút vào màn đêm!' }] },
+    { id: 'human_pinkgirl_trade', category: 'convoy', minKm: 520, title: 'Giao Dịch Cùng Thiếu Nữ Tóc Hồng', cn: '粉毛少女', text: 'Cô gái tóc hồng ném bọc vải nhỏ lên ghế phụ: “Hàng hợp với kiểu người lạnh lùng như anh.”', choices: [{ label: 'Mua bằng 2 Thuốc Lá & 10 Lương Thực', sub: '-2 Thuốc, -10 Lương Thực | +1 VL, +650 KP, +15 Tóc Hồng', req: { cigarettes: 2, food: 10 }, effect: { cigarettes: -2, food: -10, anomalyMat: 1, kp: 650, npc: { pinkgirl: 15 } }, result: 'Mảnh xương quỷ dị còn ấm nóng — quá hời!' }, { label: 'Mời cô ấy 1 điếu thuốc giao hảo', sub: '-1 Thuốc | +12 Tóc Hồng, +10 Tinh Thần', req: { cigarettes: 1 }, effect: { cigarettes: -1, sanity: 10, npc: { pinkgirl: 12 } }, result: 'Cô ấy bật cười rít một hơi khói dài.' }] },
+    { id: 'human_qiangzi_scheme', category: 'convoy', minKm: 210, title: 'Trò Đểu Của Cường Tử & Giai Giai', cn: '心机挑拨', text: 'Giai Giai bóng gió trước cả đoàn rằng bạn “giấu thuốc men không chia”.', choices: [{ label: 'Chĩa thẳng nỏ tay khiến cả hai im bặt!', sub: '+12 Tàn Nhẫn, +12 Uy Tín, +380 KP', effect: { ruthlessness: 12, reputation: 12, kp: 380, npc: { qiangzi: -20 } }, result: 'Không một kẻ nào dám hó hé!' }, { label: 'Vạch trần chúng trộm nước sáng nay', sub: '+20 Uy Tín, +2 Thuốc, +10 Tinh Thần', effect: { reputation: 20, cigarettes: 2, sanity: 10, npc: { qiangzi: -25 } }, result: 'Cả đoàn đồng loạt quay lưng mắng chửi!' }, { label: '[#01257 Radio] Phát lại đoạn ghi âm âm mưu của chúng!', sub: 'Cần Radio #01257 | +30 Uy Tín, +4 Thuốc, +700 KP', req: { oddity: 'radio' }, effect: { reputation: 30, cigarettes: 4, kp: 700, npc: { qiangzi: -40 } }, result: 'Bằng chứng không thể chối cãi! Cả đoàn khinh bỉ ra mặt!' }] },
+    { id: 'convoy_silent_council_loan', category: 'convoy', minKm: 2000, title: 'Khoản Vay Của Nghị Hội Trầm Mặc', cn: '第1728章 · 沉默议会的贷款', ruleHint: 'Gã trưởng lão lòe loẹt thích cho vay giá cắt cổ...', text: 'Một trưởng lão **Nghị Hội Trầm Mặc** mỉm cười chặn xe: “Khách quý muốn mượn vốn lên Danh Sách Cao không?”', choices: [{ label: 'Đổi sòng phẳng: 4 Thuốc Lá → 4.500 KP!', sub: '-4 Thuốc Lá | +4.500 KP, +1 VL Quỷ Dị', req: { cigarettes: 4 }, effect: { cigarettes: -4, kp: 4500, anomalyMat: 1 }, result: 'Giao dịch gọn lẹ — không dính nợ miệng sói!' }, { label: '[#01257 Radio] Nghe thấu bẫy khế ước — ép giá gấp đôi!', sub: 'Cần Radio #01257 | +7.500 KP, +2 VL Quỷ Dị', req: { oddity: 'radio' }, effect: { kp: 7500, anomalyMat: 2, sanity: 10 }, result: 'Lão trưởng lão tái mặt vội bỏ tiền bịt miệng rồi lủi mất!' }, { label: 'Cười khẩy từ chối: Ta có Hệ Thống riêng rồi!', sub: '+12 Tinh Thần, +1.500 KP', effect: { sanity: 12, kp: 1500 }, result: 'Trưởng lão nhún vai rút vào bóng tối.' }] }
   ];
 
   const Data = {
@@ -1870,6 +1751,10 @@
     ZONES,
     VEHICLES,
     MODULES,
+    SEQUENCE_COSTS,
+    SEQUENCE_BASE,
+    PATHWAY_BRANCHES,
+    WORLD_PATHWAYS,
     SEQUENCE_TIERS,
     ODDITIES,
     CONVOY_NPCS,

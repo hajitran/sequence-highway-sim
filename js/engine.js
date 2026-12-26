@@ -34,6 +34,17 @@
     return veh.cargo;
   }
 
+  function getSequenceBranch(state) {
+    const id = state && state.sequenceBranch && Data.PATHWAY_BRANCHES[state.sequenceBranch]
+      ? state.sequenceBranch
+      : 'mist';
+    return Data.PATHWAY_BRANCHES[id];
+  }
+
+  function getSequenceTiers(state) {
+    return getSequenceBranch(state).tiers;
+  }
+
   function getModuleCost(state, moduleId) {
     const mod = Data.MODULES.find(m => m.id === moduleId);
     if (!mod) return null;
@@ -78,28 +89,56 @@
   }
 
   function getSequenceCost(state) {
+    const tiers = getSequenceTiers(state);
     const nextLv = state.sequenceLevel + 1;
-    if (nextLv >= Data.SEQUENCE_TIERS.length) return null;
-    const tier = Data.SEQUENCE_TIERS[nextLv];
-    let kpCost = tier.kpCost;
-    let discounted = false;
-    if (nextLv >= 5 && state.oddities.obsession !== undefined) {
+    if (nextLv >= tiers.length || nextLv >= Data.SEQUENCE_COSTS.length) return null;
+    const tier = tiers[nextLv];
+    const base = Data.SEQUENCE_COSTS[nextLv];
+    let kpCost = base.kpCost;
+    let discountLabel = '';
+    if (nextLv >= 5 && nextLv <= 6 && state.oddities.obsession !== undefined) {
       kpCost = Math.round(kpCost * 0.65);
-      discounted = true;
+      discountLabel = 'Giảm 35% nhờ Chấp Niệm 0213';
+    } else if (nextLv >= 7 && state.oddities.godshard !== undefined) {
+      kpCost = Math.round(kpCost * 0.65);
+      discountLabel = 'Giảm 35% nhờ Mảnh Thần Cách #00002';
     }
-    return { nextLv, tier, kpCost, cigCost: tier.cigCost, discounted };
+    return {
+      nextLv,
+      tier,
+      kpCost,
+      cigCost: base.cigCost,
+      matCost: base.matCost || 0,
+      discounted: !!discountLabel,
+      discountLabel
+    };
+  }
+
+  function getActiveAllyPerks(state) {
+    const out = [];
+    for (const npc of Data.CONVOY_NPCS) {
+      if (npc.perkTitle && (state.npcAffinity[npc.id] || 0) >= 45) out.push(npc.id);
+    }
+    return out;
+  }
+
+  function hasAllyPerk(state, npcId) {
+    return (state.npcAffinity && (state.npcAffinity[npcId] || 0) >= 45);
   }
 
   function getKpMultiplier(state) {
     let mult = 1.0;
-    const seq = Data.SEQUENCE_TIERS[state.sequenceLevel];
-    if (seq) mult += seq.kpBonus || 0;
+    const seqBase = Data.SEQUENCE_COSTS[state.sequenceLevel];
+    if (seqBase) mult += seqBase.kpBonus || 0;
     for (const odd of Data.ODDITIES) {
       const rank = state.oddities[odd.id];
       if (rank !== undefined && rank >= 0 && odd.ranks[rank]) {
         mult += odd.ranks[rank].kpBonus || 0;
       }
     }
+    if (state.flags && state.flags.tributeZengwu) mult += 0.15;
+    if (hasAllyPerk(state, 'nana')) mult += 0.15;
+    if (hasAllyPerk(state, 'pinkgirl')) mult += 0.1;
     if (state.difficulty === 'bloodmoon') mult += 0.15;
     return mult;
   }
@@ -112,7 +151,7 @@
     }
 
     const state = {
-      version: 2,
+      version: 3,
       difficulty: diff,
       started: false,
       paused: true,
@@ -154,6 +193,7 @@
         toolkit: 0
       },
       sequenceLevel: 0,
+      sequenceBranch: 'mist', // mist | ash | bloodmoon
       oddities: {},
 
       loan: {
@@ -168,6 +208,7 @@
 
       activeUpgrade: null,
       smokeVeilHours: 0,
+      godDomainCooldown: 0,
       mechanicCooldownHours: 0,
       scavengeCooldownHours: 0,
       randomEventCooldown: 2,
@@ -211,7 +252,11 @@
     merged.oddities = Object.assign({}, parsed.oddities || {});
     merged.triggeredStories = Array.isArray(parsed.triggeredStories) ? parsed.triggeredStories : [];
     merged.log = Array.isArray(parsed.log) ? parsed.log : base.log;
-    merged.version = 2;
+    merged.sequenceBranch = (parsed.sequenceBranch && Data.PATHWAY_BRANCHES[parsed.sequenceBranch])
+      ? parsed.sequenceBranch
+      : 'mist';
+    merged.godDomainCooldown = typeof parsed.godDomainCooldown === 'number' ? parsed.godDomainCooldown : 0;
+    merged.version = 3;
     return merged;
   }
 
@@ -243,6 +288,9 @@
     if (state.driveMode === 'boost') mult = 1.38;
 
     let speed = veh.speed * mult;
+    if (state.sequenceLevel >= 9) speed *= 1.18;
+    else if (state.sequenceLevel >= 7) speed *= 1.08;
+
     if (veh.powerCost > 0 && state.power <= 0.1) speed *= 0.55;
     if (veh.staminaCost > 0 && state.stamina <= 5) speed *= 0.65;
     if (state.weather === 'sandstorm') {
@@ -253,20 +301,14 @@
     if (state.weather === 'mist' && !veh.mistImmune) {
       speed *= state.oddities.lantern !== undefined ? 0.96 : 0.88;
     }
-    if (state.activeUpgrade && state.activeUpgrade.type === 'vehicle') {
-      speed *= 0.75;
-    }
+    if (state.activeUpgrade && state.activeUpgrade.type === 'vehicle') speed *= 0.75;
     return Math.round(speed * 10) / 10;
   }
 
   function borrowLoan(state) {
     if (state.gameOver) return { ok: false, msg: 'Trò chơi đã kết thúc.' };
-    if (state.loan.borrowed && !state.loan.paid) {
-      return { ok: false, msg: 'Bạn đang có khoản nợ chưa trả!' };
-    }
-    if (!state.loan.available && state.loan.secondLoanTaken) {
-      return { ok: false, msg: 'Hệ Thống không cho vay thêm nữa.' };
-    }
+    if (state.loan.borrowed && !state.loan.paid) return { ok: false, msg: 'Bạn đang có khoản nợ chưa trả!' };
+    if (!state.loan.available && state.loan.secondLoanTaken) return { ok: false, msg: 'Hệ Thống không cho vay thêm nữa.' };
     const isSecond = state.loan.paid && !state.loan.secondLoanTaken;
     const amount = isSecond ? 500 : 300;
     const dueDays = isSecond ? 20 : 30;
@@ -284,13 +326,9 @@
   }
 
   function repayLoan(state) {
-    if (!state.loan.borrowed || state.loan.paid) {
-      return { ok: false, msg: 'Hiện không có khoản nợ nào cần trả.' };
-    }
+    if (!state.loan.borrowed || state.loan.paid) return { ok: false, msg: 'Hiện không có khoản nợ nào cần trả.' };
     const totalDue = state.loan.defaulted ? state.loan.amount + 100 : state.loan.amount;
-    if (state.kp < totalDue) {
-      return { ok: false, msg: `Cần ${totalDue} Điểm Sát Lục để thanh toán.` };
-    }
+    if (state.kp < totalDue) return { ok: false, msg: `Cần ${totalDue} Điểm Sát Lục để thanh toán.` };
     state.kp -= totalDue;
     state.loan.paid = true;
     state.loan.borrowed = false;
@@ -306,18 +344,12 @@
     if (state.activeUpgrade) return { ok: false, msg: 'Đang có hạng mục nâng cấp chờ hoàn tất.' };
     const cost = getVehicleUpgradeCost(state, useParts);
     if (!cost) return { ok: false, msg: 'Phương tiện đã đạt cấp tối đa!' };
-    if (state.kp < cost.kp) return { ok: false, msg: `Cần ${cost.kp} Điểm Sát Lục!` };
+    if (state.kp < cost.kp) return { ok: false, msg: `Cần ${cost.kp.toLocaleString('vi-VN')} Điểm Sát Lục!` };
     if (state.parts < cost.partsUsed) return { ok: false, msg: 'Không đủ Linh Kiện Xe!' };
 
     state.kp -= cost.kp;
     state.parts -= cost.partsUsed;
-    state.activeUpgrade = {
-      type: 'vehicle',
-      target: cost.tier,
-      name: cost.name,
-      hoursTotal: cost.hours,
-      hoursLeft: cost.hours
-    };
+    state.activeUpgrade = { type: 'vehicle', target: cost.tier, name: cost.name, hoursTotal: cost.hours, hoursLeft: cost.hours };
     const partNote = cost.partsUsed > 0 ? ` (giảm giá nhờ ${cost.partsUsed} Linh Kiện)` : '';
     addLog(state, 'system', `【Bắt đầu nâng cấp phương tiện → ${cost.name}${partNote}. Thời gian: ${cost.hours} giờ!】`);
     return { ok: true, msg: `Đang nâng cấp lên ${cost.name} (${cost.hours}h).` };
@@ -329,19 +361,12 @@
     if (state.activeUpgrade) return { ok: false, msg: 'Đang có hạng mục nâng cấp chờ hoàn tất.' };
     const cost = getModuleCost(state, moduleId);
     if (!cost) return { ok: false, msg: 'Mô-đun đã đạt cấp tối đa!' };
-    if (state.kp < cost.kp) return { ok: false, msg: `Cần ${cost.kp} Điểm Sát Lục!` };
+    if (state.kp < cost.kp) return { ok: false, msg: `Cần ${cost.kp.toLocaleString('vi-VN')} Điểm Sát Lục!` };
     if (state.parts < cost.parts) return { ok: false, msg: `Cần ${cost.parts} Linh Kiện Xe!` };
 
     state.kp -= cost.kp;
     state.parts -= cost.parts;
-    state.activeUpgrade = {
-      type: 'module',
-      target: moduleId,
-      nextLevel: cost.nextLevel,
-      name: cost.name,
-      hoursTotal: cost.hours,
-      hoursLeft: cost.hours
-    };
+    state.activeUpgrade = { type: 'module', target: moduleId, nextLevel: cost.nextLevel, name: cost.name, hoursTotal: cost.hours, hoursLeft: cost.hours };
     addLog(state, 'system', `【Bắt đầu nâng cấp mô-đun → ${cost.name}. Thời gian: ${cost.hours} giờ!】`);
     return { ok: true, msg: `Đang nâng cấp ${cost.name} (${cost.hours}h).` };
   }
@@ -372,39 +397,58 @@
       state.stats.peakVehicleTier = Math.max(state.stats.peakVehicleTier, state.vehicleTier);
       const veh = Data.VEHICLES[state.vehicleTier];
       addLog(state, 'system', `【NÂNG CẤP HOÀN TẤT! Phương tiện tiến hóa thành: ${veh.name} (${veh.cn})!】`);
-      if (veh.grantOddity) {
-        grantOddity(state, veh.grantOddity, veh.promotePickupRank || 0);
-      }
-      if (state.vehicleTier >= 2) {
-        state.power = Math.min(getPowerCap(state), state.power + 30);
-      }
+      if (veh.grantOddity) grantOddity(state, veh.grantOddity, veh.promotePickupRank || 0);
+      if (state.vehicleTier >= 2) state.power = Math.min(getPowerCap(state), state.power + 30);
       return { type: 'vehicle', name: veh.name };
     }
     if (up.type === 'module') {
       state.modules[up.target] = up.nextLevel;
       addLog(state, 'system', `【NÂNG CẤP HOÀN TẤT! Mô-đun đạt cấp ${up.nextLevel}: ${up.name}!】`);
-      if (up.target === 'weapon' && up.nextLevel >= 3) {
-        grantOddity(state, 'crossbow', 0);
-      }
-      if (up.target === 'solar' && up.nextLevel === 1) {
-        state.power = Math.min(getPowerCap(state), state.power + 25);
-      }
+      if (up.target === 'weapon' && up.nextLevel >= 3) grantOddity(state, 'crossbow', 0);
+      if (up.target === 'solar' && up.nextLevel === 1) state.power = Math.min(getPowerCap(state), state.power + 25);
       return { type: 'module', name: up.name };
     }
     return null;
   }
 
+  function chooseSequenceBranch(state, branchId) {
+    if (state.gameOver) return { ok: false, msg: 'Trò chơi đã kết thúc.' };
+    if (!Data.PATHWAY_BRANCHES[branchId]) return { ok: false, msg: 'Nhánh không hợp lệ.' };
+    if (state.sequenceBranch === branchId) return { ok: true, msg: 'Đang đi trên nhánh này.' };
+    const branch = Data.PATHWAY_BRANCHES[branchId];
+    if (state.sequenceLevel >= 3) {
+      const switchCost = 1500;
+      if (state.kp < switchCost) return { ok: false, msg: `Cần ${switchCost.toLocaleString('vi-VN')} KP để cải tạo nhánh ở Danh Sách 3+!` };
+      state.kp -= switchCost;
+      state.sequenceBranch = branchId;
+      addLog(state, 'system', `【CẢI TẠO NHÁNH SIÊU PHÀM! Chuyển sang ${branch.name} (${branch.cn})!】`);
+      return { ok: true, msg: `Đã chuyển sang ${branch.shortName}!` };
+    }
+    state.sequenceBranch = branchId;
+    addLog(state, 'system', `【Định hướng Danh Sách 3+: Chọn ${branch.name}!】`);
+    return { ok: true, msg: `Đã chọn ${branch.shortName}!` };
+  }
+
   function unlockOrUpgradeSequence(state) {
     if (state.gameOver) return { ok: false, msg: 'Trò chơi đã kết thúc.' };
     const cost = getSequenceCost(state);
-    if (!cost) return { ok: false, msg: 'Đã đạt đỉnh cao Phá Cục Giả (Chuỗi 6)!' };
+    if (!cost) return { ok: false, msg: 'Đã đạt đỉnh cao Danh Sách 9 — THÀNH THẦN!' };
     if (state.kp < cost.kpCost) return { ok: false, msg: `Cần ${cost.kpCost.toLocaleString('vi-VN')} Điểm Sát Lục.` };
     if (state.cigarettes < cost.cigCost) return { ok: false, msg: `Cần ${cost.cigCost} Thuốc Lá để dẫn khói.` };
+    if (state.anomalyMat < cost.matCost) return { ok: false, msg: `Cần ${cost.matCost} Vật Liệu Quỷ Dị.` };
+
     state.kp -= cost.kpCost;
     state.cigarettes -= cost.cigCost;
+    state.anomalyMat -= cost.matCost;
     state.sequenceLevel = cost.nextLv;
-    state.sanity = clamp(state.sanity + 18, 0, 100);
-    addLog(state, 'system', `【CHUỖI SIÊU PHÀM ĐỘT PHÁ! Bạn đạt ${cost.tier.name} (${cost.tier.cn})!】`);
+    state.sanity = clamp(state.sanity + 22, 0, 100);
+    if (state.sequenceLevel === 9) {
+      state.hp = 100;
+      state.sanity = 100;
+      addLog(state, 'system', `【ĐĂNG LÂM THẦN VỊ DANH SÁCH 9! Bạn đã thành ${cost.tier.name} (${cost.tier.cn})!】`);
+    } else {
+      addLog(state, 'system', `【DANH SÁCH ĐỘT PHÁ! Bạn đạt ${cost.tier.name} (${cost.tier.cn})!】`);
+    }
     return { ok: true, msg: `Đột phá ${cost.tier.name}!` };
   }
 
@@ -423,7 +467,7 @@
       return { ok: true, msg: `+${12 + bonusSan} Tinh Thần, +4 Thể Lực` };
     }
     if (skillType === 'smoke_veil') {
-      if (state.sequenceLevel < 1) return { ok: false, msg: 'Cần thức tỉnh Chuỗi 1: Yên Đồ!' };
+      if (state.sequenceLevel < 1) return { ok: false, msg: 'Cần thức tỉnh DS1: Yên Đồ!' };
       if (state.cigarettes < 2) return { ok: false, msg: 'Cần 2 Thuốc Lá để thi triển Yên Ẩn!' };
       state.cigarettes -= 2;
       state.smokeVeilHours = 6 + state.sequenceLevel * 2 + bonusDur;
@@ -433,18 +477,39 @@
       return { ok: true, msg: `Yên Ẩn (${state.smokeVeilHours}h) đã kích hoạt!` };
     }
     if (skillType === 'smoke_blade') {
-      if (state.sequenceLevel < 3) return { ok: false, msg: 'Cần đạt Chuỗi 3: Mê Vụ Chi Chủ!' };
+      if (state.sequenceLevel < 3) return { ok: false, msg: 'Cần đạt Danh Sách 3+!' };
       if (state.cigarettes < 3) return { ok: false, msg: 'Cần 3 Thuốc Lá để thi triển Yên Trảm!' };
       state.cigarettes -= 3;
-      const baseKp = state.sequenceLevel >= 6 ? 1800 : (state.sequenceLevel >= 4 ? 1100 : 720);
-      const bonusKp = Math.round(baseKp * getKpMultiplier(state));
+      const baseKp = state.sequenceLevel >= 9 ? 4800 : (state.sequenceLevel >= 7 ? 2800 : (state.sequenceLevel >= 6 ? 1800 : (state.sequenceLevel >= 4 ? 1100 : 720)));
+      const allyBoost = hasAllyPerk(state, 'jiangrou') ? 1.25 : 1.0;
+      const bonusKp = Math.round(baseKp * getKpMultiplier(state) * allyBoost);
       state.kp += bonusKp;
       state.totalKpEarned += bonusKp;
       state.sanity = clamp(state.sanity + 6 + bonusSan, 0, 100);
       state.convoyGap = clamp(state.convoyGap - 8, -20, 100);
       state.stats.anomaliesHandled++;
-      addLog(state, 'system', `【Yên Trảm! Lưỡi đao khói tàn chém tan bóng tối rình rập! +${bonusKp.toLocaleString('vi-VN')} Điểm Sát Lục!】`);
-      return { ok: true, msg: `Yên Trảm thành công! +${bonusKp.toLocaleString('vi-VN')} KP` };
+      addLog(state, 'system', `【Yên Trảm! Lưỡi đao khói tàn chém tan bóng tối! +${bonusKp.toLocaleString('vi-VN')} KP!】`);
+      return { ok: true, msg: `Yên Trảm! +${bonusKp.toLocaleString('vi-VN')} KP` };
+    }
+    if (skillType === 'smoke_domain') {
+      if (state.sequenceLevel < 7) return { ok: false, msg: 'Cần đạt Danh Sách 7+ để khai mở Thần Vực!' };
+      if (state.godDomainCooldown > 0) return { ok: false, msg: `Thần Vực đang hồi (${state.godDomainCooldown}h).` };
+      if (state.cigarettes < 5) return { ok: false, msg: 'Cần 5 Thuốc Lá để khai mở Thần Vực!' };
+      state.cigarettes -= 5;
+      state.godDomainCooldown = 4;
+      const branch = getSequenceBranch(state);
+      const baseKp = state.sequenceLevel >= 9 ? 12000 : (state.sequenceLevel >= 8 ? 6500 : 3500);
+      const allyBoost = hasAllyPerk(state, 'jiangrou') ? 1.25 : 1.0;
+      const bonusKp = Math.round(baseKp * getKpMultiplier(state) * allyBoost);
+      state.kp += bonusKp;
+      state.totalKpEarned += bonusKp;
+      state.anomalyMat += 1;
+      state.convoyGap = clamp(state.convoyGap - 30, -15, 100);
+      state.hp = clamp(state.hp + 15, 0, 100);
+      state.sanity = clamp(state.sanity + 22 + bonusSan, 0, 100);
+      state.stats.anomaliesHandled++;
+      addLog(state, 'system', `【${branch.domainSkill}!】 Quỷ dị tan biến như sương gặp nắng! +${bonusKp.toLocaleString('vi-VN')} KP, +1 VL Quỷ Dị!`);
+      return { ok: true, msg: `${branch.domainSkill}! +${bonusKp.toLocaleString('vi-VN')} KP` };
     }
     return { ok: false, msg: 'Kỹ năng không hợp lệ.' };
   }
@@ -455,9 +520,7 @@
     if (!def) return { ok: false, msg: 'Không tìm thấy Kỳ Vật.' };
     const curRank = state.oddities[oddityId];
     if (curRank === undefined) {
-      if (!def.forgeable) {
-        return { ok: false, msg: 'Kỳ Vật này mở khóa qua cốt truyện hoặc nâng cấp Xe/Vũ Khí.' };
-      }
+      if (!def.forgeable) return { ok: false, msg: 'Kỳ Vật này mở khóa qua cốt truyện hoặc nâng cấp Xe/Vũ Khí.' };
       const r0 = def.ranks[0];
       if (state.kp < r0.kp) return { ok: false, msg: `Cần ${r0.kp.toLocaleString('vi-VN')} Điểm Sát Lục.` };
       if (state.anomalyMat < r0.mat) return { ok: false, msg: `Cần ${r0.mat} Vật Liệu Quỷ Dị.` };
@@ -492,26 +555,26 @@
 
   function doMechanicRepair(state) {
     if (state.gameOver) return { ok: false, msg: 'Trò chơi đã kết thúc.' };
-    if (state.mechanicCooldownHours > 0) {
-      return { ok: false, msg: `Cần nghỉ ${state.mechanicCooldownHours}h trước khi nhận sửa xe tiếp.` };
-    }
+    if (state.mechanicCooldownHours > 0) return { ok: false, msg: `Cần nghỉ ${state.mechanicCooldownHours}h trước khi nhận sửa xe tiếp.` };
     if (state.stamina < 12) return { ok: false, msg: 'Thể lực quá thấp để sửa xe!' };
     const toolLv = state.modules.toolkit || 0;
+    const coverMult = state.flags && state.flags.mechanicCover ? 1.5 : 1.0;
     state.stamina = clamp(state.stamina - 12, 0, 100);
     state.mechanicCooldownHours = 6;
-    const cigGain = 2 + toolLv;
-    const foodGain = 6 + toolLv * 3;
-    const repGain = 8 + toolLv * 3;
+    const cigGain = Math.round((2 + toolLv) * coverMult);
+    const foodGain = Math.round((6 + toolLv * 3) * coverMult);
+    const repGain = Math.round((8 + toolLv * 3) * coverMult);
     state.cigarettes += cigGain;
     state.food = Math.min(getResourceCap(state) + 60, state.food + foodGain);
     state.reputation = clamp(state.reputation + repGain, 0, 100);
     state.npcAffinity.chuche = clamp((state.npcAffinity.chuche || 0) + 6, -100, 100);
+    const coverTag = state.flags && state.flags.mechanicCover ? ' (Vỏ bọc Thợ Cơ Khí +50%)' : '';
     if (toolLv >= 3 && Math.random() < 0.35) {
       state.parts += 1;
-      addLog(state, 'good', `Giả làm Thợ Cơ Khí sửa xe đoàn: +${cigGain} Thuốc Lá, +${foodGain} Lương Thực, +1 Linh Kiện dư!`);
-      return { ok: true, msg: `+${cigGain} Thuốc, +${foodGain} Lương Thực, +1 Linh Kiện!` };
+      addLog(state, 'good', `Sửa xe đoàn${coverTag}: +${cigGain} Thuốc Lá, +${foodGain} Lương Thực, +1 Linh Kiện dư!`);
+      return { ok: true, msg: `+${cigGain} Thuốc, +${foodGain} Lương Thực, +1 LK!` };
     }
-    addLog(state, 'good', `Giả làm Thợ Cơ Khí sửa xe đoàn: +${cigGain} Thuốc Lá, +${foodGain} Lương Thực, +${repGain} Uy Tín.`);
+    addLog(state, 'good', `Sửa xe đoàn${coverTag}: +${cigGain} Thuốc Lá, +${foodGain} Lương Thực, +${repGain} Uy Tín.`);
     return { ok: true, msg: `+${cigGain} Thuốc Lá, +${foodGain} Lương Thực` };
   }
 
@@ -520,12 +583,10 @@
     const item = Data.BARTER_ITEMS.find(b => b.id === itemId);
     if (!item) return { ok: false, msg: 'Mặt hàng không tồn tại.' };
     for (const key in item.cost) {
-      if ((state[key] || 0) < item.cost[key]) {
-        return { ok: false, msg: 'Không đủ vật tư trao đổi.' };
-      }
+      if ((state[key] || 0) < item.cost[key]) return { ok: false, msg: 'Không đủ vật tư trao đổi.' };
     }
     for (const key in item.cost) state[key] -= item.cost[key];
-    const repBonus = state.reputation >= 55 ? 1.2 : 1.0;
+    const repBonus = (state.reputation >= 55 ? 1.2 : 1.0) * (hasAllyPerk(state, 'chuche') ? 1.15 : 1.0);
     for (const key in item.gain) {
       let amount = item.gain[key];
       if ((key === 'food' || key === 'water' || key === 'bolts') && repBonus > 1) {
@@ -540,15 +601,11 @@
   function meetsRequirement(state, choice) {
     if (choice.req) {
       for (const k in choice.req) {
-        if (k === 'seqLv') {
-          if (state.sequenceLevel < choice.req[k]) return false;
-        } else if (k === 'vehicleTier') {
-          if (state.vehicleTier < choice.req[k]) return false;
-        } else if (k === 'oddity') {
-          if (state.oddities[choice.req[k]] === undefined) return false;
-        } else if ((state[k] || 0) < choice.req[k]) {
-          return false;
-        }
+        if (k === 'seqLv') { if (state.sequenceLevel < choice.req[k]) return false; }
+        else if (k === 'vehicleTier') { if (state.vehicleTier < choice.req[k]) return false; }
+        else if (k === 'oddity') { if (state.oddities[choice.req[k]] === undefined) return false; }
+        else if (k === 'branch') { if (state.sequenceBranch !== choice.req[k]) return false; }
+        else if ((state[k] || 0) < choice.req[k]) return false;
       }
     }
     if (choice.reqAny) {
@@ -575,26 +632,30 @@
     if (!ev) return { ok: false, msg: 'Không có sự kiện nào đang mở.' };
     const choice = ev.choices[choiceIndex];
     if (!choice) return { ok: false, msg: 'Lựa chọn không hợp lệ.' };
-    if (!meetsRequirement(state, choice)) {
-      return { ok: false, msg: 'Chưa đủ điều kiện để chọn phương án này!' };
-    }
+    if (!meetsRequirement(state, choice)) return { ok: false, msg: 'Chưa đủ điều kiện để chọn phương án này!' };
 
     const eff = choice.effect || {};
     if (eff.borrowLoan) borrowLoan(state);
     if (eff.advanceSequenceFree) {
-      state.sequenceLevel = Math.min(Data.SEQUENCE_TIERS.length - 1, Math.max(1, state.sequenceLevel + 1));
+      state.sequenceLevel = Math.min(Data.SEQUENCE_COSTS.length - 1, Math.max(1, state.sequenceLevel + 1));
+    }
+    if (eff.advanceToSeq !== undefined) {
+      state.sequenceLevel = Math.min(Data.SEQUENCE_COSTS.length - 1, Math.max(state.sequenceLevel, eff.advanceToSeq));
+    }
+    if (eff.setBranch && Data.PATHWAY_BRANCHES[eff.setBranch]) {
+      state.sequenceBranch = eff.setBranch;
+      addLog(state, 'system', `【ĐỊNH HƯỚNG NHÁNH】 ${Data.PATHWAY_BRANCHES[eff.setBranch].name}`);
+    }
+    if (eff.consumeOddity && state.oddities[eff.consumeOddity] !== undefined) {
+      delete state.oddities[eff.consumeOddity];
+      state.stats.odditiesOwned = Object.keys(state.oddities).length;
     }
     if (eff.grantOddity) {
-      if (Array.isArray(eff.grantOddity)) {
-        eff.grantOddity.forEach(id => grantOddity(state, id, 0));
-      } else {
-        grantOddity(state, eff.grantOddity, 0);
-      }
+      if (Array.isArray(eff.grantOddity)) eff.grantOddity.forEach(id => grantOddity(state, id, 0));
+      else grantOddity(state, eff.grantOddity, 0);
     }
     if (eff.upgradeOddityRank) {
-      for (const id in eff.upgradeOddityRank) {
-        grantOddity(state, id, eff.upgradeOddityRank[id]);
-      }
+      for (const id in eff.upgradeOddityRank) grantOddity(state, id, eff.upgradeOddityRank[id]);
     }
     if (eff.flag) state.flags[eff.flag] = true;
     if (eff.npc) {
@@ -612,8 +673,9 @@
     if (eff.hp) state.hp = clamp(state.hp + eff.hp, 0, 100);
     if (eff.sanity) state.sanity = clamp(state.sanity + eff.sanity, 0, 100);
     if (eff.stamina) state.stamina = clamp(state.stamina + eff.stamina, 0, 100);
-    if (eff.food) state.food = Math.max(0, state.food + eff.food);
-    if (eff.water) state.water = Math.max(0, state.water + eff.water);
+    const scavMult = (ev.category === 'scavenge' && hasAllyPerk(state, 'tieshi')) ? 1.25 : 1.0;
+    if (eff.food) state.food = Math.max(0, state.food + (eff.food > 0 ? Math.round(eff.food * scavMult) : eff.food));
+    if (eff.water) state.water = Math.max(0, state.water + (eff.water > 0 ? Math.round(eff.water * scavMult) : eff.water));
     if (eff.power) state.power = clamp(state.power + eff.power, 0, getPowerCap(state));
     if (eff.cigarettes) state.cigarettes = Math.max(0, state.cigarettes + eff.cigarettes);
     if (eff.parts) state.parts = Math.max(0, state.parts + eff.parts);
@@ -641,9 +703,7 @@
   function triggerScavenge(state) {
     if (state.gameOver) return { ok: false, msg: 'Trò chơi đã kết thúc.' };
     if (state.activeEvent) return { ok: false, msg: 'Hãy xử lý sự kiện hiện tại trước!' };
-    if (state.scavengeCooldownHours > 0) {
-      return { ok: false, msg: `Vừa sưu tầm xong, chờ ${state.scavengeCooldownHours}h nữa.` };
-    }
+    if (state.scavengeCooldownHours > 0) return { ok: false, msg: `Vừa sưu tầm xong, chờ ${state.scavengeCooldownHours}h nữa.` };
     if (state.stamina < 10) return { ok: false, msg: 'Thể lực không đủ để dừng xe sưu tầm!' };
 
     state.scavengeCooldownHours = 4;
@@ -697,6 +757,7 @@
     let chance = zone.anomalyRate + (state.isNight ? 0.08 : 0.05);
     if (state.convoyGap > 50) chance += 0.12;
     if (state.smokeVeilHours > 0) chance *= 0.45;
+    if (hasAllyPerk(state, 'chuche')) chance *= 0.85;
     if (state.driveMode === 'camp' && !state.isNight) chance *= 0.7;
 
     if (Math.random() < chance) {
@@ -723,7 +784,8 @@
       state.distanceKm = Data.GOAL_KM;
       state.gameOver = 'victory';
       state.paused = true;
-      addLog(state, 'system', '【PHÁ CỤC THÀNH CÔNG!】 Xuyên qua Thập Bát Tầng Địa Ngục tiến tới Thế Giới Chân Thật (Chương 1786)!');
+      const tier = getSequenceTiers(state)[state.sequenceLevel];
+      addLog(state, 'system', `【DANH SÁCH 9 THÀNH THẦN!】 Chạm tới Thế Giới Chân Thật trên đỉnh ${tier.name} — và đôi mắt Danh Sách 0 đang dõi theo!`);
       return 'victory';
     }
     if (state.convoyGap >= 100) {
@@ -776,6 +838,7 @@
     const hasSunglasses = state.oddities.sunglasses !== undefined;
     const hasButterfly = state.oddities.butterfly !== undefined;
     const hasBlackheart = state.oddities.blackheart !== undefined;
+    const hasGodshard = state.oddities.godshard !== undefined;
 
     state.hour += 1;
     let newDay = false;
@@ -788,20 +851,20 @@
     state.isNight = isNightHour(state.hour);
 
     if (state.smokeVeilHours > 0) state.smokeVeilHours = Math.max(0, state.smokeVeilHours - 1);
+    if (state.godDomainCooldown > 0) state.godDomainCooldown = Math.max(0, state.godDomainCooldown - 1);
     if (state.mechanicCooldownHours > 0) state.mechanicCooldownHours = Math.max(0, state.mechanicCooldownHours - 1);
     if (state.scavengeCooldownHours > 0) state.scavengeCooldownHours = Math.max(0, state.scavengeCooldownHours - 1);
     if (state.randomEventCooldown > 0) state.randomEventCooldown = Math.max(0, state.randomEventCooldown - 1);
 
-    if (state.hour === 5 || state.hour === 20 || state.hour % 4 === 0) {
-      state.weather = pickRandomWeather(state);
-    }
+    if (state.hour === 5 || state.hour === 20 || state.hour % 4 === 0) state.weather = pickRandomWeather(state);
 
     if (state.hour % 3 === 0) {
       const talkers = [];
       if (state.oddities.baiguishi !== undefined) talkers.push('baiguishi');
       if (state.oddities.cleaver !== undefined) talkers.push('cleaver');
       if (state.oddities.blackwuchang !== undefined) talkers.push('blackwuchang');
-      if (talkers.length > 0 && Math.random() < 0.3) {
+      if (state.oddities.godshard !== undefined) talkers.push('godshard');
+      if (talkers.length > 0 && Math.random() < 0.32) {
         const oid = talkers[Math.floor(Math.random() * talkers.length)];
         const odef = Data.ODDITIES.find(o => o.id === oid);
         const r = odef.ranks[state.oddities[oid]];
@@ -825,13 +888,12 @@
     let foodDrain = state.driveMode === 'boost' ? 0.95 : (state.driveMode === 'camp' ? 0.45 : 0.65);
     let waterDrain = state.driveMode === 'boost' ? 1.1 : (state.driveMode === 'camp' ? 0.5 : 0.72);
     if (state.weather === 'sandstorm' || state.weather === 'sunny') waterDrain += 0.15;
-
     state.food = Math.max(0, state.food - foodDrain);
     state.water = Math.max(0, state.water - waterDrain);
 
     if (state.driveMode === 'camp') {
       state.stamina = clamp(state.stamina + 9.5, 0, 100);
-      state.hp = clamp(state.hp + 1.2 + blanketLv * 0.5 + (hasButterfly ? 1.0 : 0), 0, 100);
+      state.hp = clamp(state.hp + 1.2 + blanketLv * 0.5 + (hasButterfly ? 1.0 : 0) + (hasAllyPerk(state, 'xuwan_fan') ? 1.0 : 0), 0, 100);
       state.sanity = clamp(state.sanity + 1.2 + blanketLv * 0.4, 0, 100);
     } else {
       let stamCost = veh.staminaCost;
@@ -856,14 +918,8 @@
       state.power = clamp(state.power - pCost, 0, powerCap);
     }
 
-    if (state.food <= 0) {
-      state.hp = clamp(state.hp - 2.4, 0, 100);
-      state.stamina = clamp(state.stamina - 3, 0, 100);
-    }
-    if (state.water <= 0) {
-      state.hp = clamp(state.hp - 3.2, 0, 100);
-      state.sanity = clamp(state.sanity - 1.5, 0, 100);
-    }
+    if (state.food <= 0) { state.hp = clamp(state.hp - 2.4, 0, 100); state.stamina = clamp(state.stamina - 3, 0, 100); }
+    if (state.water <= 0) { state.hp = clamp(state.hp - 3.2, 0, 100); state.sanity = clamp(state.sanity - 1.5, 0, 100); }
 
     let envSanityLoss = 0;
     let envHpLoss = 0;
@@ -872,32 +928,30 @@
       envSanityLoss += 0.9 * blanketMult * (hasButterfly ? 0.75 : 1.0);
     }
     if (state.weather === 'bloodmoon') {
+      const bloodMult = state.sequenceBranch === 'bloodmoon' && state.sequenceLevel >= 4 ? 0.1 : 1.0;
       const canopyMult = [1.0, 0.75, 0.5, 0.25][canopyLv] || 1;
       const lanternMult = hasLantern ? 0.55 : 1.0;
       const sunMult = hasSunglasses ? 0.65 : 1.0;
-      const seqResist = 1 - Math.min(0.65, state.sequenceLevel * 0.11);
-      envSanityLoss += 2.2 * canopyMult * lanternMult * sunMult * seqResist;
+      const seqResist = 1 - Math.min(0.75, state.sequenceLevel * 0.1);
+      envSanityLoss += 2.2 * bloodMult * canopyMult * lanternMult * sunMult * seqResist;
     } else if (state.weather === 'mist' && !veh.mistImmune) {
-      const lanternMult = hasLantern ? 0.55 : 1.0;
-      envSanityLoss += 1.0 * lanternMult;
+      envSanityLoss += 1.0 * (hasLantern ? 0.55 : 1.0);
     } else if (state.weather === 'sandstorm') {
       const canopyMult = [1.0, 0.75, 0.5, 0.25][canopyLv] || 1;
-      const sunMult = hasSunglasses ? 0.65 : 1.0;
-      envHpLoss += 1.3 * canopyMult * sunMult;
+      const pinkMult = hasAllyPerk(state, 'pinkgirl') ? 0.75 : 1.0;
+      envHpLoss += 1.3 * canopyMult * (hasSunglasses ? 0.65 : 1.0) * pinkMult;
     }
 
     if (hasBlackheart) envSanityLoss *= 0.65;
-    if (state.smokeVeilHours > 0) {
-      envSanityLoss *= 0.25;
-      envHpLoss *= 0.4;
-    }
+    if (hasGodshard) { envSanityLoss *= 0.5; envHpLoss *= 0.6; }
+    if (state.distanceKm >= 2600 && hasAllyPerk(state, 'xuwan_fan')) envSanityLoss *= 0.7;
+    if (state.sequenceLevel >= 9) { envSanityLoss *= 0.15; envHpLoss *= 0.25; }
+    if (state.smokeVeilHours > 0) { envSanityLoss *= 0.25; envHpLoss *= 0.4; }
 
     if (state.convoyGap >= 65) {
       envSanityLoss += 2.6;
       envHpLoss += 1.5;
-      if (state.hour % 2 === 0) {
-        addLog(state, 'danger', 'CẢNH BÁO: Bạn đang tụt lại quá xa đoàn xe! Sương mù quỷ dị đang áp sát!');
-      }
+      if (state.hour % 2 === 0) addLog(state, 'danger', 'CẢNH BÁO: Tụt lại quá xa đoàn xe! Sương mù quỷ dị đang áp sát!');
     }
 
     state.sanity = clamp(state.sanity - envSanityLoss, 0, 100);
@@ -906,9 +960,7 @@
     let upgraded = null;
     if (state.activeUpgrade) {
       state.activeUpgrade.hoursLeft -= 1;
-      if (state.activeUpgrade.hoursLeft <= 0) {
-        upgraded = finishActiveUpgrade(state);
-      }
+      if (state.activeUpgrade.hoursLeft <= 0) upgraded = finishActiveUpgrade(state);
     }
 
     if (newDay) {
@@ -934,10 +986,8 @@
   }
 
   function stepSimulation(state, dtSeconds) {
-    if (!state.started || state.paused || state.activeEvent || state.gameOver) {
-      return { ticked: false };
-    }
-    const hoursPerRealSec = 0.48 * (state.speedMult || 1);
+    if (!state.started || state.paused || state.activeEvent || state.gameOver) return { ticked: false };
+    const hoursPerRealSec = 0.54 * (state.speedMult || 1);
     state.hourProgress += dtSeconds * hoursPerRealSec;
     let ticked = false;
     let lastTick = null;
@@ -951,13 +1001,8 @@
 
   function saveState(state) {
     try {
-      if (typeof localStorage !== 'undefined') {
-        localStorage.setItem(SAVE_KEY, JSON.stringify(state));
-        return true;
-      }
-    } catch (e) {
-      return false;
-    }
+      if (typeof localStorage !== 'undefined') { localStorage.setItem(SAVE_KEY, JSON.stringify(state)); return true; }
+    } catch (e) { return false; }
     return false;
   }
 
@@ -967,20 +1012,16 @@
         const raw = localStorage.getItem(SAVE_KEY);
         if (!raw) return null;
         const parsed = JSON.parse(raw);
-        if (parsed && (parsed.version === 1 || parsed.version === 2)) {
+        if (parsed && (parsed.version === 1 || parsed.version === 2 || parsed.version === 3)) {
           return migrateState(parsed);
         }
       }
-    } catch (e) {
-      return null;
-    }
+    } catch (e) { return null; }
     return null;
   }
 
   function clearSave() {
-    try {
-      if (typeof localStorage !== 'undefined') localStorage.removeItem(SAVE_KEY);
-    } catch (e) {}
+    try { if (typeof localStorage !== 'undefined') localStorage.removeItem(SAVE_KEY); } catch (e) {}
   }
 
   const Engine = {
@@ -989,6 +1030,10 @@
     getZone,
     getPowerCap,
     getResourceCap,
+    getSequenceBranch,
+    getSequenceTiers,
+    getActiveAllyPerks,
+    hasAllyPerk,
     getModuleCost,
     getVehicleUpgradeCost,
     getSequenceCost,
@@ -1004,6 +1049,7 @@
     startModuleUpgrade,
     grantOddity,
     finishActiveUpgrade,
+    chooseSequenceBranch,
     unlockOrUpgradeSequence,
     useSmokeSkill,
     forgeOrUpgradeOddity,

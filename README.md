@@ -1,19 +1,18 @@
 # Chuỗi Lộ Trình: Đừng Tụt Lại! (序列公路：不要掉队！)
 
-Game mô phỏng sinh tồn hậu tận thế trên trình duyệt, lấy cảm hứng từ tiểu thuyết **《序列公路：不要掉队！》** (*Sơn Hải Hô Khiếu*) — bám sát cốt truyện tới **Chương 1786**.
+Game mô phỏng sinh tồn hậu tận thế trên trình duyệt, lấy cảm hứng từ tiểu thuyết **《序列公路：不要掉队！》** (*Sơn Hải Hô Khiếu*) — bám sát cốt truyện tới **Chương 1786** và mở rộng theo đúng văn phong tác giả thẳng lên **Danh Sách 9 (Thành Thần) & bóng dáng Danh Sách 0**!
 
 > **Chơi trực tuyến (GitHub Pages):** https://hajitran.github.io/sequence-highway-sim/
 
 ## Tính năng nổi bật
-- **12 khu vực · 3.000 km:** Từ *Ngoại Ô Giang Thành* → *Thị Trấn Hạnh Hoa* → *Thôn Trường Thọ* → *Sa Mạc Phong Sa* → *Ốc Đảo Truyền Thuyết* → *Bách Quỷ Chi Lộ* → *Vân Trung & Rừng Thi Đầu Người* → *Khu Giam Thiên Thủ Giám Ngục* → *Thành Phố Cơ Giới* → *Phù Đô · Quỷ Dị Triều Tịch* → *Kho Dị Thường & Vô Hạn Quỷ Vực* → *Thập Bát Tầng Địa Ngục*.
-- **Hai Thiết Luật sinh tồn:**
-  - *Thiết Luật 1:* **Đừng tụt lại!** Nếu khoảng cách tụt lại chạm 100%, sương mù quỷ dị sẽ nuốt chửng bạn.
-  - *Thiết Luật 2:* Tích trữ vật tư, nâng cấp *Xe Đạp Thồ Nhị Bát* → *Quái Vật Bán Tải Tối Thượng (#00785)* cùng 6 mô-đun nâng cấp.
-- **Con Đường Siêu Phàm · Yên Chi Sứ Đồ (Chuỗi 1 → 6):** *Yên Đồ* → *Vụ Chướng Sư* → *Mê Vụ Chi Chủ · Huyết Đồng* → *Khủng Cụ Sứ Giả* → *Phá Hư Dị Giả* → *Phá Cục Giả*.
-- **12 Kỳ Vật đánh số (Ch.1 → Ch.1786):** *#00001 Hắc Vô Thường*, *#00049 Hắc Tâm*, *#00213 Chấp Niệm 0213*, *#00777 Bách Quỷ Thực*, *#00785 Quái Vật Bán Tải*, *#01257 Radio Nghe Lén*, *#01956 Ngạ Quỷ Đạo*, *#01986 Tăng Ác*, *#02750 Đèn Lồng Tị Vụ*, *#02929 Kẹp Tóc Bướm*, *#03200 Bật Lửa*, *#15988 Kính Râm*.
-- **45 sự kiện (18 cốt truyện chính + 27 sự kiện ngẫu nhiên)** & **7 nhân vật đồng hành**.
-- **Giao diện Tactical CRT Cockpit:** Bầu không khí đổi theo *Huyết Nguyệt* / *Sương Mù* / *Vực Thẳm*, hiệu ứng canvas 2D parallax + xúc tu bóng tối, âm thanh Web Audio API, lưu tiến trình tự động qua `localStorage`.
-- **100% tĩnh & offline-ready:** Không phụ thuộc thư viện hay server ngoài.
+- **15 khu vực · 4.500 km:** Từ *Ngoại Ô Giang Thành* → *Thị Trấn Hạnh Hoa* → *Thôn Trường Thọ* → *Sa Mạc Phong Sa* → *Ốc Đảo Truyền Thuyết* → *Bách Quỷ Chi Lộ* → *Vân Trung & Rừng Thi Đầu Người* → *Khu Giam Thiên Thủ Giám Ngục* → *Thành Phố Cơ Giới* → *Phù Đô · Quỷ Dị Triều Tịch* → *Kho Dị Thường & Vô Hạn Quỷ Vực* → *Thập Bát Tầng Địa Ngục (Tầng 5)* → *Thu & Đông Quỷ Thần Điện* → *Trùng Động #00002* → *Thế Giới Chân Thật · Thần Vị Chi Môn*.
+- **Con Đường Siêu Phàm · Sơ Đồ SVG Tương Tác (Danh Sách 1 → 9 → ???):**
+  - **Cây Nhánh (3 nhánh từ DS3):** *Mê Vụ · Phá Cục* (chính tuyến Trần Dã), *Yên Sứ Thuần Khiết*, và *Huyết Nguyệt Chi Chủ* (nhánh cấm kỵ thứ 3).
+  - **4 Đường Thành Thần:** so sánh song song lộ trình DS1 → DS9 của *Mê Vụ*, *Huyết Nguyệt*, *Kiếm Tiên · Diệt Sinh*, và *Lĩnh Lộ Giả*.
+  - Kỹ năng tối thượng **`Thần Vực` (`G`)** mở khóa ở Danh Sách 7+.
+- **13 Kỳ Vật đánh số liên kết chặt với cốt truyện:** *#00001 Hắc Vô Thường*, *#00002 Mảnh Thần Cách*, *#00049 Hắc Tâm*, *#00088 Bách Quỷ Thực (Thí Thần Đao)*, *#00199 Quái Vật Bán Tải*, *#00213 Chấp Niệm 0213*, *#00988 Radio Nghe Lén*, *#01956 Ngạ Quỷ Đạo*, *#01986 Tăng Ác* (có thể hiến tế đúc *Bách Quỷ Thực* nhận buff vĩnh viễn *Tàn Hồn Tăng Ác +15% KP*!), *#02750 Đèn Lồng Tị Vụ*, *#02929 Kẹp Tóc Bướm*, *#03200 Bật Lửa*, *#15988 Kính Râm*.
+- **56 sự kiện (25 cốt truyện chính + 31 sự kiện ngẫu nhiên)** gắn kết trực tiếp với Kỳ Vật, nhánh Siêu Phàm, cờ vỏ bọc *Thợ Cơ Khí Giả* và **7 nhân vật đồng hành** (kích hoạt **6 Phúc Lợi Đồng Minh** ở +45 thiện cảm).
+- **Giao diện Tactical CRT Cockpit:** Bầu không khí đổi theo *Huyết Nguyệt* / *Sương Mù* / *Vực Thẳm* / *Chân Trời Thần Vị*, canvas 2D parallax + xúc tu bóng tối + hào quang Thành Thần, Web Audio API, lưu tự động qua `localStorage` (tự động migrate save v1/v2 → v3).
 
 ## Phím tắt nhanh
 | Phím | Chức năng |
@@ -24,6 +23,7 @@ Game mô phỏng sinh tồn hậu tận thế trên trình duyệt, lấy cảm 
 | `C` | Hút thuốc hồi tinh thần |
 | `V` | Kỹ năng *Yên Ẩn* |
 | `X` | Kỹ năng *Yên Trảm* |
+| `G` | Kỹ năng tối thượng *Thần Vực* (DS7+) |
 | `H` | Dùng thuốc men |
 | `Esc` | Đóng cẩm nang |
 

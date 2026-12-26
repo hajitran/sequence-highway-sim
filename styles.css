@@ -502,6 +502,132 @@ body[data-weather="bloodmoon"] .brand-dot {
   border-color: #475569;
 }
 
+.quick-btn.mythic-btn {
+  border-color: rgba(245, 158, 11, 0.72);
+  color: #fde68a;
+  background: linear-gradient(135deg, rgba(120, 53, 15, 0.38), rgba(127, 29, 29, 0.28));
+}
+
+.quick-btn.mythic-btn:hover:not(:disabled) {
+  border-color: #fbbf24;
+  box-shadow: 0 0 14px rgba(245, 158, 11, 0.35);
+}
+
+/* INTERACTIVE SVG PATHWAY TREE */
+.pathway-graph-wrap {
+  background: radial-gradient(ellipse at top, rgba(34, 211, 238, 0.08), rgba(7, 11, 19, 0.96) 65%);
+  border: 1px solid var(--border-bright);
+  border-radius: 10px;
+  padding: 10px;
+  overflow-x: auto;
+  margin-bottom: 10px;
+}
+
+.pathway-svg {
+  display: block;
+  width: 100%;
+  min-width: 580px;
+  height: auto;
+}
+
+.path-edge {
+  fill: none;
+  stroke: rgba(100, 116, 139, 0.42);
+  stroke-width: 2;
+  transition: stroke 0.2s, stroke-width 0.2s;
+}
+
+.path-edge.active {
+  stroke-width: 3;
+  filter: drop-shadow(0 0 4px currentColor);
+}
+
+.path-edge.seq0 {
+  stroke: rgba(244, 63, 94, 0.45);
+  stroke-dasharray: 5 4;
+}
+
+.path-node {
+  cursor: pointer;
+  transition: opacity 0.15s ease;
+}
+
+.path-node rect {
+  fill: #0f1726;
+  stroke: #334155;
+  stroke-width: 1.4;
+  rx: 7;
+  transition: stroke 0.15s, fill 0.15s;
+}
+
+.path-node:hover rect {
+  fill: #18253a;
+  stroke: #94a3b8;
+}
+
+.path-node.unlocked rect {
+  fill: #102437;
+  stroke-width: 2;
+}
+
+.path-node.current rect {
+  stroke-width: 2.6;
+  filter: drop-shadow(0 0 7px rgba(34, 211, 238, 0.55));
+}
+
+.path-node.selected rect {
+  stroke: #fbbf24 !important;
+  stroke-width: 2.8 !important;
+}
+
+.path-node.godhood rect {
+  fill: rgba(120, 53, 15, 0.36);
+  stroke: #f59e0b;
+}
+
+.path-node.seq0 rect {
+  fill: rgba(88, 12, 32, 0.35);
+  stroke: #f43f5e;
+  stroke-dasharray: 4 3;
+}
+
+.path-node-lv {
+  font-size: 9px;
+  font-weight: 800;
+  font-family: 'Cascadia Code', Consolas, monospace;
+  fill: #94a3b8;
+}
+
+.path-node-name {
+  font-size: 10.5px;
+  font-weight: 700;
+  fill: #f1f5f9;
+}
+
+.path-col-title {
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.path-col-sub {
+  font-size: 9.5px;
+  fill: #94a3b8;
+}
+
+.pathway-inspector {
+  background: linear-gradient(135deg, rgba(15, 23, 38, 0.96), rgba(30, 20, 44, 0.4));
+  border: 1px solid var(--border-bright);
+  border-left: 3px solid var(--cyan);
+  border-radius: 9px;
+  padding: 11px 13px;
+  font-size: 12.5px;
+  margin-bottom: 12px;
+}
+
+.pathway-inspector .row-flex {
+  align-items: flex-start;
+}
+
 kbd {
   display: inline-block;
   font-size: 9.5px;

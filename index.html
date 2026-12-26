@@ -26,14 +26,14 @@
       <div class="progress-block">
         <div class="progress-meta">
           <span id="zoneLabel" class="zone-label-top">Ngoại Ô Giang Thành</span>
-          <span id="distLabel" class="mono-num">0 / 3000 km</span>
+          <span id="distLabel" class="mono-num">0 / 4500 km</span>
         </div>
         <div class="progress-track milestone-track">
           <div id="distBar" class="progress-fill"></div>
-          <span class="track-tick" style="left:25%"></span>
-          <span class="track-tick" style="left:50%"></span>
-          <span class="track-tick" style="left:75%"></span>
-          <span class="track-tick abyss-tick" style="left:86.6%"></span>
+          <span class="track-tick" style="left:27%" title="Bách Quỷ Thực (1.220 km)"></span>
+          <span class="track-tick" style="left:48%" title="Thành Phố Cơ Giới (2.140 km)"></span>
+          <span class="track-tick" style="left:65%" title="Thập Bát Tầng Địa Ngục · Ch.1786 (2.940 km)"></span>
+          <span class="track-tick abyss-tick" style="left:85%" title="Trùng Động #00002 · DS8–9 (3.820 km)"></span>
         </div>
       </div>
 
@@ -84,6 +84,7 @@
         <button id="btnSmokeCalm" class="quick-btn" title="Phím C">🚬 Hút Thuốc <kbd>C</kbd></button>
         <button id="btnSmokeVeil" class="quick-btn seq-btn" title="Phím V">💨 Yên Ẩn <kbd>V</kbd></button>
         <button id="btnSmokeBlade" class="quick-btn seq-btn" title="Phím X">⚔️ Yên Trảm <kbd>X</kbd></button>
+        <button id="btnSmokeDomain" class="quick-btn seq-btn mythic-btn" title="Phím G (Danh Sách 7+)">👑 Thần Vực <kbd>G</kbd></button>
         <button id="btnUseMed" class="quick-btn" title="Phím H">💊 Thuốc <kbd>H</kbd></button>
         <button id="btnQuickLoan" class="quick-btn sys-btn">💳 Vay 300 KP</button>
       </div>
@@ -216,6 +217,15 @@
         <div id="tab-sequence" class="tab-pane">
           <div id="sequenceBox" class="sub-card"></div>
           <div class="section-header-row">
+            <h4 class="section-subtitle" style="margin:0">SƠ ĐỒ CON ĐƯỜNG SIÊU PHÀM (DANH SÁCH 1 → 9 → ???)</h4>
+            <div class="filter-pills pathway-filters" role="group" aria-label="Chế độ xem sơ đồ">
+              <button data-path-view="tree" class="filter-pill active">🌳 Cây Nhánh (3 Nhánh)</button>
+              <button data-path-view="world" class="filter-pill">🌌 4 Đường Thành Thần</button>
+            </div>
+          </div>
+          <div id="pathwayGraphWrap" class="pathway-graph-wrap"></div>
+          <div id="pathwayInspector" class="pathway-inspector"></div>
+          <div class="section-header-row" style="margin-top:14px">
             <h4 class="section-subtitle" style="margin:0">BỘ SƯU TẬP KỲ VẬT (Số càng nhỏ càng mạnh)</h4>
             <div class="filter-pills oddity-filters" role="group" aria-label="Lọc Kỳ Vật">
               <button data-odd-filter="all" class="filter-pill active">Tất Cả</button>
@@ -251,7 +261,7 @@
         <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
       </div>
       <h1 class="intro-title">CHUỖI LỘ TRÌNH:<br /><span>ĐỪNG TỤT LẠI!</span></h1>
-      <div class="intro-cn">序列公路：不要掉队！ · Ch.1 → Ch.1786</div>
+      <div class="intro-cn">序列公路：不要掉队！ · Ch.1 → Ch.1786 → DS9 Thành Thần</div>
       <p class="intro-quote">
         “Zzz... Hiện tại là 10:23 ngày 13/10/2030. Thượng Hỗ đã thất thủ trở thành vùng cấm!
         Đừng nhìn thẳng Huyết Nguyệt quá 3 giây, đừng chào hỏi cái bóng dưới đèn đường, đừng tin người thân đã chết sống lại!
@@ -264,7 +274,7 @@
         </div>
         <div class="law-card">
           <div class="law-num">THIẾT LUẬT 2</div>
-          <div>Tích trữ vật tư, tiến hóa <em>Xe Đạp Nhị Bát</em> → <em>Quái Vật Bán Tải #00785</em> và đột phá <em>Chuỗi Siêu Phàm</em>!</div>
+          <div>Tích trữ vật tư, tiến hóa <em>Xe Đạp Nhị Bát</em> → <em>Quái Vật Bán Tải #00199</em> và đăng lâm <em>Danh Sách 9 Thành Thần</em>!</div>
         </div>
       </div>
       <div class="diff-select">
@@ -279,7 +289,7 @@
       </div>
       <div class="modal-actions">
         <button id="btnContinueSave" class="secondary-btn hidden">Tiếp Tục Bản Lưu</button>
-        <button id="btnStartGame" class="primary-btn large">BẮT ĐẦU HÀNH TRÌNH (0 / 3000 km)</button>
+        <button id="btnStartGame" class="primary-btn large">BẮT ĐẦU HÀNH TRÌNH (0 / 4500 km)</button>
       </div>
     </div>
   </div>
@@ -315,7 +325,7 @@
       <div class="modal-badge">CẨM NANG SINH TỒN</div>
       <h2 class="modal-title">Quy Tắc Trên Quốc Lộ Chuỗi Siêu Phàm</h2>
       <div class="guide-content">
-        <h4>1. Hai Thiết Luật Của Đoàn Xe (0 → 3.000 km · 12 Khu Vực)</h4>
+        <h4>1. Hai Thiết Luật Của Đoàn Xe (0 → 4.500 km · 15 Khu Vực)</h4>
         <p>• <strong>Đừng tụt lại:</strong> Đoàn xe di chuyển từ 05:00 đến 21:00 và cắm trại ban đêm. Nếu thanh <em>Tụt Lại</em> chạm 100%, bạn sẽ bị sương mù quỷ dị nuốt chửng.</p>
         <p>• <strong>Tích trữ vật tư:</strong> Lương thực, Nước sạch và Thuốc lá giúp bạn sống sót và giao dịch trong đoàn xe.</p>
         <h4>2. Hệ Thống Nâng Cấp &amp; Điểm Sát Lục (KP)</h4>
@@ -323,10 +333,10 @@
         <p>• Dùng <strong>Linh Kiện Xe</strong> khi nâng cấp phương tiện giúp giảm tới <strong>35% KP</strong>.</p>
         <p>• Kiếm KP bằng cách: hạ kẻ cướp/kẻ trộm, dùng quy tắc hoặc Kỳ Vật đả thương Quỷ Dị, chọn phương án đối phó của Hệ Thống, hoặc thi triển <em>Yên Trảm</em>.</p>
         <h4>3. Chuỗi Siêu Phàm &amp; Kỳ Vật</h4>
-        <p>• Bên ngoài bạn đóng vai <strong>Chuỗi Thợ Cơ Khí Giả</strong>; thực chất bạn tu luyện <strong>Con Đường Siêu Phàm · Yên Chi Sứ Đồ</strong> (Chuỗi 1 Yên Đồ → Chuỗi 6 Phá Cục Giả).</p>
-        <p>• Bộ sưu tập gồm <strong>12 Kỳ Vật</strong> bám sát tới chương 1786 (#00001 Hắc Vô Thường, #00049 Hắc Tâm, #00213 Chấp Niệm, #00777 Bách Quỷ Thực, #00785 Quái Vật Bán Tải...).</p>
+        <p>• Bên ngoài bạn đóng vai <strong>Thợ Cơ Khí Giả</strong>; thực chất bạn đi trên <strong>Con Đường Siêu Phàm · Yên Chi Sứ Đồ</strong> với <strong>3 nhánh rẽ từ DS3 → Danh Sách 9 (Thành Thần)</strong>.</p>
+        <p>• Bộ sưu tập gồm <strong>13 Kỳ Vật</strong> (#00001 Hắc Vô Thường, #00002 Mảnh Thần Cách, #00049 Hắc Tâm, #00088 Bách Quỷ Thực, #00199 Quái Vật Bán Tải...).</p>
         <h4>4. Phím Tắt Nhanh</h4>
-        <p><kbd>Space</kbd> Tạm dừng/Tiếp tục · <kbd>1</kbd>–<kbd>4</kbd> Chế độ lái · <kbd>E</kbd> Sưu tầm · <kbd>C</kbd> Hút thuốc · <kbd>V</kbd> Yên Ẩn · <kbd>X</kbd> Yên Trảm · <kbd>H</kbd> Dùng thuốc · <kbd>Esc</kbd> Đóng cẩm nang.</p>
+        <p><kbd>Space</kbd> Tạm dừng · <kbd>1</kbd>–<kbd>4</kbd> Chế độ lái · <kbd>E</kbd> Sưu tầm · <kbd>C</kbd> Hút thuốc · <kbd>V</kbd> Yên Ẩn · <kbd>X</kbd> Yên Trảm · <kbd>G</kbd> Thần Vực (DS7+) · <kbd>H</kbd> Dùng thuốc · <kbd>Esc</kbd> Đóng cẩm nang.</p>
       </div>
       <div class="modal-actions">
         <button id="btnCloseGuide" class="primary-btn">Đã Hiểu</button>

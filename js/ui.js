@@ -11,6 +11,8 @@
   let usePartsDiscount = true;
   let activeLogFilter = 'all';
   let activeOddityFilter = 'all';
+  let activePathView = 'tree'; // tree | world
+  let selectedPathNode = { branch: 'mist', lv: 1 };
   let lastFrameTime = performance.now();
   let toastTimer = null;
 
@@ -72,7 +74,7 @@
     // Sequence & Oddity tab: affordable breakthrough or forge/upgrade
     let seqReady = false;
     const sCost = Engine.getSequenceCost(state);
-    if (sCost && state.kp >= sCost.kpCost && state.cigarettes >= sCost.cigCost) seqReady = true;
+    if (sCost && state.kp >= sCost.kpCost && state.cigarettes >= sCost.cigCost && state.anomalyMat >= sCost.matCost) seqReady = true;
     if (!seqReady) {
       for (const odd of Data.ODDITIES) {
         const rank = state.oddities[odd.id];
@@ -164,6 +166,13 @@
     $('btnSmokeCalm').disabled = state.cigarettes < 1 || !!state.gameOver;
     $('btnSmokeVeil').disabled = state.sequenceLevel < 1 || state.cigarettes < 2 || !!state.gameOver;
     $('btnSmokeBlade').disabled = state.sequenceLevel < 3 || state.cigarettes < 3 || !!state.gameOver;
+    const domBtn = $('btnSmokeDomain');
+    if (domBtn) {
+      domBtn.disabled = state.sequenceLevel < 7 || state.godDomainCooldown > 0 || state.cigarettes < 5 || !!state.gameOver;
+      domBtn.innerHTML = state.godDomainCooldown > 0
+        ? `👑 Hồi ${state.godDomainCooldown}h`
+        : '👑 Thần Vực <kbd>G</kbd>';
+    }
     $('btnUseMed').disabled = state.meds < 1 || state.hp >= 100 || !!state.gameOver;
 
     const loanBtn = $('btnQuickLoan');
@@ -228,16 +237,21 @@
     const dots = Array.from({ length: Data.VEHICLES.length }, (_, i) =>
       `<span class="tier-dot ${i <= state.vehicleTier ? 'filled' : ''}"></span>`
     ).join('');
+    const pickupDef = Data.ODDITIES.find(o => o.id === 'pickup');
+    const pickupRank = state.oddities.pickup !== undefined && pickupDef ? pickupDef.ranks[state.oddities.pickup] : null;
     $('vehicleSummary').innerHTML = `
-      <div><strong>${veh.name}</strong> <span class="muted">(${veh.cn})</span></div>
+      <div><strong>${veh.name}</strong>${pickupRank ? ` <span class="oddity-rank-badge ${pickupRank.rankVal <= 1000 ? 'top1000' : ''}">${pickupRank.num}</span>` : ''} <span class="muted">(${veh.cn})</span></div>
       <div class="tier-dots" title="Cấp ${state.vehicleTier}/${Data.VEHICLES.length - 1}">${dots}</div>
       <div class="muted" style="margin-top:5px">Tốc độ: ${veh.speed} km/h · Thủ: ${veh.defense} · Khoang: ${veh.cargo}${veh.mistImmune ? ' · Miễn nhiễm sương' : ''}</div>
     `;
 
     const buffs = [];
-    if (state.flags.mechanicCover) buffs.push('🔧 Thợ Cơ Khí Giả');
+    if (state.flags.mechanicCover) buffs.push('🔧 Thợ Cơ Khí Giả (+50%)');
+    if (state.flags.tributeZengwu) buffs.push('🔥 Tàn Hồn Tăng Ác (+15% KP)');
     if (state.smokeVeilHours > 0) buffs.push(`💨 Yên Ẩn (${state.smokeVeilHours}h)`);
-    if (state.sequenceLevel > 0) buffs.push(`🚬 Yên Đồ Lv${state.sequenceLevel}`);
+    if (state.sequenceLevel > 0) buffs.push(`🚬 DS${state.sequenceLevel}${state.sequenceLevel === 9 ? ' Thành Thần' : ''}`);
+    const activeAllies = Engine.getActiveAllyPerks(state).length;
+    if (activeAllies > 0) buffs.push(`🤝 ${activeAllies} Phúc Lợi Đồng Minh`);
     if (Object.keys(state.oddities).length > 0) buffs.push(`🔮 ${Object.keys(state.oddities).length} Kỳ Vật`);
     if (state.loan.defaulted) buffs.push('⚠️ Khóa Nâng Cấp');
     $('buffList').innerHTML = buffs.map(b => `<span class="buff-tag">${b}</span>`).join('');
@@ -397,33 +411,210 @@
     });
   }
 
+  function renderPathwayGraph() {
+    const wrap = $('pathwayGraphWrap');
+    const inspector = $('pathwayInspector');
+    if (!wrap || !inspector) return;
+
+    const branchObj = Engine.getSequenceBranch(state);
+    const activeBranchId = branchObj.id;
+
+    if (activePathView === 'tree') {
+      // Tree View: DS1 -> DS2 -> 3-Branch Fork (DS3 -> DS9) -> Mysterious DS0 ???
+      const W = 720;
+      const H = 610;
+      const branchOrder = ['mist', 'ash', 'bloodmoon'];
+      const colX = { mist: 135, ash: 360, bloodmoon: 585 };
+      const rowY = lv => 555 - ((lv - 1) * 56); // DS1 at 555, DS9 at 107
+      const nodeW = 152;
+      const nodeH = 34;
+
+      let edges = '';
+      let nodes = '';
+
+      // DS0 ??? apex node
+      edges += branchOrder.map(bid => {
+        const b = Data.PATHWAY_BRANCHES[bid];
+        return `<path class="path-edge seq0" d="M${colX[bid]},${rowY(9) - nodeH / 2} C${colX[bid]},65 360,72 360,52" />`;
+      }).join('');
+
+      // Base edges DS1 -> DS2 -> 3 branches at DS3
+      const e12Active = state.sequenceLevel >= 2;
+      edges += `<line class="path-edge ${e12Active ? 'active' : ''}" style="${e12Active ? `stroke:${branchObj.color}` : ''}" x1="360" y1="${rowY(1) - nodeH / 2}" x2="360" y2="${rowY(2) + nodeH / 2}" />`;
+
+      for (const bid of branchOrder) {
+        const b = Data.PATHWAY_BRANCHES[bid];
+        const isActiveBranch = activeBranchId === bid;
+        const forkActive = isActiveBranch && state.sequenceLevel >= 3;
+        edges += `<path class="path-edge ${forkActive ? 'active' : ''}" style="${forkActive ? `stroke:${b.color}` : ''}" d="M360,${rowY(2) - nodeH / 2} C360,${rowY(2) - 34} ${colX[bid]},${rowY(3) + 34} ${colX[bid]},${rowY(3) + nodeH / 2}" />`;
+        for (let lv = 3; lv < 9; lv++) {
+          const lit = isActiveBranch && state.sequenceLevel >= lv + 1;
+          edges += `<line class="path-edge ${lit ? 'active' : ''}" style="${lit ? `stroke:${b.color}` : ''}" x1="${colX[bid]}" y1="${rowY(lv) - nodeH / 2}" x2="${colX[bid]}" y2="${rowY(lv + 1) + nodeH / 2}" />`;
+        }
+        // Column header
+        nodes += `<text class="path-col-title" x="${colX[bid]}" y="${rowY(2) + 38}" text-anchor="middle" fill="${b.color}">${b.shortName}</text>`;
+      }
+
+      // Draw DS0 apex
+      const sel0 = selectedPathNode.branch === 'seq0';
+      nodes += `<g class="path-node seq0 ${sel0 ? 'selected' : ''}" data-pbranch="seq0" data-plv="0">
+        <rect x="${360 - 95}" y="18" width="190" height="36" />
+        <text class="path-node-lv" x="360" y="33" text-anchor="middle" fill="#fda4af">DANH SÁCH 0 · ???</text>
+        <text class="path-node-name" x="360" y="46" text-anchor="middle" fill="#ffe4e6">Đôi Mắt Trên Cả Thần Vị</text>
+      </g>`;
+
+      // Shared DS1 & DS2 nodes
+      for (const lv of [1, 2]) {
+        const t = Data.SEQUENCE_BASE[lv];
+        const unlocked = state.sequenceLevel >= lv;
+        const current = state.sequenceLevel === lv;
+        const sel = selectedPathNode.lv === lv && selectedPathNode.branch === 'base';
+        nodes += `<g class="path-node ${unlocked ? 'unlocked' : ''} ${current ? 'current' : ''} ${sel ? 'selected' : ''}" data-pbranch="base" data-plv="${lv}">
+          <rect x="${360 - nodeW / 2}" y="${rowY(lv) - nodeH / 2}" width="${nodeW}" height="${nodeH}" style="${unlocked ? `stroke:${branchObj.color}` : ''}" />
+          <text class="path-node-lv" x="360" y="${rowY(lv) - 3}" text-anchor="middle">DS${lv}</text>
+          <text class="path-node-name" x="360" y="${rowY(lv) + 10}" text-anchor="middle">${t.shortName}</text>
+        </g>`;
+      }
+
+      // Branch DS3 -> DS9 nodes
+      for (const bid of branchOrder) {
+        const b = Data.PATHWAY_BRANCHES[bid];
+        const isActiveBranch = activeBranchId === bid;
+        for (let lv = 3; lv <= 9; lv++) {
+          const t = b.tiers[lv];
+          const unlocked = isActiveBranch && state.sequenceLevel >= lv;
+          const current = isActiveBranch && state.sequenceLevel === lv;
+          const isGod = lv === 9;
+          const sel = selectedPathNode.branch === bid && selectedPathNode.lv === lv;
+          nodes += `<g class="path-node ${unlocked ? 'unlocked' : ''} ${current ? 'current' : ''} ${isGod ? 'godhood' : ''} ${sel ? 'selected' : ''}" data-pbranch="${bid}" data-plv="${lv}">
+            <rect x="${colX[bid] - nodeW / 2}" y="${rowY(lv) - nodeH / 2}" width="${nodeW}" height="${nodeH}" style="${unlocked ? `stroke:${b.color}` : ''}" />
+            <text class="path-node-lv" x="${colX[bid]}" y="${rowY(lv) - 3}" text-anchor="middle" fill="${isGod ? '#fde68a' : (unlocked ? b.color : '#94a3b8')}">${isGod ? '👑 DS9 · THẦN VỊ' : `DS${lv}`}</text>
+            <text class="path-node-name" x="${colX[bid]}" y="${rowY(lv) + 10}" text-anchor="middle">${t.shortName}</text>
+          </g>`;
+        }
+      }
+
+      wrap.innerHTML = `<svg class="pathway-svg" viewBox="0 0 ${W} ${H}">${edges}${nodes}</svg>`;
+    } else {
+      // World Overview: 4 Canonical Godhood Pathways side by side
+      const W = 740;
+      const H = 605;
+      const xs = [100, 275, 465, 640];
+      const nodeW = 148;
+      const nodeH = 34;
+      const rowY = lv => 555 - ((lv - 1) * 53);
+
+      let edges = '';
+      let nodes = '';
+
+      Data.WORLD_PATHWAYS.forEach((pw, idx) => {
+        const cx = xs[idx];
+        nodes += `<text class="path-col-title" x="${cx}" y="586" text-anchor="middle" fill="${pw.color}">${pw.name}</text>`;
+        nodes += `<text class="path-col-sub" x="${cx}" y="599" text-anchor="middle">${pw.owner}</text>`;
+        edges += `<path class="path-edge seq0" d="M${cx},${rowY(9) - nodeH / 2} C${cx},66 370,74 370,54" />`;
+        const isMyPath = (pw.id === 'mist' && activeBranchId !== 'bloodmoon') || (pw.id === 'bloodmoon' && activeBranchId === 'bloodmoon');
+
+        for (let lv = 1; lv <= 9; lv++) {
+          if (lv < 9) {
+            const lit = isMyPath && state.sequenceLevel >= lv + 1;
+            edges += `<line class="path-edge ${lit ? 'active' : ''}" style="${lit ? `stroke:${pw.color}` : ''}" x1="${cx}" y1="${rowY(lv) - nodeH / 2}" x2="${cx}" y2="${rowY(lv + 1) + nodeH / 2}" />`;
+          }
+          const label = pw.steps[lv - 1];
+          const unlocked = isMyPath && state.sequenceLevel >= lv;
+          const isGod = lv === 9;
+          nodes += `<g class="path-node ${unlocked ? 'unlocked' : ''} ${isGod ? 'godhood' : ''}">
+            <rect x="${cx - nodeW / 2}" y="${rowY(lv) - nodeH / 2}" width="${nodeW}" height="${nodeH}" style="${unlocked ? `stroke:${pw.color}` : ''}" />
+            <text class="path-node-lv" x="${cx}" y="${rowY(lv) - 3}" text-anchor="middle" fill="${isGod ? '#fde68a' : pw.color}">${isGod ? '👑 DS9 · THẦN' : `DS${lv}`}</text>
+            <text class="path-node-name" x="${cx}" y="${rowY(lv) + 10}" text-anchor="middle">${label}</text>
+          </g>`;
+        }
+      });
+
+      nodes += `<g class="path-node seq0">
+        <rect x="${370 - 110}" y="18" width="220" height="36" />
+        <text class="path-node-lv" x="370" y="33" text-anchor="middle" fill="#fda4af">DANH SÁCH 0 · ???</text>
+        <text class="path-node-name" x="370" y="46" text-anchor="middle" fill="#ffe4e6">Đỉnh Cao Trên Mọi Thần Vị</text>
+      </g>`;
+
+      wrap.innerHTML = `<svg class="pathway-svg" viewBox="0 0 ${W} ${H}">${edges}${nodes}</svg>`;
+    }
+
+    // Bind node click events
+    wrap.querySelectorAll('.path-node[data-pbranch]').forEach(el => {
+      el.onclick = () => {
+        selectedPathNode = { branch: el.dataset.pbranch, lv: Number(el.dataset.plv) };
+        Audio.playClick();
+        renderPathwayGraph();
+      };
+    });
+
+    // Inspector box
+    if (selectedPathNode.branch === 'seq0') {
+      inspector.innerHTML = `
+        <div><strong style="color:#fda4af">DANH SÁCH 0 · ??? (Trên Cả Thần Vị)</strong></div>
+        <div class="muted" style="margin-top:4px">“Đừng nghĩ Danh Sách 9 là hết đường… Phía trên tầng mây của Thế Giới Chân Thật, vẫn có một đôi mắt lạnh lẽo đang quan sát tất cả.”</div>
+      `;
+      return;
+    }
+
+    const selBranchId = selectedPathNode.branch === 'base' ? activeBranchId : selectedPathNode.branch;
+    const selBranch = Data.PATHWAY_BRANCHES[selBranchId] || branchObj;
+    const selLv = Math.max(1, Math.min(9, selectedPathNode.lv || Math.max(1, state.sequenceLevel)));
+    const selTier = selBranch.tiers[selLv];
+    const selCost = Data.SEQUENCE_COSTS[selLv];
+    const isCurrentBranch = selBranchId === activeBranchId;
+    const switchCostText = state.sequenceLevel >= 3 ? ' (Cải tạo nhánh: 1.500 KP)' : ' (Miễn phí trước DS3)';
+
+    inspector.innerHTML = `
+      <div class="row-flex">
+        <div>
+          <strong style="color:${selBranch.color}">${selTier.name}</strong> <span class="muted">(${selTier.cn})</span>
+          <div class="muted" style="margin-top:3px">${selTier.desc}</div>
+          <div class="item-sub" style="color:#fde68a;margin-top:4px">${selTier.skill}</div>
+          <div class="item-sub" style="margin-top:4px">Mốc gốc: ${selCost.kpCost.toLocaleString('vi-VN')} KP · ${selCost.cigCost} Thuốc Lá${selCost.matCost ? ` · ${selCost.matCost} VL Quỷ Dị` : ''} · Hệ số KP +${Math.round(selCost.kpBonus * 100)}%</div>
+        </div>
+        ${!isCurrentBranch && selectedPathNode.branch !== 'base' ? `<button id="btnSelectBranch" class="primary-btn">Chọn ${selBranch.shortName}${switchCostText}</button>` : `<span class="buff-tag">${isCurrentBranch ? '✓ Nhánh hiện tại' : 'Chung DS1–2'}</span>`}
+      </div>
+    `;
+    const sb = $('btnSelectBranch');
+    if (sb) sb.onclick = () => {
+      const res = Engine.chooseSequenceBranch(state, selBranchId);
+      if (res.ok) Audio.playSystemChime();
+      showToast(res.msg, res.ok ? selBranch.color : '#f87171');
+      renderAll();
+    };
+  }
+
   function renderSequenceTab() {
-    const cur = Data.SEQUENCE_TIERS[state.sequenceLevel];
+    const branch = Engine.getSequenceBranch(state);
+    const cur = branch.tiers[state.sequenceLevel];
     const seqCost = Engine.getSequenceCost(state);
-    const canUp = seqCost && state.kp >= seqCost.kpCost && state.cigarettes >= seqCost.cigCost;
-    const seqPips = Array.from({ length: Data.SEQUENCE_TIERS.length - 1 }, (_, i) =>
-      `<span class="rank-pip ${i < state.sequenceLevel ? 'filled mythic' : ''}"></span>`
+    const canUp = seqCost && state.kp >= seqCost.kpCost && state.cigarettes >= seqCost.cigCost && state.anomalyMat >= seqCost.matCost;
+    const seqPips = Array.from({ length: 9 }, (_, i) =>
+      `<span class="rank-pip ${i < state.sequenceLevel ? `filled ${state.sequenceLevel >= 7 ? 'mythic' : ''}` : ''}"></span>`
     ).join('');
 
     $('sequenceBox').innerHTML = `
       <div class="row-flex">
         <div>
-          <strong>🚬 Con Đường Siêu Phàm · ${cur.name}</strong>
+          <strong>🚬 Con Đường Siêu Phàm · <span style="color:${branch.color}">${branch.shortName}</span> · ${cur.name}</strong>
           <div class="rank-pips">${seqPips}</div>
           <div class="item-sub" style="margin-top:5px">${cur.desc}</div>
           <div class="item-sub" style="color:#fde68a;margin-top:3px">${cur.skill}</div>
-          ${seqCost ? `<div class="item-sub" style="color:#67e8f9;margin-top:4px">Đột phá tiếp: ${seqCost.tier.name} (${seqCost.kpCost.toLocaleString('vi-VN')} KP${seqCost.discounted ? ' · Giảm 35% nhờ Chấp Niệm 0213!' : ''} + ${seqCost.cigCost} Thuốc Lá)</div>` : `<div class="item-sub" style="color:#4ade80;margin-top:4px">✓ Đã đạt đỉnh cao Phá Cục Giả (Chuỗi 6 · Ch.1786)!</div>`}
+          ${seqCost ? `<div class="item-sub" style="color:#67e8f9;margin-top:4px">Đột phá tiếp: ${seqCost.tier.name} (${seqCost.kpCost.toLocaleString('vi-VN')} KP${seqCost.discounted ? ` · ${seqCost.discountLabel}!` : ''} + ${seqCost.cigCost} Thuốc Lá${seqCost.matCost ? ` + ${seqCost.matCost} VL Quỷ Dị` : ''})</div>` : `<div class="item-sub" style="color:#fbbf24;margin-top:4px">👑 Đã đăng lâm Thần Vị Danh Sách 9 — Viết lại Quy Tắc!</div>`}
         </div>
-        ${seqCost ? `<button id="btnAdvanceSeq" class="primary-btn" ${canUp ? '' : 'disabled'}>Đột Phá Chuỗi</button>` : ''}
+        ${seqCost ? `<button id="btnAdvanceSeq" class="primary-btn" ${canUp ? '' : 'disabled'}>Đột Phá DS${seqCost.nextLv}</button>` : ''}
       </div>
     `;
     const seqBtn = $('btnAdvanceSeq');
     if (seqBtn) seqBtn.onclick = () => {
       const res = Engine.unlockOrUpgradeSequence(state);
-      if (res.ok) { Audio.playUpgradeDone(); Canvas.emitSmoke(24); }
-      showToast(res.msg, res.ok ? '#67e8f9' : '#f87171');
+      if (res.ok) { Audio.playUpgradeDone(); Canvas.emitSmoke(30); }
+      showToast(res.msg, res.ok ? '#fbbf24' : '#f87171');
       renderAll();
     };
+
+    renderPathwayGraph();
 
     const sortedOddities = [...Data.ODDITIES].filter(odd => {
       const owned = state.oddities[odd.id] !== undefined;
@@ -480,16 +671,32 @@
     const mechBtn = $('btnMechanicJob');
     mechBtn.disabled = state.mechanicCooldownHours > 0 || state.stamina < 12;
     mechBtn.textContent = state.mechanicCooldownHours > 0 ? `Nghỉ ${state.mechanicCooldownHours}h` : 'Nhận Sửa Xe';
+    const mechCard = mechBtn.closest('.mechanic-card');
+    if (mechCard) {
+      const subP = mechCard.querySelector('p.muted');
+      if (subP) {
+        subP.textContent = state.flags.mechanicCover
+          ? 'Đang kích hoạt vỏ bọc Chuỗi Thợ Cơ Khí Giả: +50% Thuốc Lá, Lương Thực & Uy Tín!'
+          : 'Sửa vặt xe đoàn (kích hoạt +50% thưởng sau sự kiện thẩm vấn của Chử Triệt ở ~245 km).';
+      }
+    }
 
     $('npcGrid').innerHTML = Data.CONVOY_NPCS.map(npc => {
       const aff = state.npcAffinity[npc.id] || 0;
       const pct = Math.max(0, Math.min(100, Math.round((aff + 100) / 2)));
       const color = aff >= 30 ? '#4ade80' : (aff < 0 ? '#f87171' : '#38bdf8');
-      return `<div class="item-card">
+      const perkActive = npc.perkTitle && aff >= 45;
+      const perkHtml = npc.perkTitle
+        ? `<div class="item-sub" style="margin-top:5px;color:${perkActive ? '#4ade80' : '#94a3b8'}">
+            ${perkActive ? '✓' : '🔒'} <strong>${npc.perkTitle}</strong>: ${npc.perkDesc}${!perkActive ? ' <em>(+45)</em>' : ''}
+          </div>`
+        : `<div class="item-sub" style="margin-top:5px;color:#fca5a5">${npc.perkDesc}</div>`;
+      return `<div class="item-card ${perkActive ? 'owned' : ''}">
         <div>
           <div class="item-title">${npc.avatar} ${npc.name}</div>
           <div class="item-sub">${npc.role}</div>
           <div class="item-sub" style="margin-top:4px">${npc.desc}</div>
+          ${perkHtml}
         </div>
         <div class="aff-wrap">
           <div class="item-sub" style="display:flex;justify-content:space-between">
@@ -595,9 +802,9 @@
     modal.classList.remove('hidden');
     const map = {
       victory: {
-        badge: 'CHIẾN THẮNG · PHÁ CỤC GIẢ',
-        title: 'Phá Cục Thế Giới Chân Thật — Khai Chiến Chương 1786!',
-        desc: 'Vượt qua 3.000 km từ Ngoại Ô Giang Thành tới tận Tầng 5 của Thập Bát Tầng Địa Ngục, bạn đã đối đầu Đông Chi Quỷ Thần và mở ra cánh cổng Thế Giới Chân Thật!'
+        badge: 'ĐẠI KẾT CỤC · DANH SÁCH 9 THÀNH THẦN',
+        title: 'Đăng Lâm Thần Vị — Đối Mặt Danh Sách 0!',
+        desc: 'Từ một chiếc Xe Đạp Thồ Nhị Bát gỉ sét ở Ngoại Ô Giang Thành, vượt qua 4.500 km máu lửa và 18 tầng địa ngục, bạn đã bước lên Thần Vị Danh Sách 9 và viết lại Thiết Luật mới cho nhân gian!'
       },
       mist: {
         badge: 'TỬ VONG · THIẾT LUẬT SỐ 1',
@@ -621,13 +828,24 @@
     $('endDesc').textContent = info.desc;
 
     const peakVeh = Data.VEHICLES[state.stats.peakVehicleTier] || Data.VEHICLES[0];
+    const endBranch = Engine.getSequenceBranch(state);
+    const endTier = endBranch.tiers[state.sequenceLevel];
+    let bestOddLabel = 'Chưa có';
+    let bestVal = Infinity;
+    for (const odd of Data.ODDITIES) {
+      const rIdx = state.oddities[odd.id];
+      if (rIdx !== undefined && odd.ranks[rIdx] && odd.ranks[rIdx].rankVal < bestVal) {
+        bestVal = odd.ranks[rIdx].rankVal;
+        bestOddLabel = `${odd.ranks[rIdx].num} ${odd.ranks[rIdx].label}`;
+      }
+    }
     $('endStats').innerHTML = `
       <div class="end-stat"><strong>${state.day}</strong>Ngày sống sót</div>
       <div class="end-stat"><strong>${Math.round(state.distanceKm)} km</strong>Quãng đường</div>
       <div class="end-stat"><strong>${state.totalKpEarned.toLocaleString('vi-VN')}</strong>Tổng KP kiếm được</div>
       <div class="end-stat"><strong>${peakVeh.name}</strong>Phương tiện đỉnh cao</div>
-      <div class="end-stat"><strong>${state.stats.anomaliesHandled}</strong>Quỷ Dị xử lý</div>
-      <div class="end-stat"><strong>${state.stats.odditiesOwned}</strong>Kỳ Vật sở hữu</div>
+      <div class="end-stat"><strong>DS${state.sequenceLevel} · ${endBranch.shortName}</strong>${endTier.shortName}</div>
+      <div class="end-stat"><strong>${bestOddLabel}</strong>Kỳ Vật hạng cao nhất</div>
     `;
   }
 
@@ -663,6 +881,7 @@
     else if (k === 'c') !$('btnSmokeCalm').disabled && $('btnSmokeCalm').click();
     else if (k === 'v') !$('btnSmokeVeil').disabled && $('btnSmokeVeil').click();
     else if (k === 'x') !$('btnSmokeBlade').disabled && $('btnSmokeBlade').click();
+    else if (k === 'g') $('btnSmokeDomain') && !$('btnSmokeDomain').disabled && $('btnSmokeDomain').click();
     else if (k === 'h') !$('btnUseMed').disabled && $('btnUseMed').click();
   }
 
@@ -759,6 +978,12 @@
       showToast(res.msg, res.ok ? '#a78bfa' : '#f87171');
       renderAll();
     };
+    $('btnSmokeDomain').onclick = () => {
+      const res = Engine.useSmokeSkill(state, 'smoke_domain');
+      if (res.ok) { Audio.playUpgradeDone(); Canvas.emitSmoke(42); }
+      showToast(res.msg, res.ok ? '#fbbf24' : '#f87171');
+      renderAll();
+    };
     $('btnUseMed').onclick = () => {
       const res = Engine.useMedkit(state);
       if (res.ok) Audio.playClick();
@@ -801,6 +1026,14 @@
         activeOddityFilter = btn.dataset.oddFilter;
         document.querySelectorAll('[data-odd-filter]').forEach(b => b.classList.toggle('active', b === btn));
         renderSequenceTab();
+      };
+    });
+
+    document.querySelectorAll('[data-path-view]').forEach(btn => {
+      btn.onclick = () => {
+        activePathView = btn.dataset.pathView;
+        document.querySelectorAll('[data-path-view]').forEach(b => b.classList.toggle('active', b === btn));
+        renderPathwayGraph();
       };
     });
 

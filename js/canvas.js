@@ -89,7 +89,13 @@
 
   function drawSky(state) {
     const g = ctx.createLinearGradient(0, 0, 0, height * 0.72);
-    if (state.distanceKm >= 2600) {
+    if (state.distanceKm >= 4050) {
+      // Zone 15: Thế Giới Chân Thật · Thần Vị Chi Môn (Golden-Crimson Divine Horizon)
+      g.addColorStop(0, '#12051f');
+      g.addColorStop(0.45, '#4b112c');
+      g.addColorStop(0.82, '#9a3412');
+      g.addColorStop(1, '#d97706');
+    } else if (state.distanceKm >= 2600) {
       g.addColorStop(0, '#0f0418');
       g.addColorStop(0.5, '#2b0920');
       g.addColorStop(1, '#58111c');
@@ -121,22 +127,31 @@
     ctx.fillStyle = g;
     ctx.fillRect(0, 0, width, height);
 
-    // Abyssal rift streaks in the final 400km (Ch.1745-1786)
+    // Abyssal rift streaks in late zones (Ch.1745 -> DS9 Thành Thần!)
     if (state.distanceKm >= 2600) {
+      const intense = state.distanceKm >= 3150;
       ctx.save();
-      ctx.strokeStyle = `rgba(248, 113, 113, ${0.22 + 0.14 * Math.sin(animTime * 2.5)})`;
-      ctx.lineWidth = 2;
+      ctx.strokeStyle = `rgba(248, 113, 113, ${(intense ? 0.34 : 0.22) + 0.14 * Math.sin(animTime * 2.5)})`;
+      ctx.lineWidth = intense ? 2.6 : 2;
       ctx.beginPath();
       ctx.moveTo(width * 0.12, 0);
       ctx.lineTo(width * 0.24, height * 0.24);
       ctx.lineTo(width * 0.19, height * 0.44);
       ctx.stroke();
-      ctx.strokeStyle = `rgba(167, 139, 250, ${0.25 + 0.12 * Math.sin(animTime * 3.1)})`;
+      ctx.strokeStyle = `rgba(167, 139, 250, ${(intense ? 0.36 : 0.25) + 0.12 * Math.sin(animTime * 3.1)})`;
       ctx.beginPath();
       ctx.moveTo(width * 0.62, 0);
       ctx.lineTo(width * 0.56, height * 0.28);
       ctx.lineTo(width * 0.68, height * 0.48);
       ctx.stroke();
+      if (intense) {
+        ctx.strokeStyle = `rgba(251, 191, 36, ${0.22 + 0.16 * Math.sin(animTime * 3.8)})`;
+        ctx.beginPath();
+        ctx.moveTo(width * 0.42, 0);
+        ctx.lineTo(width * 0.46, height * 0.22);
+        ctx.lineTo(width * 0.39, height * 0.42);
+        ctx.stroke();
+      }
       ctx.restore();
     }
 
@@ -379,6 +394,33 @@
 
     ctx.save();
     ctx.translate(x, y);
+
+    // DS7-9 Godhood Halo Aura!
+    if (state.sequenceLevel >= 7) {
+      const isGod = state.sequenceLevel >= 9;
+      const haloR = isGod ? 115 : 88;
+      const hg = ctx.createRadialGradient(0, -24, 16, 0, -24, haloR);
+      if (isGod) {
+        hg.addColorStop(0, 'rgba(251, 191, 36, 0.44)');
+        hg.addColorStop(0.55, 'rgba(239, 68, 68, 0.2)');
+        hg.addColorStop(1, 'rgba(251, 191, 36, 0)');
+      } else {
+        hg.addColorStop(0, 'rgba(167, 139, 250, 0.34)');
+        hg.addColorStop(0.55, 'rgba(34, 211, 238, 0.16)');
+        hg.addColorStop(1, 'rgba(167, 139, 250, 0)');
+      }
+      ctx.fillStyle = hg;
+      ctx.beginPath();
+      ctx.arc(0, -24, haloR, 0, Math.PI * 2);
+      ctx.fill();
+      if (isGod) {
+        ctx.strokeStyle = `rgba(251, 191, 36, ${0.42 + 0.2 * Math.sin(animTime * 3)})`;
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.arc(0, -24, 72 + Math.sin(animTime * 2) * 3, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+    }
 
     // Yên Ẩn smoke aura
     if (state.smokeVeilHours > 0) {
