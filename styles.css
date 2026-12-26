@@ -2264,3 +2264,8 @@ button:active:not(:disabled),
     max-height: 88dvh;
   }
 }
+
+.convoy-banner {
+  border-left: 3px solid var(--cyan);
+  background: linear-gradient(135deg, rgba(15, 25, 40, 0.94), rgba(14, 116, 144, 0.14));
+}

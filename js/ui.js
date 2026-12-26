@@ -279,11 +279,13 @@
     const pickupDef = Data.ODDITIES.find(o => o.id === 'pickup');
     const pickupRank = state.oddities.pickup !== undefined && pickupDef ? pickupDef.ranks[state.oddities.pickup] : null;
     const pw = Engine.getPlayerPathway(state);
+    const cv = Engine.getPlayerConvoy(state);
     const rar = Data.PATHWAY_RARITIES[pw.rarity] || Data.PATHWAY_RARITIES.common;
     $('vehicleSummary').innerHTML = `
       <div class="pathway-pill-summary">
         <span class="rarity-badge ${pw.rarity}">${rar.label} · ${pw.weight}%</span>
         <strong style="color:${pw.color}">${pw.icon} ${pw.name}</strong>
+        <span class="buff-tag" style="font-size:10px;border-color:${cv.color};color:${cv.color}">${cv.icon} ${cv.name}</span>
       </div>
       <div><strong>${veh.name}</strong>${pickupRank ? ` <span class="oddity-rank-badge ${pickupRank.rankVal <= 1000 ? 'top1000' : ''}">${pickupRank.num}</span>` : ''} <span class="muted">(${veh.cn})</span></div>
       <div class="tier-dots" title="Cấp ${state.vehicleTier}/${Data.VEHICLES.length - 1}">${dots}</div>
@@ -516,8 +518,9 @@
       return;
     }
     const pw = Engine.getPlayerPathway(saved);
+    const cv = Engine.getPlayerConvoy(saved);
     const diffLabel = saved.difficulty === 'bloodmoon' ? 'Huyết Nguyệt' : 'Tiêu Chuẩn';
-    if (meta) meta.textContent = `Ngày ${saved.day} · ${Math.round(saved.distanceKm)} km · ${pw.icon} ${pw.name} DS${saved.sequenceLevel} · ${diffLabel}`;
+    if (meta) meta.textContent = `Ngày ${saved.day} · ${Math.round(saved.distanceKm)} km · ${pw.icon} ${pw.name} DS${saved.sequenceLevel} · ${cv.icon} ${cv.name} · ${diffLabel}`;
     btn.classList.remove('hidden');
     btn.onclick = () => {
       Audio.playSystemChime();
@@ -534,6 +537,7 @@
     const modal = $('gameMenuModal');
     if (!modal) return;
     const pw = Engine.getPlayerPathway(state);
+    const cv = Engine.getPlayerConvoy(state);
     const rar = Data.PATHWAY_RARITIES[pw.rarity] || Data.PATHWAY_RARITIES.common;
     const summary = $('gameMenuSummary');
     if (summary) {
@@ -541,7 +545,7 @@
         <strong style="color:${pw.color}">${pw.icon} ${escapeHtml(pw.name)}</strong>
         <span class="rarity-badge ${pw.rarity}">${rar.label} · ${pw.weight}%</span>
       </div>
-      <div class="muted" style="margin-top:4px">Ngày ${state.day} · ${state.distanceKm.toFixed(1)} / ${Data.GOAL_KM} km · DS${state.sequenceLevel} · ${Math.floor(state.kp).toLocaleString('vi-VN')} KP</div>`;
+      <div class="muted" style="margin-top:4px">${cv.icon} ${escapeHtml(cv.name)} · Ngày ${state.day} · ${state.distanceKm.toFixed(1)} / ${Data.GOAL_KM} km · DS${state.sequenceLevel} · ${Math.floor(state.kp).toLocaleString('vi-VN')} KP</div>`;
     }
     const gmMute = $('gmMute');
     if (gmMute) {
@@ -566,6 +570,11 @@
     const pw = Engine.getPlayerPathway(state);
     const branchObj = Engine.getSequenceBranch(state);
     const activeBranchId = branchObj.id;
+
+    const treePill = document.querySelector('[data-path-view="tree"]');
+    if (treePill) {
+      treePill.textContent = pw.id === 'smoke' ? '🌳 Cây Nhánh (3 Nhánh)' : `🌳 Tháp Danh Sách (${pw.name})`;
+    }
 
     if (activePathView === 'codex') {
       wrap.innerHTML = `<div class="codex-grid">${buildCodexCardsHtml('all', '')}</div>`;
@@ -722,12 +731,13 @@
       let edges = '';
       let nodes = '';
 
+      const worldToPathway = { bloodmoon: 'smoke', guide: 'guide', sword: 'sword_immortal', titan: 'titan' };
       Data.WORLD_PATHWAYS.forEach((pw, idx) => {
         const cx = xs[idx];
         nodes += `<text class="path-col-title" x="${cx}" y="586" text-anchor="middle" fill="${pw.color}">${pw.name}</text>`;
         nodes += `<text class="path-col-sub" x="${cx}" y="599" text-anchor="middle">${pw.owner}</text>`;
         edges += `<path class="path-edge seq0" d="M${cx},${rowY(9) - nodeH / 2} C${cx},66 370,74 370,54" />`;
-        const isMyPath = pw.id === 'bloodmoon';
+        const isMyPath = (state.pathwayId || 'smoke') === (worldToPathway[pw.id] || pw.id);
 
         for (let lv = 1; lv <= 9; lv++) {
           if (lv < 9) {
@@ -902,6 +912,19 @@
   }
 
   function renderConvoyTab() {
+    const cv = Engine.getPlayerConvoy(state);
+    const banner = $('activeConvoyBanner');
+    if (banner) {
+      banner.style.borderLeftColor = cv.color || '#22d3ee';
+      banner.innerHTML = `<div class="row-flex">
+        <div>
+          <strong style="color:${cv.color}">${cv.icon} ${escapeHtml(cv.name)}</strong> <span class="muted">(${escapeHtml(cv.cn)}) · Thủ lĩnh: ${escapeHtml(cv.leader)}</span>
+          <div class="muted" style="margin-top:3px">“${escapeHtml(cv.doctrine)}”</div>
+          <div class="item-sub" style="color:#fde68a;margin-top:4px">⚡ Phúc lợi đoàn xe: <strong>${escapeHtml(cv.bonusText)}</strong></div>
+        </div>
+        <span class="buff-tag" style="border-color:${cv.color};color:${cv.color}">${cv.weight}%</span>
+      </div>`;
+    }
     const mechBtn = $('btnMechanicJob');
     mechBtn.disabled = state.mechanicCooldownHours > 0 || state.stamina < 12;
     mechBtn.textContent = state.mechanicCooldownHours > 0 ? `Nghỉ ${state.mechanicCooldownHours}h` : 'Nhận Sửa Xe';
@@ -1004,7 +1027,15 @@
     if (ev.ruleHint) {
       hintEl.classList.remove('hidden');
       const prefix = state.oddities.radio !== undefined ? '📻 [Radio #01257]: ' : '💡 Manh mối: ';
-      hintEl.textContent = prefix + ev.ruleHint;
+      let hintText = ev.ruleHint;
+      if (isCustomPw && ev.id === 'story_sequence_awakening') {
+        hintText = `Thức tỉnh ${pw.name} (${pw.steps[0]})! Nhớ chừa sẵn Thuốc Lá để kích hoạt kỹ năng.`;
+      } else if (isCustomPw && ev.id === 'story_branch_choice') {
+        hintText = `Thôn Trưởng Đầu To truyền lại tinh hoa giúp ${pw.name} mở lối đột phá DS3+!`;
+      } else if (isCustomPw) {
+        hintText = Engine.adaptTextForPathway(state, hintText);
+      }
+      hintEl.textContent = prefix + hintText;
     } else {
       hintEl.classList.add('hidden');
     }
@@ -1014,18 +1045,23 @@
     ev.choices.forEach((choice, idx) => {
       const ok = Engine.meetsRequirement(state, choice);
       let labelText = choice.label;
+      let subText = choice.sub || '';
       if (isCustomPw && ev.id === 'story_sequence_awakening' && idx === 0) {
         labelText = `Cắm thẳng vào cánh tay! Thức tỉnh DS1: ${pw.steps[0]}!`;
       } else if (isCustomPw && ev.id === 'story_branch_choice') {
         labelText = idx === 0
-          ? `Hấp thu tinh hoa Thần Tượng cho ${pw.name} (+1 VL Quỷ Dị & KP)`
+          ? `Hấp thu tinh hoa Thần Tượng cho ${pw.name}`
           : `Lĩnh ngộ góc nhìn thứ ${idx + 1} củng cố đạo tâm ${pw.name}`;
+        subText = `Lĩnh ngộ ${pw.name} | +1.800 KP, +1 VL Quỷ Dị, +6 Thuốc Lá, +12 Tinh Thần`;
+      } else if (isCustomPw) {
+        labelText = Engine.adaptTextForPathway(state, labelText);
+        subText = Engine.adaptTextForPathway(state, subText);
       }
       const btn = document.createElement('button');
       btn.className = 'choice-btn';
       btn.disabled = !ok;
       btn.innerHTML = `<div class="choice-main">${escapeHtml(labelText)}</div>
-        <div class="choice-sub">${escapeHtml(choice.sub || '')}${!ok ? ' — (Chưa đủ điều kiện)' : ''}</div>`;
+        <div class="choice-sub">${escapeHtml(subText)}${!ok ? ' — (Chưa đủ điều kiện)' : ''}</div>`;
       btn.onclick = () => {
         const res = Engine.applyEventChoice(state, idx);
         if (!res.ok) {
@@ -1079,6 +1115,7 @@
 
     const peakVeh = Data.VEHICLES[state.stats.peakVehicleTier] || Data.VEHICLES[0];
     const endPw = Engine.getPlayerPathway(state);
+    const endCv = Engine.getPlayerConvoy(state);
     const endRar = Data.PATHWAY_RARITIES[endPw.rarity] || Data.PATHWAY_RARITIES.common;
     const endBranch = Engine.getSequenceBranch(state);
     const endTier = endBranch.tiers[state.sequenceLevel];
@@ -1095,7 +1132,7 @@
       <div class="end-stat"><strong>${state.day}</strong>Ngày sống sót</div>
       <div class="end-stat"><strong>${Math.round(state.distanceKm)} km</strong>Quãng đường</div>
       <div class="end-stat"><strong>${state.totalKpEarned.toLocaleString('vi-VN')}</strong>Tổng KP kiếm được</div>
-      <div class="end-stat"><strong>${peakVeh.name}</strong>Phương tiện đỉnh cao</div>
+      <div class="end-stat"><strong>${peakVeh.name}</strong>${endCv.icon} ${endCv.name}</div>
       <div class="end-stat"><strong>${endPw.icon} ${endPw.name}</strong>${endRar.label} · DS${state.sequenceLevel} (${endTier.shortName})</div>
       <div class="end-stat"><strong>${bestOddLabel}</strong>Kỳ Vật hạng cao nhất</div>
     `;
@@ -1165,12 +1202,13 @@
       state = Engine.createInitialState(selectedDiff, { mode: 'random' });
       state.started = true;
       const pw = Engine.getPlayerPathway(state);
+      const cv = Engine.getPlayerConvoy(state);
       const rar = Data.PATHWAY_RARITIES[pw.rarity] || Data.PATHWAY_RARITIES.common;
       selectedPathNode = { branch: pw.id === 'smoke' ? 'bloodmoon' : pw.id, lv: pw.id === 'smoke' ? 3 : 1 };
       $('introModal').classList.add('hidden');
       Engine.checkEvents(state);
       renderAll();
-      showToast(`🎲 Thức tỉnh: ${pw.icon} ${pw.name} (${rar.label} · ${pw.weight}%)!`, pw.color);
+      showToast(`🎲 ${pw.icon} ${pw.name} (${rar.label} · ${pw.weight}%) · ${cv.icon} ${cv.name}!`, pw.color);
     };
 
     $('btnStartChenYe').onclick = () => {

@@ -35,14 +35,25 @@ const missingIds = idRefs.filter(id => !dynamicIds.has(id) && !htmlSrc.includes(
 assert.deepStrictEqual(missingIds, [], `Missing DOM IDs in index.html: ${missingIds.join(', ')}`);
 console.log(`   DOM ID parity OK (${idRefs.length} refs checked)`);
 
-console.log('1) Testing counts: 4500km, 15 zones, 13 oddities, 25 story, 31 random...');
+console.log('1) Testing counts: 4500km, 15 zones, 13 oddities, 45 story, 70 random (115 events)...');
 assert.strictEqual(Data.GOAL_KM, 4500);
 assert.strictEqual(Data.ZONES.length, 15);
 assert.strictEqual(Data.ODDITIES.length, 13);
-assert.strictEqual(Data.STORY_EVENTS.length, 25);
-assert.strictEqual(Data.RANDOM_EVENTS.length, 31);
+assert.strictEqual(Data.STORY_EVENTS.length, 45);
+assert.strictEqual(Data.RANDOM_EVENTS.length, 70);
 assert.strictEqual(Object.keys(Data.PATHWAY_BRANCHES).length, 3);
 assert.strictEqual(Data.WORLD_PATHWAYS.length, 4);
+{
+  const evIds = new Set();
+  for (const e of [...Data.STORY_EVENTS, ...Data.RANDOM_EVENTS]) {
+    assert.ok(!evIds.has(e.id), `Duplicate event ID: ${e.id}`);
+    evIds.add(e.id);
+  }
+  for (let i = 1; i < Data.STORY_EVENTS.length; i++) {
+    assert.ok(Data.STORY_EVENTS[i].trigger.km >= Data.STORY_EVENTS[i - 1].trigger.km,
+      `STORY_EVENTS out of km order at ${Data.STORY_EVENTS[i].id}`);
+  }
+}
 
 console.log('2) Testing migrateState from v1, v2 & v3 saves to v4 + canonical sequence names...');
 const v1 = { version: 1, difficulty: 'normal', day: 10, distanceKm: 300, kp: 500, npcAffinity: { chuche: 40 }, oddities: { cleaver: 0 } };
@@ -164,7 +175,7 @@ console.log('5) Testing lore linkages (branch story, Zengwu sacrifice, ally perk
   }
 }
 
-console.log('6) Exhaustive test across ALL 25 story + 31 random = 56 events...');
+console.log('6) Exhaustive test across ALL 45 story + 70 random = 115 events...');
 const allEvents = [...Data.STORY_EVENTS, ...Data.RANDOM_EVENTS];
 for (const ev of allEvents) {
   ev.choices.forEach((choice, idx) => {
@@ -175,8 +186,12 @@ for (const ev of allEvents) {
     t.food = 100;
     t.water = 100;
     t.power = 100;
+    t.meds = 10;
     t.anomalyMat = 20;
     t.sequenceLevel = 9;
+    t.pathwayId = (choice.req && choice.req.pathway)
+      ? choice.req.pathway
+      : ((choice.reqAny && choice.reqAny.pathway && choice.reqAny.pathway.length) ? choice.reqAny.pathway[0] : 'smoke');
     t.sequenceBranch = (choice.req && choice.req.branch) ? choice.req.branch : 'mist';
     t.vehicleTier = 5;
     t.oddities = {
@@ -295,4 +310,77 @@ console.log('9) Testing novel calendar (13/10/2030), snappy 1x/2x/4x speed, calm
   assert.strictEqual(Engine.isCalmNightTurbo(Object.assign({}, nt, { weather: 'bloodmoon' })), false);
 }
 
-console.log('ALL TESTS PASSED! (56 events, 13 oddities, 15 zones, 46 pathways DS1-9, 3 smoke branches, 6 ally perks, pacing/calendar verified)');
+console.log('10) Testing non-smoke pathway bug fixes (branch leak, Blood Moon immunity, text adaptation, oasis race)...');
+{
+  const mech = Engine.createInitialState('normal', { mode: 'random', pathwayId: 'mechanic' });
+  mech.sequenceLevel = 6;
+  const bmEv = Data.RANDOM_EVENTS.find(e => e.id === 'anom_bloodmoon_gaze');
+  const bmChoice = bmEv.choices.find(c => c.req && c.req.branch === 'bloodmoon');
+  assert.strictEqual(Engine.meetsRequirement(mech, bmChoice), false, 'mechanic must NOT satisfy req.branch=bloodmoon');
+  assert.strictEqual(Engine.chooseSequenceBranch(mech, 'mist').ok, false, 'non-smoke cannot switch smoke branch');
+
+  // Blood Moon immunity must NOT leak to mechanic
+  const mechBm = Engine.createInitialState('normal', { mode: 'random', pathwayId: 'mechanic' });
+  mechBm.sequenceLevel = 6;
+  mechBm.weather = 'bloodmoon';
+  mechBm.hour = 22;
+  mechBm.sanity = 100;
+  mechBm.food = 50; mechBm.water = 50;
+  mechBm.triggeredStories = Data.STORY_EVENTS.map(e => e.id);
+  mechBm.randomEventCooldown = 99;
+  const bmSon = Engine.createInitialState('normal', { mode: 'random', pathwayId: 'bloodmoon_son' });
+  bmSon.sequenceLevel = 6;
+  bmSon.weather = 'bloodmoon';
+  bmSon.hour = 22;
+  bmSon.sanity = 100;
+  bmSon.food = 50; bmSon.water = 50;
+  bmSon.triggeredStories = Data.STORY_EVENTS.map(e => e.id);
+  bmSon.randomEventCooldown = 99;
+  Engine.tickHour(mechBm);
+  Engine.tickHour(bmSon);
+  assert.ok(bmSon.sanity > mechBm.sanity, 'bloodmoon_son should resist Blood Moon far better than mechanic');
+  assert.strictEqual(Engine.meetsRequirement(bmSon, bmChoice), true, 'bloodmoon_son should unlock bloodmoon choice');
+
+  // story_sequence_awakening & story_branch_choice text adaptation
+  mech.activeEvent = Data.STORY_EVENTS.find(e => e.id === 'story_sequence_awakening');
+  const awRes = Engine.applyEventChoice(mech, 0);
+  assert.ok(awRes.ok && awRes.result.includes('Thợ Cơ Khí') && !awRes.result.includes('Yên Đồ'), `Bad awakening text: ${awRes.result}`);
+  mech.activeEvent = Data.STORY_EVENTS.find(e => e.id === 'story_branch_choice');
+  const brRes = Engine.applyEventChoice(mech, 0);
+  assert.ok(brRes.ok && brRes.result.includes('Thợ Cơ Khí') && !brRes.result.includes('Huyết Nguyệt Chi Chủ'), `Bad branch text: ${brRes.result}`);
+
+  // story_oasis_race #1 checks vehicleTier: 3 or athlete
+  const raceEv = Data.STORY_EVENTS.find(e => e.id === 'story_oasis_race');
+  const raceChoice = raceEv.choices[1];
+  const lowVeh = Engine.createInitialState('normal', { mode: 'random', pathwayId: 'mechanic' });
+  lowVeh.vehicleTier = 2; lowVeh.sequenceLevel = 6;
+  assert.strictEqual(Engine.meetsRequirement(lowVeh, raceChoice), false, 'Tier 2 mechanic should NOT match Xe Cấp 3+');
+  lowVeh.vehicleTier = 3;
+  assert.strictEqual(Engine.meetsRequirement(lowVeh, raceChoice), true, 'Tier 3 mechanic should match Xe Cấp 3+');
+}
+
+console.log('11) Testing ALL 13 canonical novel convoys (weights=100, Trần Dã lock, random roll, tickHour)...');
+{
+  assert.strictEqual(Data.ALL_CONVOYS.length, 13, 'Expected 13 canonical convoys');
+  const cIds = new Set();
+  let weightSum = 0;
+  for (const cv of Data.ALL_CONVOYS) {
+    assert.ok(!cIds.has(cv.id), `Duplicate convoy ID: ${cv.id}`);
+    cIds.add(cv.id);
+    weightSum += cv.weight;
+    const cs = Engine.createInitialState('normal', { mode: 'random', convoyId: cv.id });
+    assert.strictEqual(cs.convoyId, cv.id);
+    cs.triggeredStories = Data.STORY_EVENTS.map(e => e.id);
+    cs.randomEventCooldown = 99;
+    Engine.tickHour(cs);
+    assertNoNaN(cs, `convoy:${cv.id}`);
+  }
+  assert.strictEqual(Math.round(weightSum * 100) / 100, 100, 'Convoy weights must sum to 100');
+  const cy = Engine.createInitialState('normal', { mode: 'chendye' });
+  assert.strictEqual(cy.convoyId, 'fair', 'Chen Ye mode must lock fair convoy');
+  const seenConvoys = new Set();
+  for (let i = 0; i < 400; i++) seenConvoys.add(Engine.rollRandomConvoy().id);
+  assert.ok(seenConvoys.size >= 8, `Expected diverse random convoys, got ${seenConvoys.size}`);
+}
+
+console.log('ALL TESTS PASSED! (115 events, 13 convoys, 13 oddities, 15 zones, 46 pathways DS1-9, 3 smoke branches, 6 ally perks verified)');
