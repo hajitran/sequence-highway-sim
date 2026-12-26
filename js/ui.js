@@ -5,6 +5,11 @@
   const Engine = root.SHGame.Engine;
   const Canvas = root.SHGame.Canvas;
   const Audio = root.SHGame.Audio;
+  const OddityIcons = root.SHGame.OddityIcons;
+
+  function oddityIconHtml(id, extraCls) {
+    return OddityIcons ? OddityIcons.getIconSvg(id, extraCls) : '';
+  }
 
   let state = Engine.createInitialState('normal');
   let selectedDiff = 'normal';
@@ -290,7 +295,7 @@
         <strong style="color:${pw.color}">${pw.icon} ${pw.name}</strong>
         <span class="buff-tag" style="font-size:10px;border-color:${cv.color};color:${cv.color}">${cv.icon} ${cv.name}</span>
       </div>
-      <div><strong>${veh.name}</strong>${pickupRank ? ` <span class="oddity-rank-badge ${pickupRank.rankVal <= 1000 ? 'top1000' : ''}">${pickupRank.num}</span>` : ''} <span class="muted">(${veh.cn})</span></div>
+      <div><strong>${veh.name}</strong>${pickupRank ? ` ${oddityIconHtml('pickup', 'oddity-svg-sm')}<span class="oddity-rank-badge ${pickupRank.rankVal <= 1000 ? 'top1000' : ''}">${pickupRank.num}</span>` : ''} <span class="muted">(${veh.cn})</span></div>
       <div class="tier-dots" title="Cấp ${state.vehicleTier}/${Data.VEHICLES.length - 1}">${dots}</div>
       <div class="muted" style="margin-top:5px">Tốc độ: ${veh.speed} km/h · Thủ: ${veh.defense} · Khoang: ${veh.cargo}${veh.mistImmune ? ' · Miễn nhiễm sương' : ''}</div>
     `;
@@ -902,10 +907,17 @@
         `<span class="rank-pip ${owned && i <= rank ? `filled ${isMythic ? 'mythic' : ''}` : ''}"></span>`
       ).join('');
 
+      const icoTierCls = owned ? (isMythic ? 'is-mythic' : (isTop1000 ? 'is-top1000' : 'is-owned')) : 'is-locked';
+
       return `<div class="item-card ${cardTierCls}">
         <div>
-          <div class="item-title">${odd.icon} ${owned ? `<span class="oddity-rank-badge ${badgeCls}">${curRank.num}</span>${curRank.label}` : `<span class="oddity-rank-badge">${odd.ranks[0].num}</span>${odd.name}`}</div>
-          <div class="rank-pips">${pips}</div>
+          <div class="oddity-card-head">
+            <div class="oddity-ico-box ${icoTierCls}">${oddityIconHtml(odd.id)}</div>
+            <div class="oddity-head-meta">
+              <div class="item-title">${owned ? `<span class="oddity-rank-badge ${badgeCls}">${curRank.num}</span>${curRank.label}` : `<span class="oddity-rank-badge">${odd.ranks[0].num}</span>${odd.name}`}</div>
+              <div class="rank-pips">${pips}</div>
+            </div>
+          </div>
           <div class="item-sub" style="margin-top:5px">${odd.effect}</div>
           ${owned ? `<div class="item-quote">${curRank.quote}</div>` : `<div class="item-sub" style="margin-top:3px">${odd.forgeable ? 'Có thể rèn bằng Hệ Thống.' : 'Mở khóa qua cốt truyện hoặc nâng cấp Xe/Vũ Khí.'}</div>`}
           ${nextRank ? `<div class="item-sub" style="color:#67e8f9;margin-top:4px">${owned ? 'Thăng hạng' : 'Rèn'}: ${nextRank.num} ${nextRank.label} (${forgeCost.kp.toLocaleString('vi-VN')} KP${forgeCost.discountPct ? ` -${forgeCost.discountPct}%` : ''} + ${forgeCost.mat} VL Quỷ Dị)</div>` : ''}
@@ -1138,22 +1150,27 @@
     const endRar = Data.PATHWAY_RARITIES[endPw.rarity] || Data.PATHWAY_RARITIES.common;
     const endBranch = Engine.getSequenceBranch(state);
     const endTier = endBranch.tiers[state.sequenceLevel];
+    let bestOddId = null;
     let bestOddLabel = 'Chưa có';
     let bestVal = Infinity;
     for (const odd of Data.ODDITIES) {
       const rIdx = state.oddities[odd.id];
       if (rIdx !== undefined && odd.ranks[rIdx] && odd.ranks[rIdx].rankVal < bestVal) {
         bestVal = odd.ranks[rIdx].rankVal;
+        bestOddId = odd.id;
         bestOddLabel = `${odd.ranks[rIdx].num} ${odd.ranks[rIdx].label}`;
       }
     }
+    const bestOddHtml = bestOddId
+      ? `<span class="end-odd-wrap">${oddityIconHtml(bestOddId, 'oddity-svg-sm')}<span>${bestOddLabel}</span></span>`
+      : bestOddLabel;
     $('endStats').innerHTML = `
       <div class="end-stat"><strong>${state.day}</strong>Ngày sống sót</div>
       <div class="end-stat"><strong>${Math.round(state.distanceKm)} km</strong>Quãng đường</div>
       <div class="end-stat"><strong>${state.totalKpEarned.toLocaleString('vi-VN')}</strong>Tổng KP kiếm được</div>
       <div class="end-stat"><strong>${peakVeh.name}</strong>${endCv.icon} ${endCv.name}</div>
       <div class="end-stat"><strong>${endPw.icon} ${endPw.name}</strong>${escapeHtml(state.playerName || 'Trần Dã')} · ${endRar.label} · DS${state.sequenceLevel} (${endTier.shortName})</div>
-      <div class="end-stat"><strong>${bestOddLabel}</strong>Kỳ Vật hạng cao nhất</div>
+      <div class="end-stat"><strong>${bestOddHtml}</strong>Kỳ Vật hạng cao nhất</div>
     `;
   }
 

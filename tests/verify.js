@@ -580,4 +580,27 @@ console.log('15) Testing v5.6 canonical names, lore fidelity & rich-text formatt
   }
 }
 
-console.log('ALL TESTS PASSED! (v5.6: 173 events · 43/43 arcs · 18/18 bands, 13 convoys, 22 oddities & variants, 15 zones, 46 pathways DS1-9, anti-spam pacing, rich-text & canonical lore verified)');
+console.log('16) Testing v5.7 custom SVG oddity icons & compact layout invariants...');
+{
+  const OddityIcons = require('../js/oddity-icons.js');
+  assert.strictEqual(OddityIcons.IDS.length, Data.ODDITIES.length, 'Icon count must match Data.ODDITIES');
+  const seenSvgs = new Set();
+  for (const odd of Data.ODDITIES) {
+    assert.ok(OddityIcons.ICONS[odd.id], `Missing custom SVG icon for oddity: ${odd.id}`);
+    const svg = OddityIcons.getIconSvg(odd.id);
+    assert.ok(svg.startsWith('<svg ') && svg.includes('viewBox="0 0 40 40"') && svg.endsWith('</svg>'), `Invalid SVG markup for ${odd.id}`);
+    assert.ok(!svg.includes('<defs>'), `Avoid shared <defs> IDs in ${odd.id}`);
+    assert.ok(!seenSvgs.has(svg), `Duplicate SVG markup detected for ${odd.id}`);
+    seenSvgs.add(svg);
+  }
+  const uiSrcV57 = fs.readFileSync(path.join(__dirname, '..', 'js', 'ui.js'), 'utf8');
+  assert.ok(uiSrcV57.includes('OddityIcons.getIconSvg') && uiSrcV57.includes('oddity-ico-box'), 'ui.js must render custom oddity SVG icons');
+  const cssSrcV57 = fs.readFileSync(path.join(__dirname, '..', 'styles.css'), 'utf8');
+  assert.ok(cssSrcV57.includes('grid-template-columns: repeat(2, minmax(0, 1fr))'), 'Compact 2-col vital-list missing');
+  assert.ok(cssSrcV57.includes('grid-template-columns: repeat(3, minmax(0, 1fr))'), 'Compact 3-col res-grid missing');
+  assert.ok(cssSrcV57.includes('.oddity-ico-box') && cssSrcV57.includes('minmax(0, 1fr)'), 'Oddity icon box or grid containment missing');
+  const htmlSrcV57 = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
+  assert.ok(htmlSrcV57.includes('js/oddity-icons.js?v=5.7'), 'index.html must load oddity-icons.js?v=5.7');
+}
+
+console.log('ALL TESTS PASSED! (v5.7: 22 custom SVG oddity icons, compact zero-scroll layout, 173 events, 13 convoys, 15 zones, 46 pathways DS1-9, rich-text & canonical lore verified)');
