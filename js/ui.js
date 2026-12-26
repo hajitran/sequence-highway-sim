@@ -503,6 +503,58 @@
     Audio.playClick();
   }
 
+  function refreshContinueSaveButton() {
+    const btn = $('btnContinueSave');
+    const meta = $('continueSaveMeta');
+    if (!btn) return;
+    const saved = Engine.loadState();
+    if (!saved) {
+      btn.classList.add('hidden');
+      return;
+    }
+    const pw = Engine.getPlayerPathway(saved);
+    const diffLabel = saved.difficulty === 'bloodmoon' ? 'Huyết Nguyệt' : 'Tiêu Chuẩn';
+    if (meta) meta.textContent = `Ngày ${saved.day} · ${Math.round(saved.distanceKm)} km · ${pw.icon} ${pw.name} DS${saved.sequenceLevel} · ${diffLabel}`;
+    btn.classList.remove('hidden');
+    btn.onclick = () => {
+      Audio.playSystemChime();
+      state = saved;
+      state.started = true;
+      selectedPathNode = { branch: pw.id === 'smoke' ? (state.sequenceBranch || 'bloodmoon') : pw.id, lv: Math.max(1, state.sequenceLevel || 1) };
+      $('introModal').classList.add('hidden');
+      renderAll();
+      showToast('Đã khôi phục bản lưu!', '#4ade80');
+    };
+  }
+
+  function openGameMenu() {
+    const modal = $('gameMenuModal');
+    if (!modal) return;
+    const pw = Engine.getPlayerPathway(state);
+    const rar = Data.PATHWAY_RARITIES[pw.rarity] || Data.PATHWAY_RARITIES.common;
+    const summary = $('gameMenuSummary');
+    if (summary) {
+      summary.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+        <strong style="color:${pw.color}">${pw.icon} ${escapeHtml(pw.name)}</strong>
+        <span class="rarity-badge ${pw.rarity}">${rar.label} · ${pw.weight}%</span>
+      </div>
+      <div class="muted" style="margin-top:4px">Ngày ${state.day} · ${state.distanceKm.toFixed(1)} / ${Data.GOAL_KM} km · DS${state.sequenceLevel} · ${Math.floor(state.kp).toLocaleString('vi-VN')} KP</div>`;
+    }
+    const gmMute = $('gmMute');
+    if (gmMute) {
+      gmMute.innerHTML = Audio.isMuted()
+        ? '<span class="gm-ico">🔇</span><span class="gm-lbl">Âm Thanh: Tắt</span>'
+        : '<span class="gm-ico">🔊</span><span class="gm-lbl">Âm Thanh: Bật</span>';
+    }
+    modal.classList.remove('hidden');
+    Audio.playClick();
+  }
+
+  function closeGameMenu() {
+    const modal = $('gameMenuModal');
+    if (modal) modal.classList.add('hidden');
+  }
+
   function renderPathwayGraph() {
     const wrap = $('pathwayGraphWrap');
     const inspector = $('pathwayInspector');
@@ -1056,6 +1108,7 @@
     if (e.key === 'Escape') {
       if (!$('codexModal').classList.contains('hidden')) $('codexModal').classList.add('hidden');
       else if (!$('guideModal').classList.contains('hidden')) $('guideModal').classList.add('hidden');
+      else if (!$('gameMenuModal').classList.contains('hidden')) closeGameMenu();
       return;
     }
     const tag = (e.target && e.target.tagName) || '';
@@ -1063,6 +1116,7 @@
     if (!state.started || state.gameOver) return;
     if (!$('introModal').classList.contains('hidden')) return;
     if (!$('codexModal').classList.contains('hidden')) return;
+    if (!$('gameMenuModal').classList.contains('hidden')) return;
     if (!$('eventModal').classList.contains('hidden')) return;
     if (!$('outcomeModal').classList.contains('hidden')) return;
 
@@ -1117,6 +1171,42 @@
     };
 
     $('btnOpenCodex').onclick = openCodexModal;
+    $('btnCodexTop').onclick = openCodexModal;
+    $('btnIntroGuide').onclick = () => { $('guideModal').classList.remove('hidden'); Audio.playClick(); };
+    $('btnCloseGuideTop').onclick = () => $('guideModal').classList.add('hidden');
+    $('btnMobileMenu').onclick = openGameMenu;
+    $('btnCloseGameMenu').onclick = closeGameMenu;
+    $('gameMenuModal').onclick = e => {
+      if (e.target === $('gameMenuModal')) closeGameMenu();
+    };
+    $('gmMute').onclick = () => { Audio.toggleMute(); renderHeader(); openGameMenu(); };
+    $('gmSave').onclick = () => {
+      const ok = Engine.saveState(state);
+      showToast(ok ? 'Đã lưu tiến trình!' : 'Không thể lưu.', ok ? '#4ade80' : '#f87171');
+      closeGameMenu();
+    };
+    $('gmCodex').onclick = () => { closeGameMenu(); openCodexModal(); };
+    $('gmGuide').onclick = () => { closeGameMenu(); $('guideModal').classList.remove('hidden'); Audio.playClick(); };
+    $('gmChenYe').onclick = () => {
+      if (confirm('Bắt đầu lượt chơi mới theo chính tuyến Trần Dã (Yên Đồ → Huyết Nguyệt Chi Chủ)?')) {
+        Engine.clearSave();
+        state = Engine.createInitialState(selectedDiff, { mode: 'chendye', pathwayId: 'smoke' });
+        state.started = true;
+        selectedPathNode = { branch: 'bloodmoon', lv: 3 };
+        closeGameMenu();
+        Engine.checkEvents(state);
+        renderAll();
+        showToast('🚬 Chế độ Trần Dã: Yên Đồ → Huyết Nguyệt Chi Chủ!', '#ef4444');
+      }
+    };
+    $('gmMainMenu').onclick = () => {
+      if (state.started && !state.gameOver) Engine.saveState(state);
+      state.paused = true;
+      closeGameMenu();
+      refreshContinueSaveButton();
+      renderHeader();
+      $('introModal').classList.remove('hidden');
+    };
     $('btnCloseCodex').onclick = () => $('codexModal').classList.add('hidden');
     $('codexModal').onclick = e => {
       if (e.target === $('codexModal')) $('codexModal').classList.add('hidden');
@@ -1133,18 +1223,7 @@
       };
     });
 
-    const saved = Engine.loadState();
-    if (saved) {
-      $('btnContinueSave').classList.remove('hidden');
-      $('btnContinueSave').onclick = () => {
-        Audio.playSystemChime();
-        state = saved;
-        state.started = true;
-        $('introModal').classList.add('hidden');
-        renderAll();
-        showToast('Đã khôi phục bản lưu!', '#4ade80');
-      };
-    }
+    refreshContinueSaveButton();
 
     $('btnOutcomeOk').onclick = () => {
       $('outcomeModal').classList.add('hidden');
@@ -1168,11 +1247,13 @@
     $('btnNew').onclick = () => {
       if (confirm('Bắt đầu lại hành trình mới từ Ngày 1?')) {
         Engine.clearSave();
+        refreshContinueSaveButton();
         $('introModal').classList.remove('hidden');
       }
     };
     $('btnRestartEnding').onclick = () => {
       Engine.clearSave();
+      refreshContinueSaveButton();
       $('endingModal').classList.add('hidden');
       $('introModal').classList.remove('hidden');
     };

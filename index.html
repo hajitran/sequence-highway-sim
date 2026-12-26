@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>Chuỗi Lộ Trình: Đừng Tụt Lại! — 序列公路：不要掉队！</title>
-  <link rel="stylesheet" href="styles.css?v=4.1" />
+  <link rel="stylesheet" href="styles.css?v=4.2" />
 </head>
 <body data-weather="overcast" data-night="false" data-danger="false" data-abyss="false">
   <!-- Dynamic screen-edge atmosphere vignette (Blood Moon / Mist Danger / Abyss) -->
@@ -54,9 +54,11 @@
         <div class="util-group">
           <button id="btnMute" class="ctrl-btn icon-btn" title="Bật/Tắt âm thanh">🔊</button>
           <button id="btnSave" class="ctrl-btn icon-btn" title="Lưu tiến trình">💾</button>
+          <button id="btnCodexTop" class="ctrl-btn icon-btn" title="Từ điển 46 Con Đường">📜</button>
           <button id="btnGuide" class="ctrl-btn icon-btn" title="Cẩm nang sinh tồn (?)">?</button>
           <button id="btnNew" class="ctrl-btn icon-btn danger-outline" title="Chơi lại">↺</button>
         </div>
+        <button id="btnMobileMenu" type="button" class="ctrl-btn mobile-menu-btn" aria-label="Mở menu">☰</button>
       </div>
     </header>
 
@@ -271,51 +273,78 @@
   <!-- INTRO MODAL -->
   <div id="introModal" class="modal-backdrop">
     <div class="modal-card intro-card">
-      <div class="modal-badge">CHƯƠNG 1 · PHÁT THANH CUỐI CÙNG</div>
-      <div class="radio-wave" aria-hidden="true">
-        <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+      <div class="intro-hero-top">
+        <span class="modal-badge" style="margin:0">CHƯƠNG 1 · 13/10/2030</span>
+        <div class="radio-wave" aria-hidden="true">
+          <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+        </div>
       </div>
-      <h1 class="intro-title">CHUỖI LỘ TRÌNH:<br /><span>ĐỪNG TỤT LẠI!</span></h1>
+      <h1 class="intro-title">CHUỖI LỘ TRÌNH: <span>ĐỪNG TỤT LẠI!</span></h1>
       <div class="intro-cn">序列公路：不要掉队！ · Ch.1 → Ch.1786 → DS9 Thành Thần</div>
-      <p class="intro-quote">
-        “Zzz... Hiện tại là 10:23 ngày 13/10/2030. Thượng Hỗ đã thất thủ trở thành vùng cấm!
-        Đừng nhìn thẳng Huyết Nguyệt quá 3 giây, đừng chào hỏi cái bóng dưới đèn đường, đừng tin người thân đã chết sống lại!
-        Hạt giống nhân loại... vĩnh viễn không tắt...”
-      </p>
+
       <div class="iron-laws">
         <div class="law-card">
           <div class="law-num">THIẾT LUẬT 1</div>
-          <div>ĐỪNG TỤT LẠI! Tụt khỏi đoàn xe = bị sương mù quỷ dị nuốt chửng!</div>
+          <div>Tụt khỏi đoàn = bị sương mù quỷ dị nuốt chửng!</div>
         </div>
         <div class="law-card">
           <div class="law-num">THIẾT LUẬT 2</div>
-          <div>Tích trữ vật tư, tiến hóa <em>Xe Đạp Nhị Bát</em> → <em>Quái Vật Bán Tải #00199</em> và đăng lâm <em>Danh Sách 9 Thành Thần</em>!</div>
+          <div>Tiến hóa <em>Nhị Bát → #00199</em> &amp; đăng lâm <em>DS9</em>!</div>
         </div>
       </div>
+
+      <details class="intro-lore-details">
+        <summary>📻 Nghe bản phát thanh Chương 1 · 13/10/2030</summary>
+        <p class="intro-quote">
+          “Zzz... Thượng Hỗ đã thất thủ trở thành vùng cấm! Đừng nhìn thẳng Huyết Nguyệt quá 3 giây, đừng chào hỏi cái bóng dưới đèn đường, đừng tin người thân đã chết sống lại! Hạt giống nhân loại... vĩnh viễn không tắt...”
+        </p>
+      </details>
+
       <div class="diff-select">
         <button data-diff="normal" class="diff-btn active">
           <strong>🌤️ Tiêu Chuẩn</strong>
           <small>Cân bằng · Tài nguyên ổn định</small>
         </button>
         <button data-diff="bloodmoon" class="diff-btn">
-          <strong>🩸 Huyết Nguyệt (Khó)</strong>
-          <small>Tốc độ đoàn cao · +15% KP</small>
+          <strong>🩸 Huyết Nguyệt</strong>
+          <small>Khó · Đoàn nhanh · +15% KP</small>
         </button>
       </div>
-      <div class="rarity-odds-bar" aria-label="Tỉ lệ thức tỉnh 46 con đường">
-        <span class="odds-chip common">Phổ Thông 46%</span>
-        <span class="odds-chip rare">Hiếm 30%</span>
-        <span class="odds-chip epic">Cực Hiếm 18%</span>
-        <span class="odds-chip mythic">Truyền Thuyết 6%</span>
-        <span class="odds-total">46 con đường nguyên tác</span>
+
+      <div class="rarity-bar-wrap" aria-label="Tỉ lệ thức tỉnh 46 con đường">
+        <div class="rarity-bar-track">
+          <span class="rb-seg common" style="width:46%" title="Phổ Thông 46%"></span>
+          <span class="rb-seg rare" style="width:30%" title="Hiếm 30%"></span>
+          <span class="rb-seg epic" style="width:18%" title="Cực Hiếm 18%"></span>
+          <span class="rb-seg mythic" style="width:6%" title="Truyền Thuyết 6%"></span>
+        </div>
+        <div class="rarity-legend">
+          <span class="rl-item common">Phổ Thông <b>46%</b></span>
+          <span class="rl-item rare">Hiếm <b>30%</b></span>
+          <span class="rl-item epic">Cực Hiếm <b>18%</b></span>
+          <span class="rl-item mythic">Truyền Thuyết <b>6%</b></span>
+        </div>
       </div>
-      <div class="modal-actions intro-ctas">
-        <button id="btnContinueSave" class="secondary-btn hidden">Tiếp Tục Bản Lưu</button>
-        <button id="btnStartRandom" class="primary-btn large">🎲 RANDOM CON ĐƯỜNG (Tỉ Lệ Truyện)</button>
-        <button id="btnStartChenYe" class="secondary-btn chenye-btn large">🚬 CHƠI THEO TRẦN DÃ (Yên Đồ · Huyết Nguyệt)</button>
+
+      <button id="btnContinueSave" type="button" class="continue-save-card hidden">
+        <span class="cs-main">▶ Tiếp Tục Hành Trình Đã Lưu</span>
+        <small id="continueSaveMeta" class="cs-meta"></small>
+      </button>
+
+      <div class="intro-play-grid">
+        <button id="btnStartRandom" type="button" class="primary-btn play-card-btn">
+          <strong>🎲 Random Con Đường</strong>
+          <small>Quay theo tỉ lệ truyện · 46 con đường</small>
+        </button>
+        <button id="btnStartChenYe" type="button" class="secondary-btn chenye-btn play-card-btn">
+          <strong>🚬 Chơi Theo Trần Dã</strong>
+          <small>Chính tuyến · Yên Đồ → Huyết Nguyệt</small>
+        </button>
       </div>
-      <div class="intro-codex-link-wrap">
-        <button id="btnOpenCodex" type="button" class="text-link-btn">📜 Xem Toàn Bộ 46 Con Đường &amp; Tỉ Lệ Thức Tỉnh</button>
+
+      <div class="intro-util-row">
+        <button id="btnOpenCodex" type="button" class="intro-util-btn">📜 Từ Điển 46 Con Đường</button>
+        <button id="btnIntroGuide" type="button" class="intro-util-btn">📖 Cẩm Nang</button>
       </div>
     </div>
   </div>
@@ -345,11 +374,53 @@
     </div>
   </div>
 
+  <!-- IN-GAME QUICK MENU MODAL -->
+  <div id="gameMenuModal" class="modal-backdrop hidden">
+    <div class="modal-card game-menu-card">
+      <div class="modal-header-row">
+        <span class="modal-badge" style="margin:0">MENU · TIỆN ÍCH</span>
+        <button id="btnCloseGameMenu" type="button" class="secondary-btn small-btn">Đóng ✕</button>
+      </div>
+      <div id="gameMenuSummary" class="game-menu-summary"></div>
+      <div class="game-menu-grid">
+        <button id="gmMute" type="button" class="gm-tile">
+          <span class="gm-ico">🔊</span>
+          <span class="gm-lbl">Âm Thanh: Bật</span>
+        </button>
+        <button id="gmSave" type="button" class="gm-tile">
+          <span class="gm-ico">💾</span>
+          <span class="gm-lbl">Lưu Tiến Trình</span>
+        </button>
+        <button id="gmCodex" type="button" class="gm-tile">
+          <span class="gm-ico">📜</span>
+          <span class="gm-lbl">46 Con Đường</span>
+        </button>
+        <button id="gmGuide" type="button" class="gm-tile">
+          <span class="gm-ico">📖</span>
+          <span class="gm-lbl">Cẩm Nang</span>
+        </button>
+        <button id="gmChenYe" type="button" class="gm-tile gm-chenye">
+          <span class="gm-ico">🚬</span>
+          <span class="gm-lbl">Chơi Trần Dã</span>
+        </button>
+        <button id="gmMainMenu" type="button" class="gm-tile gm-danger">
+          <span class="gm-ico">🏠</span>
+          <span class="gm-lbl">Menu Chính</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- GUIDE MODAL -->
   <div id="guideModal" class="modal-backdrop hidden">
     <div class="modal-card">
-      <div class="modal-badge">CẨM NANG SINH TỒN</div>
-      <h2 class="modal-title">Quy Tắc Trên Quốc Lộ Chuỗi Siêu Phàm</h2>
+      <div class="modal-sticky-head">
+        <div class="modal-header-row">
+          <span class="modal-badge" style="margin:0">CẨM NANG SINH TỒN</span>
+          <button id="btnCloseGuideTop" type="button" class="secondary-btn small-btn">Đóng ✕</button>
+        </div>
+        <h2 class="modal-title" style="margin:6px 0 0">Quy Tắc Trên Quốc Lộ Chuỗi Siêu Phàm</h2>
+      </div>
       <div class="guide-content">
         <h4>1. Hai Thiết Luật Của Đoàn Xe (0 → 4.500 km · 15 Khu Vực)</h4>
         <p>• <strong>Đừng tụt lại:</strong> Đoàn xe di chuyển từ 05:00 đến 21:00 và cắm trại ban đêm. Nếu thanh <em>Tụt Lại</em> chạm 100%, bạn sẽ bị sương mù quỷ dị nuốt chửng.</p>
@@ -373,19 +444,21 @@
   <!-- 46-PATHWAY CODEX MODAL -->
   <div id="codexModal" class="modal-backdrop hidden">
     <div class="modal-card codex-modal-card">
-      <div class="modal-header-row">
-        <span class="modal-badge">TỪ ĐIỂN · 46 CON ĐƯỜNG NGUYÊN TÁC</span>
-        <button id="btnCloseCodex" type="button" class="secondary-btn small-btn">Đóng ✕</button>
-      </div>
-      <h2 class="modal-title" style="margin-top:6px">Tỉ Lệ Thức Tỉnh Chuỗi Siêu Phàm</h2>
-      <div class="codex-controls">
-        <input id="codexSearch" type="search" class="codex-search" placeholder="Tìm tên con đường, nhân vật, DS4..." />
-        <div class="filter-pills codex-rarity-pills" role="group" aria-label="Lọc theo độ hiếm">
-          <button type="button" data-codex-rarity="all" class="filter-pill active">Tất Cả (46)</button>
-          <button type="button" data-codex-rarity="common" class="filter-pill">Phổ Thông 46%</button>
-          <button type="button" data-codex-rarity="rare" class="filter-pill">Hiếm 30%</button>
-          <button type="button" data-codex-rarity="epic" class="filter-pill">Cực Hiếm 18%</button>
-          <button type="button" data-codex-rarity="mythic" class="filter-pill">Truyền Thuyết 6%</button>
+      <div class="modal-sticky-head">
+        <div class="modal-header-row">
+          <span class="modal-badge" style="margin:0">TỪ ĐIỂN · 46 CON ĐƯỜNG NGUYÊN TÁC</span>
+          <button id="btnCloseCodex" type="button" class="secondary-btn small-btn">Đóng ✕</button>
+        </div>
+        <h2 class="modal-title" style="margin:6px 0 8px">Tỉ Lệ Thức Tỉnh Chuỗi Siêu Phàm</h2>
+        <div class="codex-controls" style="margin-bottom:0">
+          <input id="codexSearch" type="search" class="codex-search" placeholder="Tìm tên con đường, nhân vật, DS4..." />
+          <div class="filter-pills codex-rarity-pills" role="group" aria-label="Lọc theo độ hiếm">
+            <button type="button" data-codex-rarity="all" class="filter-pill active">Tất Cả (46)</button>
+            <button type="button" data-codex-rarity="common" class="filter-pill">Phổ Thông 46%</button>
+            <button type="button" data-codex-rarity="rare" class="filter-pill">Hiếm 30%</button>
+            <button type="button" data-codex-rarity="epic" class="filter-pill">Cực Hiếm 18%</button>
+            <button type="button" data-codex-rarity="mythic" class="filter-pill">Truyền Thuyết 6%</button>
+          </div>
         </div>
       </div>
       <div id="codexGrid" class="codex-grid"></div>
@@ -432,10 +505,10 @@
     </button>
   </nav>
 
-  <script src="js/data.js?v=4.1"></script>
-  <script src="js/audio.js?v=4.1"></script>
-  <script src="js/engine.js?v=4.1"></script>
-  <script src="js/canvas.js?v=4.1"></script>
-  <script src="js/ui.js?v=4.1"></script>
+  <script src="js/data.js?v=4.2"></script>
+  <script src="js/audio.js?v=4.2"></script>
+  <script src="js/engine.js?v=4.2"></script>
+  <script src="js/canvas.js?v=4.2"></script>
+  <script src="js/ui.js?v=4.2"></script>
 </body>
 </html>
