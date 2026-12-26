@@ -57,6 +57,7 @@
     initDust();
     resize();
     window.addEventListener('resize', resize);
+    window.addEventListener('orientationchange', () => setTimeout(resize, 120));
   }
 
   function addPopup(text, color) {
@@ -327,13 +328,21 @@
   function drawConvoyAhead(state) {
     // Visual gap: 0 = near ahead, 100 = vanished off right edge
     const gap = Math.max(-20, Math.min(100, state.convoyGap));
-    const baseRight = width * 0.72 + (gap * 0.0038 * width);
+    const narrow = width < 480;
+    const baseRight = narrow
+      ? width * 0.78 + (gap * 0.003 * width)
+      : width * 0.72 + (gap * 0.0038 * width);
     const roadY = height * 0.76;
 
     // Fade slightly when very far
     const alpha = Math.max(0.12, 1 - Math.max(0, gap - 55) / 55);
     ctx.save();
     ctx.globalAlpha = alpha;
+    if (narrow) {
+      ctx.translate(baseRight, roadY);
+      ctx.scale(0.82, 0.82);
+      ctx.translate(-baseRight, -roadY);
+    }
 
     // Bus silhouette
     drawSilhouetteCar(baseRight - 72, roadY - 12, 54, 22, '#242d37', state.isNight);
@@ -385,7 +394,8 @@
   }
 
   function drawPlayerVehicle(state) {
-    const x = width * 0.32;
+    const narrow = width < 480;
+    const x = narrow ? width * 0.28 : width * 0.32;
     const roadY = height * 0.805;
     const moving = state.driveMode !== 'camp' && !state.paused && !state.gameOver;
     const bob = moving ? Math.sin(animTime * 16) * (state.vehicleTier === 0 ? 1.8 : 1.0) : 0;
@@ -394,6 +404,7 @@
 
     ctx.save();
     ctx.translate(x, y);
+    if (narrow) ctx.scale(0.84, 0.84);
 
     // DS7-9 Godhood Halo Aura!
     if (state.sequenceLevel >= 7) {

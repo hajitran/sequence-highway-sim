@@ -12,6 +12,7 @@
   let activeLogFilter = 'all';
   let activeOddityFilter = 'all';
   let activePathView = 'tree'; // tree | world
+  let activeMobileView = 'journey'; // vitals | journey | system | sequence | convoy
   let selectedPathNode = { branch: 'bloodmoon', lv: 3 };
   let lastFrameTime = performance.now();
   let toastTimer = null;
@@ -70,6 +71,7 @@
     }
     if (state.loan.defaulted && state.kp >= state.loan.amount + 100) sysReady = true;
     $('badgeSystem').classList.toggle('hidden', !sysReady);
+    $('mBadgeSystem').classList.toggle('hidden', !sysReady);
 
     // Sequence & Oddity tab: affordable breakthrough or forge/upgrade
     let seqReady = false;
@@ -86,10 +88,12 @@
       }
     }
     $('badgeSequence').classList.toggle('hidden', !seqReady);
+    $('mBadgeSequence').classList.toggle('hidden', !seqReady);
 
     // Convoy tab: Mechanic repair ready
     const convoyReady = state.mechanicCooldownHours <= 0 && state.stamina >= 12;
     $('badgeConvoy').classList.toggle('hidden', !convoyReady);
+    $('mBadgeConvoy').classList.toggle('hidden', !convoyReady);
   }
 
   function renderAll() {
@@ -214,6 +218,22 @@
     const veh = Data.VEHICLES[state.vehicleTier];
     setVitalState('vitalRowPower', veh.powerCost > 0 && state.power <= 8 ? 'crit' : (veh.powerCost > 0 && state.power <= 20 ? 'warn' : ''));
     setVitalState('vitalRowGap', state.convoyGap >= 65 ? 'crit' : (state.convoyGap >= 35 ? 'warn' : ''));
+
+    // Mobile compact vitals strip
+    const compactKp = state.kp >= 10000
+      ? `${(state.kp / 1000).toFixed(1).replace(/\.0$/, '')}k`
+      : Math.floor(state.kp).toLocaleString('vi-VN');
+    $('mHp').textContent = Math.round(state.hp);
+    $('mSanity').textContent = Math.round(state.sanity);
+    $('mFood').textContent = Math.round(state.food);
+    $('mWater').textContent = Math.round(state.water);
+    $('mKp').textContent = compactKp;
+    $('mGap').textContent = `${Math.round(state.convoyGap)}%`;
+    $('mPillHp').classList.toggle('is-crit', state.hp <= 30);
+    $('mPillSanity').classList.toggle('is-crit', state.sanity <= 30);
+    $('mPillFood').classList.toggle('is-crit', state.food <= 4);
+    $('mPillWater').classList.toggle('is-crit', state.water <= 4);
+    $('mPillGap').classList.toggle('is-crit', state.convoyGap >= 65);
 
     $('resKp').textContent = Math.floor(state.kp).toLocaleString('vi-VN');
     $('resKpMult').textContent = `x${Engine.getKpMultiplier(state).toFixed(2)}`;
@@ -1006,12 +1026,22 @@
 
     document.querySelectorAll('.tab-btn').forEach(btn => {
       btn.onclick = () => {
-        const target = btn.dataset.tab;
-        document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b === btn));
-        document.querySelectorAll('.tab-pane').forEach(p => p.classList.toggle('active', p.id === `tab-${target}`));
+        setMobileView(btn.dataset.tab, false);
         Audio.playClick();
       };
     });
+
+    document.querySelectorAll('[data-mobile-view]').forEach(btn => {
+      btn.onclick = () => {
+        setMobileView(btn.dataset.mobileView, true);
+        Audio.playClick();
+      };
+    });
+
+    $('mobileVitalsStrip').onclick = () => {
+      setMobileView('vitals', true);
+      Audio.playClick();
+    };
 
     document.querySelectorAll('[data-log-filter]').forEach(btn => {
       btn.onclick = () => {
@@ -1065,8 +1095,29 @@
     requestAnimationFrame(loop);
   }
 
+  function setMobileView(view, shouldScroll) {
+    activeMobileView = view || 'journey';
+    if (document.body) document.body.dataset.mobileView = activeMobileView;
+
+    if (activeMobileView !== 'vitals') {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === activeMobileView));
+      document.querySelectorAll('.tab-pane').forEach(p => p.classList.toggle('active', p.id === `tab-${activeMobileView}`));
+    }
+    document.querySelectorAll('[data-mobile-view]').forEach(b => {
+      b.classList.toggle('active', b.dataset.mobileView === activeMobileView);
+    });
+
+    if (shouldScroll && window.innerWidth <= 820) {
+      const targetEl = activeMobileView === 'vitals' ? $('leftCol') : $('rightCol');
+      if (targetEl && typeof targetEl.scrollIntoView === 'function') {
+        targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+  }
+
   function boot() {
     Canvas.init($('highwayCanvas'));
+    setMobileView(activeMobileView, false);
     bindEvents();
     renderAll();
     requestAnimationFrame(loop);

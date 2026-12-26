@@ -2,7 +2,10 @@
 <html lang="vi">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#080d16" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>Chuỗi Lộ Trình: Đừng Tụt Lại! — 序列公路：不要掉队！</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
@@ -71,6 +74,16 @@
       </div>
     </section>
 
+    <!-- MOBILE COMPACT VITALS STRIP (shown <= 820px) -->
+    <button id="mobileVitalsStrip" type="button" class="mobile-vitals-strip" aria-label="Xem chi tiết chỉ số sinh tồn">
+      <div id="mPillHp" class="mv-pill" data-mstat="hp"><span class="mv-ico">❤️</span><span id="mHp" class="mono-num">100</span></div>
+      <div id="mPillSanity" class="mv-pill" data-mstat="sanity"><span class="mv-ico">🧠</span><span id="mSanity" class="mono-num">100</span></div>
+      <div id="mPillFood" class="mv-pill" data-mstat="food"><span class="mv-ico">🍜</span><span id="mFood" class="mono-num">20</span></div>
+      <div id="mPillWater" class="mv-pill" data-mstat="water"><span class="mv-ico">💧</span><span id="mWater" class="mono-num">18</span></div>
+      <div class="mv-pill mv-kp"><span class="mv-ico">💀</span><span id="mKp" class="mono-num">0</span></div>
+      <div id="mPillGap" class="mv-pill" data-mstat="gap"><span class="mv-ico">🌫️</span><span id="mGap" class="mono-num">0%</span></div>
+    </button>
+
     <!-- DRIVE & QUICK ACTION BAR -->
     <section class="action-bar">
       <div class="drive-group" role="group" aria-label="Chế độ di chuyển">
@@ -93,7 +106,7 @@
     <!-- MAIN TWO-COLUMN DASHBOARD -->
     <main class="main-grid">
       <!-- LEFT SIDEBAR -->
-      <aside class="left-col">
+      <aside id="leftCol" class="left-col">
         <div class="panel">
           <div class="panel-header-row">
             <h3 class="panel-title">CHỈ SỐ SINH TỒN</h3>
@@ -183,7 +196,7 @@
       </aside>
 
       <!-- RIGHT TABS -->
-      <section class="right-col panel">
+      <section id="rightCol" class="right-col panel">
         <nav class="tab-nav">
           <button data-tab="journey" class="tab-btn active">🛣️ Hành Trình</button>
           <button data-tab="system" class="tab-btn">⚡ Hệ Thống <span id="badgeSystem" class="tab-dot hidden" title="Có nâng cấp khả dụng"></span></button>
@@ -223,6 +236,7 @@
               <button data-path-view="world" class="filter-pill">🌌 4 Đường Thành Thần</button>
             </div>
           </div>
+          <div class="mobile-swipe-hint">↔ Vuốt ngang sơ đồ để xem đủ các nhánh</div>
           <div id="pathwayGraphWrap" class="pathway-graph-wrap"></div>
           <div id="pathwayInspector" class="pathway-inspector"></div>
           <div class="section-header-row" style="margin-top:14px">
@@ -356,6 +370,33 @@
       </div>
     </div>
   </div>
+
+  <!-- MOBILE BOTTOM NAVIGATION (shown <= 820px) -->
+  <nav id="mobileBottomNav" class="mobile-bottom-nav" aria-label="Điều hướng di động">
+    <button type="button" data-mobile-view="vitals" class="mbn-btn">
+      <span class="mbn-ico">📊</span>
+      <span class="mbn-lbl">Chỉ Số</span>
+    </button>
+    <button type="button" data-mobile-view="journey" class="mbn-btn active">
+      <span class="mbn-ico">🛣️</span>
+      <span class="mbn-lbl">Lộ Trình</span>
+    </button>
+    <button type="button" data-mobile-view="system" class="mbn-btn">
+      <span class="mbn-ico">⚡</span>
+      <span class="mbn-lbl">Hệ Thống</span>
+      <span id="mBadgeSystem" class="tab-dot hidden" aria-hidden="true"></span>
+    </button>
+    <button type="button" data-mobile-view="sequence" class="mbn-btn">
+      <span class="mbn-ico">🚬</span>
+      <span class="mbn-lbl">Danh Sách</span>
+      <span id="mBadgeSequence" class="tab-dot hidden" aria-hidden="true"></span>
+    </button>
+    <button type="button" data-mobile-view="convoy" class="mbn-btn">
+      <span class="mbn-ico">🤝</span>
+      <span class="mbn-lbl">Đoàn Xe</span>
+      <span id="mBadgeConvoy" class="tab-dot hidden" aria-hidden="true"></span>
+    </button>
+  </nav>
 
   <script src="js/data.js"></script>
   <script src="js/audio.js"></script>
