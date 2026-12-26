@@ -472,6 +472,478 @@
   // Default SEQUENCE_TIERS alias -> Trần Dã's true canonical pathway (Huyết Nguyệt Chi Chủ)
   const SEQUENCE_TIERS = PATHWAY_BRANCHES.bloodmoon.tiers;
 
+  // Canonical Novel Pathway Rarities (weights sum to 100.0 across 46 pathways)
+  const PATHWAY_RARITIES = {
+    common: { id: 'common', label: 'Phổ Thông', color: '#94a3b8', chance: 46, bg: 'rgba(148, 163, 184, 0.16)' },
+    rare: { id: 'rare', label: 'Hiếm', color: '#38bdf8', chance: 30, bg: 'rgba(56, 189, 248, 0.16)' },
+    epic: { id: 'epic', label: 'Cực Hiếm', color: '#c084fc', chance: 18, bg: 'rgba(192, 132, 252, 0.18)' },
+    mythic: { id: 'mythic', label: 'Truyền Thuyết · Cấm Kỵ', color: '#fbbf24', chance: 6, bg: 'rgba(251, 191, 36, 0.2)' }
+  };
+
+  // All 46 Canonical Supernatural Pathways from 序列公路：不要掉队！
+  const ALL_PATHWAYS = [
+    // --- COMMON (10 pathways · 46.0%) ---
+    {
+      id: 'mechanic', name: 'Thợ Cơ Khí', cn: '机械师序列', icon: '🔧', color: '#60a5fa',
+      rarity: 'common', weight: 6.0, category: 'Hỗ Trợ', owner: 'Ngụy Bất Đồng / Vỏ bọc Trần Dã',
+      desc: 'Xương sống kỹ thuật của mọi đoàn xe trên quốc lộ tận thế. Đột phá DS4 thức tỉnh Cơ Giới Kỳ Tích.',
+      bonusText: 'Giảm 15% KP nâng cấp, +40% thưởng sửa xe đoàn',
+      bonuses: { upgradeDiscount: 0.15, mechanicBoost: 0.4, forgeDiscount: 0.08 },
+      skills: { veil: { icon: '🛠️', name: 'Ngụy Trang Cơ Giới' }, strike: { icon: '⚡', name: 'Xung Điện Phá Giáp' }, domain: { icon: '🏭', name: 'Cơ Giới Kỳ Tích' } },
+      steps: ['Học Đồ Cơ Khí', 'Kỹ Sư Chế Tạo', 'Đại Sư Cải Trang', 'Cơ Giới Kỳ Tích', 'Lõi Động Cơ Thần', 'Chú Tạo Cự Pháo', 'Quân Đoàn Cương Thiết', 'Chúa Tể Cơ Giới', 'Cơ Giới Chân Thần']
+    },
+    {
+      id: 'athlete', name: 'Vận Động Viên', cn: '运动员序列', icon: '🏃', color: '#34d399',
+      rarity: 'common', weight: 6.0, category: 'Sinh Tồn', owner: 'Từ Lâm Hạo',
+      desc: 'Thân thể bộc phát tốc độ và sức bền phi thường, sinh ra để không bao giờ tụt lại phía sau.',
+      bonusText: '+14% tốc độ di chuyển, giảm 20% tăng Tụt Lại',
+      bonuses: { speedBonus: 0.14, gapResist: 0.2, scavengeBonus: 0.1 },
+      skills: { veil: { icon: '💨', name: 'Bứt Tốc Vô Ảnh' }, strike: { icon: '⚡', name: 'Cực Tốc Đột Kích' }, domain: { icon: '🏆', name: 'Vĩnh Động Thân Thể' } },
+      steps: ['Kiện Tướng', 'Phi Nhân Cự Ly', 'Bạo Phát Cực Hạn', 'Siêu Phàm Phá Phong', 'Thuấn Ảnh Liệp Thủ', 'Thời Không Tốc Ảnh', 'Vĩnh Động Hành Giả', 'Phá Giới Tốc Thần', 'Cực Tốc Chi Thần']
+    },
+    {
+      id: 'boxer', name: 'Quyền Sư', cn: '拳师序列', icon: '🥊', color: '#f97316',
+      rarity: 'common', weight: 5.0, category: 'Chiến Đấu', owner: 'Đinh Đông / Hổ Tử Ca',
+      desc: 'Chuỗi chiến đấu trực diện mạnh mẽ ngang ngửa Thái Thản, nổi tiếng với Thiết Quyền và Băng Sơn.',
+      bonusText: '+14% KP chiến đấu, giảm 10% sát thương vật lý',
+      bonuses: { kpBonus: 0.14, damageResist: 0.1 },
+      skills: { veil: { icon: '🛡️', name: 'Thiết Bích Thủ Thế' }, strike: { icon: '👊', name: 'Băng Sơn Quyền' }, domain: { icon: '💥', name: 'Quyền Ý Hủy Thiên' } },
+      steps: ['Thiết Quyền', 'Băng Sơn', 'Phá Cương Quyền Tông', 'Bạo Liệt Quyền Vương', 'Vạn Quyền Độc Tôn', 'Trấn Nhạc Quyền Thánh', 'Liệt Không Quyền Đế', 'Bất Diệt Võ Khu', 'Quyền Đạo Chí Tôn']
+    },
+    {
+      id: 'titan', name: 'Huyết Nhục Thái Thản', cn: '血肉泰坦序列', icon: '🗿', color: '#f59e0b',
+      rarity: 'common', weight: 5.0, category: 'Chiến Đấu', owner: 'Thiết Sư / Hùng Bãi',
+      desc: 'Sinh mệnh lực đứng đầu toàn bộ chuỗi nhưng tỷ lệ tử vong cũng cao nhất. Chia nhánh Song Lô Cự Nhân & Khuy Thị Chi Lô.',
+      bonusText: 'Giảm 20% sát thương nhận vào, +2 HP mỗi sáng',
+      bonuses: { damageResist: 0.2, dailyHp: 2, kpBonus: 0.08 },
+      skills: { veil: { icon: '🪨', name: 'Bất Khuất Thản Khu' }, strike: { icon: '🔨', name: 'Song Lô Bạo Kích' }, domain: { icon: '🌋', name: 'Tam Diện Cự Tượng' } },
+      steps: ['Huyết Nhục Học Đồ', 'Song Lô Cự Nhân', 'Tồi Thành Cự Nhân', 'Tam Diện Cự Tượng', 'Bất Diệt Cự Thần', 'Hám Địa Ma Thần', 'Liệt Không Thái Thản', 'Vạn Nhục Chi Tổ', 'Nguyên Sơ Thái Thản']
+    },
+    {
+      id: 'hunter', name: 'Thợ Săn', cn: '猎人序列', icon: '🏹', color: '#84cc16',
+      rarity: 'common', weight: 4.5, category: 'Chiến Đấu', owner: 'Liệp Thủ Đoàn Xe',
+      desc: 'Bậc thầy truy vết, đặt bẫy và bắn hạ quái thú giữa bão cát lẫn rừng thi.',
+      bonusText: '+20% thu hoạch sưu tầm, +10% KP săn giết',
+      bonuses: { scavengeBonus: 0.2, kpBonus: 0.1 },
+      skills: { veil: { icon: '🌿', name: 'Ẩn Tung Mai Phục' }, strike: { icon: '🎯', name: 'Tử Huyệt Xuyên Tiễn' }, domain: { icon: '🐺', name: 'Lãnh Địa Săn Bắt' } },
+      steps: ['Thợ Săn', 'Truy Tung Giả', 'Phục Kích Sát Thủ', 'Quỷ Dị Liệp Nhân', 'Đoạt Mệnh Tiễn Tôn', 'Thú Hoàng Săn Đuổi', 'Tử Vong Liệp Trường', 'Thần Liệp Chi Chủ', 'Vĩnh Hằng Liệp Thần']
+    },
+    {
+      id: 'architect', name: 'Kiến Trúc Gia', cn: '建筑家序列', icon: '🏗️', color: '#a8a29e',
+      rarity: 'common', weight: 4.5, category: 'Hỗ Trợ', owner: 'Tạ Hồi',
+      desc: 'Dựng tường, gia cố xe cộ và tạo pháo đài di động giữa biển sương mù.',
+      bonusText: 'Giảm 12% KP nâng cấp, giảm 15% sát thương môi trường',
+      bonuses: { upgradeDiscount: 0.12, damageResist: 0.15 },
+      skills: { veil: { icon: '🧱', name: 'Lũy Đá Tị Vụ' }, strike: { icon: '🏛️', name: 'Pháo Đài Nghiền Nát' }, domain: { icon: '🏰', name: 'Thành Lũy Bất Diệt' } },
+      steps: ['Gia Viên Kiến Tạo Giả', 'Phòng Tuyến Công Trình', 'Cơ Quan Bảo Lũy', 'Thánh Thành Chế Tác', 'Không Gian Kiến Sư', 'Vạn Giới Lũy Chủ', 'Thần Điện Kiến Tạo', 'Càn Khôn Bảo Lũy', 'Kiến Tạo Chân Thần']
+    },
+    {
+      id: 'botanist', name: 'Thực Vật Gia', cn: '植物家序列', icon: '🌱', color: '#22c55e',
+      rarity: 'common', weight: 4.5, category: 'Hỗ Trợ', owner: 'Giáo Sư Lưu',
+      desc: 'Nuôi trồng lương thực và thảo dược giữa đất chết. DS3 Tiểu Thần Nông có thể cứu sống cả một đoàn xe.',
+      bonusText: '+4 Lương Thực & +4 Nước mỗi sáng, +15% sưu tầm',
+      bonuses: { dailyFood: 4, dailyWater: 4, scavengeBonus: 0.15 },
+      skills: { veil: { icon: '🍃', name: 'Đằng Mạn Che Chắn' }, strike: { icon: '🌿', name: 'Thực Nhân Cự Đằng' }, domain: { icon: '🌳', name: 'Sinh Mệnh Cổ Thụ' } },
+      steps: ['Nông Phu Sinh Thái', 'Dục Chủng Sư', 'Tiểu Thần Nông', 'Mộc Linh Tế Tự', 'Vạn Mộc Triều Tông', 'Sâm La Đại Đế', 'Thế Giới Chi Thụ', 'Sinh Linh Mẫu Thể', 'Thực Vật Chi Thần']
+    },
+    {
+      id: 'breeder', name: 'Người Chăn Nuôi', cn: '饲养员序列', icon: '🐺', color: '#d97706',
+      rarity: 'common', weight: 4.0, category: 'Hỗ Trợ', owner: 'Thanh Niên Lạc Đà Đoàn',
+      desc: 'Thuần hóa bầy sói biến dị và dị thú canh gác xung quanh đoàn xe ban đêm.',
+      bonusText: '+18% giao dịch vật tư, +15% sưu tầm',
+      bonuses: { barterBonus: 0.18, scavengeBonus: 0.15 },
+      skills: { veil: { icon: '🐾', name: 'Bầy Thú Cảnh Giới' }, strike: { icon: '🦴', name: 'Lang Vương Phản Kích' }, domain: { icon: '🦁', name: 'Vạn Thú Ngự Lâm' } },
+      steps: ['Thuần Thú Sư', 'Quần Lang Dẫn Đường', 'Dị Thú Chưởng Khống', 'Bá Chủ Bầy Đàn', 'Thần Thú Ngự Giả', 'Hoang Cổ Thú Vương', 'Vạn Linh Chi Chủ', 'Thái Cổ Thú Đế', 'Ngự Thú Chân Thần']
+    },
+    {
+      id: 'guardian', name: 'Thủ Hộ Giả', cn: '守护者序列', icon: '🛡️', color: '#38bdf8',
+      rarity: 'common', weight: 3.5, category: 'Chiến Đấu', owner: 'Đinh Thân (trước chuyển chức)',
+      desc: 'Bức tường thép bảo vệ đồng đội. Từng có người từ Thủ Hộ Giả chuyển chức thẳng sang Huyết Nguyệt Chi Tử.',
+      bonusText: 'Giảm 22% sát thương, giảm 15% mất Tinh Thần',
+      bonuses: { damageResist: 0.22, sanityResist: 0.15 },
+      skills: { veil: { icon: '🛡️', name: 'Thuẫn Quang Hộ Thể' }, strike: { icon: '⚔️', name: 'Thủ Hộ Phản Kích' }, domain: { icon: '✨', name: 'Bất Khả Xâm Phạm' } },
+      steps: ['Thiết Thuẫn', 'Trung Thành Vệ Sĩ', 'Thánh Thuẫn Kỵ Sĩ', 'Thành Trì Chi Tâm', 'Vĩnh Hằng Chấp Thuẫn', 'Bất Diệt Thủ Quan', 'Thiên Giới Canh Gác', 'Chí Cao Bích Lũy', 'Thủ Hộ Chân Thần']
+    },
+    {
+      id: 'beastman', name: 'Thú Nhân', cn: '兽人序列', icon: '🐍', color: '#eab308',
+      rarity: 'common', weight: 3.0, category: 'Chiến Đấu', owner: 'Xà Nhân Huyết Thống',
+      desc: 'Thức tỉnh huyết thống mãnh thú cổ xưa (Xà Nhân, Lang Nhân…), sức mạnh thể chất bộc phát dữ dội.',
+      bonusText: '+12% KP, +8% tốc độ di chuyển',
+      bonuses: { kpBonus: 0.12, speedBonus: 0.08 },
+      skills: { veil: { icon: '🦎', name: 'Lột Da Ẩn Mình' }, strike: { icon: '🩸', name: 'Xà Độc Huyết Đột' }, domain: { icon: '🐉', name: 'Cổ Thú Hóa Hình' } },
+      steps: ['Huyết Thống Thức Tỉnh', 'Nửa Thú Chi Khu', 'Xà Nhân Cuồng Chiến', 'Bá Thú Lĩnh Chủ', 'Hoang Cổ Yêu Thân', 'Hóa Giao Phá Cảnh', 'Vạn Yêu Chi Tôn', 'Thái Cổ Man Tổ', 'Nguyên Sơ Thú Thần']
+    },
+
+    // --- RARE (12 pathways · 30.0%) ---
+    {
+      id: 'ancient_martial', name: 'Cổ Võ Giả', cn: '古武者序列', icon: '🥋', color: '#f43f5e',
+      rarity: 'rare', weight: 3.2, category: 'Chiến Đấu', owner: 'Giang Nhu',
+      desc: 'Luyện khí, nội kình và chiêu thức cổ võ sát phạt quyết đoán, không hề thua kém Quyền Sư hay Thái Thản.',
+      bonusText: '+18% KP chiến đấu, giảm 12% sát thương',
+      bonuses: { kpBonus: 0.18, damageResist: 0.12 },
+      skills: { veil: { icon: '🌫️', name: 'Khí Tức Thu Liễm' }, strike: { icon: '🔥', name: 'Nội Kình Phá Thiên' }, domain: { icon: '⚔️', name: 'Võ Đạo Quy Chân' } },
+      steps: ['Minh Kình Võ Giả', 'Ám Kình Đại Sư', 'Hóa Kình Tông Sư', 'Đan Kình Vũ Thánh', 'Cương Khí Bá Chủ', 'Phá Hư Võ Tôn', 'Võ Đạo Hoàng Giả', 'Cửu Thiên Võ Đế', 'Võ Đạo Chân Thần']
+    },
+    {
+      id: 'sharpener', name: 'Ma Đao Nhân', cn: '磨刀人序列', icon: '🔪', color: '#fb7185',
+      rarity: 'rare', weight: 3.0, category: 'Chiến Đấu', owner: 'Dạ (Đoàn Xe Đua Thí)',
+      desc: 'Càng mài lưỡi đao trong máu lửa càng sắc bén đáng sợ — khắc tinh của cả người lẫn quỷ.',
+      bonusText: '+20% KP, giảm 10% chi phí rèn Kỳ Vật',
+      bonuses: { kpBonus: 0.2, forgeDiscount: 0.1 },
+      skills: { veil: { icon: '🌑', name: 'Tàng Phong Dưỡng Nhận' }, strike: { icon: '🗡️', name: 'Nhất Đao Đoạn Mệnh' }, domain: { icon: '🩸', name: 'Sát Ý Ma Đao' } },
+      steps: ['Mài Đao Học Đồ', 'Khai Nhận Trảm Sát', 'Huyết Nhận Hành Giả', 'Trảm Quỷ Ma Sư', 'Tâm Đao Hợp Nhất', 'Tuyệt Nhận Tông Chủ', 'Phá Thần Đao Khách', 'Vĩnh Hằng Táng Nhận', 'Ma Đao Chi Thần']
+    },
+    {
+      id: 'physician', name: 'Y Sư / Vu Y', cn: '医师 / 巫医序列', icon: '⚕️', color: '#4ade80',
+      rarity: 'rare', weight: 2.8, category: 'Hỗ Trợ', owner: 'Tiền Lão Đại (Nhánh Vu Y)',
+      desc: 'Cực kỳ hiếm trong các đoàn xe. Có nhánh dị hóa Vu Y và DS5 Kỳ Tích Sáng Tạo Giả có thể giành người từ tay Quỷ Dị.',
+      bonusText: '+45% hiệu quả Thuốc Men, +3 HP mỗi sáng',
+      bonuses: { medBonus: 0.45, dailyHp: 3, sanityResist: 0.1 },
+      skills: { veil: { icon: '💊', name: 'Tịnh Hóa Ô Nhiễm' }, strike: { icon: '💉', name: 'Vu Độc Phản Phệ' }, domain: { icon: '✨', name: 'Kỳ Tích Sáng Tạo' } },
+      steps: ['Y Học Sĩ', 'Bí Dược Chữa Lành', 'Vu Y Dị Biến', 'Cải Tử Hồi Sinh', 'Kỳ Tích Sáng Tạo Giả', 'Mệnh Mạch Chưởng Khống', 'Thánh Thủ Tế Thế', 'Sinh Tử Y Tôn', 'Y Đạo Chân Thần']
+    },
+    {
+      id: 'pharmacist', name: 'Dược Tề Sư', cn: '药剂师序列', icon: '🧪', color: '#2dd4bf',
+      rarity: 'rare', weight: 2.6, category: 'Hỗ Trợ', owner: 'Tiểu Sửu Y Sinh',
+      desc: 'Điều chế dược tề đột biến và dung dịch cường hóa. DS5 Gen Mục Giả chạm vào bí mật tiến hóa nhân loại mới.',
+      bonusText: '+30% hiệu quả Thuốc Men, +18% sưu tầm',
+      bonuses: { medBonus: 0.3, scavengeBonus: 0.18, forgeDiscount: 0.08 },
+      skills: { veil: { icon: '🧴', name: 'Dược Sương Hộ Thể' }, strike: { icon: '⚗️', name: 'Ăn Mòn Kịch Độc' }, domain: { icon: '🧬', name: 'Gen Mục Tái Tạo' } },
+      steps: ['Điều Dược Học Đồ', 'Bí Phương Sư', 'Dị Hóa Dược Sĩ', 'Sinh Hóa Cải Tạo', 'Gen Mục Giả', 'Sinh Mệnh Trọng Tố', 'Thánh Dược Tông Chủ', 'Chân Lý Tạo Vật', 'Dược Tề Chân Thần']
+    },
+    {
+      id: 'alchemist', name: 'Luyện Kim Thuật Sĩ', cn: '炼金术士序列', icon: '⚗️', color: '#fbbf24',
+      rarity: 'rare', weight: 2.5, category: 'Kỳ Vật', owner: 'Tra Ô (Song Chuỗi)',
+      desc: 'Dung hợp vật liệu quỷ dị để tinh luyện bảo vật và tối ưu tài nguyên vượt ngoài lẽ thường.',
+      bonusText: 'Giảm 22% KP rèn Kỳ Vật, giảm 10% nâng cấp',
+      bonuses: { forgeDiscount: 0.22, upgradeDiscount: 0.1 },
+      skills: { veil: { icon: '🔮', name: 'Trận Vòng Chuyển Hóa' }, strike: { icon: '💥', name: 'Chân Kim Bạo Liệt' }, domain: { icon: '💎', name: 'Hiền Giả Chi Thạch' } },
+      steps: ['Giả Kim Sĩ', 'Vật Chất Phân Giải', 'Linh Kim Chú Tạo', 'Học Giả Chân Lý', 'Hiền Giả Dược Thạch', 'Quy Tắc Luyện Kim', 'Vạn Vật Biến Đổi', 'Tạo Hóa Sư Tôn', 'Luyện Kim Chân Thần']
+    },
+    {
+      id: 'insect_keeper', name: 'Dưỡng Trùng Nhân', cn: '养虫人序列', icon: '🐛', color: '#a3e635',
+      rarity: 'rare', weight: 2.5, category: 'Chiến Đấu', owner: 'Cố Sự Đoàn Xe',
+      desc: 'Nuôi dưỡng bầy cổ trùng ăn mòn quỷ dị từ bên trong — số lượng áp đảo mọi kẻ đối địch.',
+      bonusText: '+16% KP, +18% thu hoạch sưu tầm',
+      bonuses: { kpBonus: 0.16, scavengeBonus: 0.18 },
+      skills: { veil: { icon: '🦟', name: 'Trùng Mạc Ngụy Trang' }, strike: { icon: '🦂', name: 'Phệ Hồn Cổ Đàn' }, domain: { icon: '🕷️', name: 'Bách Trùng Triều Bái' } },
+      steps: ['Dục Cổ Giả', 'Phệ Nhục Trùng Sư', 'Huyết Cổ Ký Sinh', 'Vạn Trùng Tướng Quân', 'Thánh Trùng Mẫu Thể', 'Cổ Hoàng Chưởng Khống', 'Tai Ách Trùng Triều', 'Thái Cổ Trùng Tôn', 'Cổ Trùng Chi Thần']
+    },
+    {
+      id: 'singer', name: 'Ca Cơ', cn: '歌姬序列', icon: '🎤', color: '#f472b6',
+      rarity: 'rare', weight: 2.4, category: 'Siêu Phàm', owner: 'Ca Cơ Đoàn Xe',
+      desc: 'Tiếng hát xua tan ô nhiễm Huyết Nguyệt, trấn an tinh thần cả đoàn xe và mê hoặc linh thể quỷ dị.',
+      bonusText: 'Giảm 28% mất Tinh Thần, +15% giao dịch',
+      bonuses: { sanityResist: 0.28, barterBonus: 0.15 },
+      skills: { veil: { icon: '🎵', name: 'Khúc Hát Tĩnh Tâm' }, strike: { icon: '🎶', name: 'Ma Âm Phá Hồn' }, domain: { icon: '🎼', name: 'Thiên Lại Thần Khúc' } },
+      steps: ['Ngâm Du Ca Giả', 'Tĩnh Tâm Thanh Âm', 'Nhiếp Hồn Ca Cơ', 'Phá Vụ Thiên Thanh', 'Tuyệt Khúc Nữ Hoàng', 'Đoạt Mệnh Ca Thánh', 'Vạn Âm Quy Nhất', 'Thần Khúc Chí Tôn', 'Thanh Âm Chi Thần']
+    },
+    {
+      id: 'magician', name: 'Ma Thuật Sư', cn: '魔术师序列', icon: '🎩', color: '#818cf8',
+      rarity: 'rare', weight: 2.4, category: 'Siêu Phàm', owner: 'Ch.882 vs Nữ Kéo Trắng',
+      desc: 'Kỹ xảo đánh lừa cả quy tắc tử vong — lá bài, chiếc mũ và ảo ảnh khiến Quỷ Dị cũng bối rối.',
+      bonusText: 'Giảm 20% tăng Tụt Lại, +14% KP',
+      bonuses: { gapResist: 0.2, kpBonus: 0.14 },
+      skills: { veil: { icon: '🃏', name: 'Hoán Đổi Ảnh Thân' }, strike: { icon: '🎴', name: 'Kỳ Tích Phi Bài' }, domain: { icon: '🎭', name: 'Sân Khấu Ảo Thuật' } },
+      steps: ['Hí Pháp Sư', 'Ảo Ảnh Khôi Lỗi', 'Chuyển Dời Kỳ Tích', 'Lừa Dối Quy Tắc', 'Bí Thuật Đại Sư', 'Vô Tận Diễn Xuất', 'Mộng Huyễn Khán Giả', 'Vạn Pháp Kỳ Thuật', 'Ma Thuật Chân Thần']
+    },
+    {
+      id: 'photographer', name: 'Nhiếp Ảnh Gia', cn: '摄影师序列', icon: '📷', color: '#38bdf8',
+      rarity: 'rare', weight: 2.2, category: 'Kỳ Vật', owner: 'Ch.1170 Nhiếp Ảnh Gia',
+      desc: 'Đóng băng khoảnh khắc và phong ấn bóng hình Quỷ Dị vào từng tấm ảnh cổ.',
+      bonusText: '+4% KP mỗi Kỳ Vật sở hữu, giảm 15% mất Tinh Thần',
+      bonuses: { odditySynergy: 0.04, sanityResist: 0.15 },
+      skills: { veil: { icon: '🎞️', name: 'Cắt Ảnh Ẩn Thân' }, strike: { icon: '📸', name: 'Đóng Băng Khoảnh Khắc' }, domain: { icon: '🖼️', name: 'Bảo Tàng Quang Ảnh' } },
+      steps: ['Lưu Ảnh Giả', 'Nhiếp Hồn Kính Đầu', 'Đóng Băng Thời Gian', 'Quang Ảnh Tù Lao', 'Tái Hiện Quá Khứ', 'Khắc Chế Thực Tại', 'Chân Thực Họa Quyển', 'Vĩnh Hằng Quang Ảnh', 'Ảnh Tượng Chi Thần']
+    },
+    {
+      id: 'rune', name: 'Phù Văn Sư', cn: '符文序列', icon: '📜', color: '#fbbf24',
+      rarity: 'rare', weight: 2.2, category: 'Kỳ Vật', owner: 'Ch.337 Phù Văn',
+      desc: 'Khắc họa cổ văn lên xe và vũ khí, biến sắt thép thường thành đồ chống quỷ đáng gờm.',
+      bonusText: 'Giảm 16% KP rèn Kỳ Vật, giảm 10% KP nâng cấp',
+      bonuses: { forgeDiscount: 0.16, upgradeDiscount: 0.1 },
+      skills: { veil: { icon: '🛡️', name: 'Bùa Chú Hộ Xe' }, strike: { icon: '⚡', name: 'Lôi Hỏa Phù Ấn' }, domain: { icon: '📖', name: 'Thần Văn Quyển Tịch' } },
+      steps: ['Phù Đồ', 'Khắc Văn Sư', 'Cổ Phù Bí Ấn', 'Phong Ấn Đại Sư', 'Thánh Văn Khắc Họa', 'Quy Tắc Phù Lục', 'Vạn Cổ Chân Văn', 'Thiên Thư Chi Chủ', 'Phù Văn Chân Thần']
+    },
+    {
+      id: 'contract', name: 'Khế Ước Giả', cn: '契约序列', icon: '🖋️', color: '#c084fc',
+      rarity: 'rare', weight: 2.1, category: 'Hỗ Trợ', owner: 'Ch.248 Khế Ước Trắng',
+      desc: 'Soạn thảo khế ước ràng buộc cả người lẫn quỷ — có thể trao đổi lợi ích sinh tử tuyệt đối công bằng.',
+      bonusText: '+28% giao dịch vật tư, +10% KP',
+      bonuses: { barterBonus: 0.28, kpBonus: 0.1 },
+      skills: { veil: { icon: '📄', name: 'Điều Khoản Bảo Hộ' }, strike: { icon: '⚖️', name: 'Phản Phệ Khế Ước' }, domain: { icon: '📜', name: 'Thiên Đạo Khế Ước' } },
+      steps: ['Ký Ước Giả', 'Công Bình Phán Quan', 'Hồn Ước Chấp Hành', 'Quy Tắc Ràng Buộc', 'Quỷ Ước Đại Sư', 'Định Mệnh Ấn Chương', 'Chấp Pháp Khế Chủ', 'Vạn Ước Chi Tôn', 'Khế Ước Chân Thần']
+    },
+    {
+      id: 'monk', name: 'Phật Đà', cn: '佛陀序列', icon: '☸️', color: '#f59e0b',
+      rarity: 'rare', weight: 2.1, category: 'Siêu Phàm', owner: 'Đại Sơn (Khổ Hạnh Tăng)',
+      desc: 'Chuỗi tu hành tâm linh khắc chế ác quỷ từ gốc rễ: DS2 Khổ Hạnh Tăng, DS3 Trì Luật Giả.',
+      bonusText: 'Giảm 25% mất Tinh Thần, giảm 12% sát thương',
+      bonuses: { sanityResist: 0.25, damageResist: 0.12 },
+      skills: { veil: { icon: '🙏', name: 'Kim Chung Tĩnh Khí' }, strike: { icon: '📿', name: 'Hàng Ma Trì Luật' }, domain: { icon: '🪷', name: 'Tịnh Thổ Phật Quốc' } },
+      steps: ['Giới Luật Sa Di', 'Khổ Hạnh Tăng', 'Trì Luật Giả', 'Kim Cương La Hán', 'Phục Ma Bồ Tát', 'Phạn Âm Tôn Giả', 'Hằng Sa Cổ Phật', 'Vạn Kiếp Tịnh Vương', 'Tự Tại Phật Đà']
+    },
+
+    // --- EPIC (19 pathways · 18.0%) ---
+    {
+      id: 'guide', name: 'Lĩnh Lộ Giả', cn: '领路人序列', icon: '🧭', color: '#a78bfa',
+      rarity: 'epic', weight: 1.6, category: 'Siêu Phàm', owner: 'Chử Triệt',
+      desc: 'Chuỗi đội trưởng huyền thoại dẫn dắt đoàn xe sống sót. DS1 Cảm Nguy Giả → DS2 Thần Ẩn Giả → DS3 Huyết Kính Tế Tự → DS4 Tí Hộ Đại Quan.',
+      bonusText: 'Giảm 35% tăng Tụt Lại, +10% tốc độ, giảm 20% mất Tinh Thần',
+      bonuses: { gapResist: 0.35, speedBonus: 0.1, sanityResist: 0.2 },
+      skills: { veil: { icon: '🧭', name: 'Thần Ẩn Dẫn Đường' }, strike: { icon: '🔮', name: 'Huyết Kính Tế Tự' }, domain: { icon: '🏛️', name: 'Tí Hộ Đại Quan' } },
+      steps: ['Cảm Nguy Giả', 'Thần Ẩn Giả', 'Huyết Kính Tế Tự', 'Tí Hộ Đại Quan', 'Phá Cục Giả', 'Định Mệnh Quan', 'Tuần Giới Sứ', 'Vạn Đồ Chi Chủ', 'Chung Đồ Chi Thần']
+    },
+    {
+      id: 'symbiosis', name: 'Cộng Sinh Giả', cn: '共生序列', icon: '🧿', color: '#ec4899',
+      rarity: 'epic', weight: 1.4, category: 'Kỳ Vật', owner: 'Hội Thần Nữ Cộng Sinh',
+      desc: 'Chia nhánh Quỷ Dị Cộng Sinh và Kỳ Vật Cộng Sinh — càng nhiều Kỳ Vật trong người càng mạnh điên cuồng.',
+      bonusText: '+8% KP mỗi Kỳ Vật sở hữu, giảm 15% rèn Kỳ Vật',
+      bonuses: { odditySynergy: 0.08, forgeDiscount: 0.15 },
+      skills: { veil: { icon: '🕸️', name: 'Cộng Sinh Ẩn Khí' }, strike: { icon: '👁️', name: 'Bách Quỷ Phản Thực' }, domain: { icon: '♾️', name: 'Thần Vật Hợp Nhất' } },
+      steps: ['Sơ Sinh Cộng Thể', 'Ký Sinh Khế Giả', 'Song Hồn Đan Xen', 'Quỷ Vật Dung Hợp', 'Bách Tướng Cộng Sinh', 'Hóa Dị Chi Chủ', 'Thần Dị Song Khu', 'Vạn Giới Cộng Thể', 'Nguyên Sơ Cộng Thần']
+    },
+    {
+      id: 'quotes', name: 'Ngữ Lục', cn: '语录序列', icon: '📣', color: '#facc15',
+      rarity: 'epic', weight: 1.3, category: 'Siêu Phàm', owner: 'Trần Hảo',
+      desc: 'Lời nói biến thành quy tắc thực tại! DS3 Cấm Ngôn có thể khóa chặt miệng lẫn năng lực của kẻ mạnh hơn mình.',
+      bonusText: '+22% KP, giảm 20% mất Tinh Thần',
+      bonuses: { kpBonus: 0.22, sanityResist: 0.2 },
+      skills: { veil: { icon: '🤫', name: 'Im Lặng Tuyệt Đối' }, strike: { icon: '🗣️', name: 'Cấm Ngôn Trấn Áp' }, domain: { icon: '📜', name: 'Ngôn Xuất Pháp Tùy' } },
+      steps: ['Truyền Ngôn Giả', 'Mệnh Lệnh Thanh Âm', 'Cấm Ngôn', 'Chân Ngôn Phán Xét', 'Luật Lệnh Chí Cao', 'Ngôn Linh Tôn Giả', 'Pháp Tắc Chú Giải', 'Vạn Ngữ Chi Chủ', 'Ngôn Xuất Chân Thần']
+    },
+    {
+      id: 'opera', name: 'Bách Hí', cn: '百戏序列', icon: '🎭', color: '#f43f5e',
+      rarity: 'epic', weight: 1.2, category: 'Kỳ Vật', owner: 'Ngô Trạch Huy',
+      desc: 'Chuỗi chiến đấu duy nhất có thể tự tay chế tạo Kỳ Vật! Diễn kịch biến giả thành thật ngay trước mặt Quỷ Dị.',
+      bonusText: 'Giảm 25% KP rèn Kỳ Vật, +5% KP mỗi Kỳ Vật',
+      bonuses: { forgeDiscount: 0.25, odditySynergy: 0.05 },
+      skills: { veil: { icon: '🎭', name: 'Kịch Diện Biến Hình' }, strike: { icon: '🪓', name: 'Lên Sân Khấu Chém Quỷ' }, domain: { icon: '🎪', name: 'Bách Hí Quỷ Đàn' } },
+      steps: ['Hí Tử Học Đồ', 'Bách Diện Khán Giả', 'Thâu Thiên Hí Ban', 'Tự Chế Kỳ Vật', 'Quỷ Hí Đại Sư', 'Huyễn Thế Ban Chủ', 'Thần Hí Giáng Lâm', 'Vạn Cổ Kịch Đế', 'Bách Hí Chi Thần']
+    },
+    {
+      id: 'demon', name: 'Ác Ma', cn: '恶魔序列', icon: '😈', color: '#ef4444',
+      rarity: 'epic', weight: 1.2, category: 'Chiến Đấu', owner: 'Ch.761 Ác Ma Chuỗi',
+      desc: 'Sự tương phản cực độ giữa sức mạnh hủy diệt và tác dụng phụ đáng sợ — kẻ săn đuổi hỗn loạn.',
+      bonusText: '+28% KP chiến đấu, +12% tốc độ',
+      bonuses: { kpBonus: 0.28, speedBonus: 0.12 },
+      skills: { veil: { icon: '🦇', name: 'Ám Ảnh Hắc Dực' }, strike: { icon: '🔥', name: 'Địa Ngục Ma Diễm' }, domain: { icon: '👑', name: 'Thâm Uyên Ma Vực' } },
+      steps: ['Hắc Hồn Sơ Khởi', 'Dục Vọng Kẻ Săn', 'Ác Ma Hóa Thân', 'Thâm Uyên Lãnh Chúa', 'Đại Ác Ma Vương', 'Đọa Thiên Ma Quân', 'Địa Ngục Chi Chủ', 'Vạn Ác Chí Tôn', 'Nguyên Sơ Ma Thần']
+    },
+    {
+      id: 'worshipper', name: 'Bái Thần Giả', cn: '拜神序列', icon: '🛐', color: '#eab308',
+      rarity: 'epic', weight: 1.1, category: 'Siêu Phàm', owner: 'Vu Kiến Sơn / Hoàng Giác',
+      desc: 'Tôn sùng và mượn lực từ tà thần thượng cổ: DS1 Manh Hành Giả → DS2 Bố Đạo Giả → DS3 Thần Quyến Giả.',
+      bonusText: '+24% KP, giảm 22% mất Tinh Thần',
+      bonuses: { kpBonus: 0.24, sanityResist: 0.22 },
+      skills: { veil: { icon: '🕯️', name: 'Manh Hành Ẩn Thân' }, strike: { icon: '⚡', name: 'Thần Quyến Giáng Phạt' }, domain: { icon: '⛩️', name: 'Thần Tọa Hàng Lâm' } },
+      steps: ['Manh Hành Giả', 'Bố Đạo Giả', 'Thần Quyến Giả', 'Tế Tự Đại Sư', 'Hành Tẩu Thần Sứ', 'Tôn Thần Đại Ngôn', 'Phóng Chiếu Thần Vực', 'Chấp Chưởng Thần Quyền', 'Tự Thân Vi Thần']
+    },
+    {
+      id: 'tianshi', name: 'Thiên Sư', cn: '天师序列', icon: '☯️', color: '#38bdf8',
+      rarity: 'epic', weight: 1.1, category: 'Chiến Đấu', owner: 'Chiếm Hữu Đạo',
+      desc: 'Chuỗi chính thống của Hạ Quốc, chuyên trừ tà diệt quỷ. DS2 Khu Tà Đạo Nhân có thể vẽ phù hàng loạt.',
+      bonusText: '+24% KP săn quỷ, giảm 22% mất Tinh Thần',
+      bonuses: { kpBonus: 0.24, sanityResist: 0.22 },
+      skills: { veil: { icon: '🧿', name: 'Ẩn Thân Trừ Tà Phù' }, strike: { icon: '⚡', name: 'Ngũ Lôi Chính Pháp' }, domain: { icon: '☯️', name: 'Thiên Sư Trận Đàn' } },
+      steps: ['Đạo Đồng', 'Khu Tà Đạo Nhân', 'Trấn Hồn Pháp Sư', 'Tử Tiêu Đạo Trưởng', 'Lôi Bộ Thiên Quân', 'Long Hổ Chân Nhân', 'Thiên Sư Đại Đế', 'Vạn Pháp Quy Tông', 'Đạo Tổ Chí Tôn']
+    },
+    {
+      id: 'array_master', name: 'Trận Pháp Sư', cn: '阵法师序列', icon: '🔯', color: '#6366f1',
+      rarity: 'epic', weight: 1.0, category: 'Kỳ Vật', owner: 'Ch.382 Thiên Mệnh',
+      desc: 'Bố trận nghịch chuyển càn khôn. DS4 Thiên Mệnh có thể khóa chết cả một vùng quỷ vực rộng lớn.',
+      bonusText: 'Giảm 18% KP rèn Kỳ Vật, giảm 15% sát thương',
+      bonuses: { forgeDiscount: 0.18, damageResist: 0.15, sanityResist: 0.15 },
+      skills: { veil: { icon: '🔮', name: 'Bát Quái Mê Trận' }, strike: { icon: '✨', name: 'Sát Trận Khởi Động' }, domain: { icon: '🌌', name: 'Thiên Mệnh Đại Trận' } },
+      steps: ['Bố Trận Học Đồ', 'Bát Quái Trận Sư', 'Kỳ Môn Chưởng Khống', 'Thiên Mệnh', 'Địa Mạch Đại Trận', 'Tinh Đẩu Trận Tôn', 'Vạn Giới Tỏa Trận', 'Vũ Trụ Bàn Cờ', 'Trận Đạo Chân Thần']
+    },
+    {
+      id: 'elemental', name: 'Nguyên Tố Thao Khống Giả', cn: '元素操控者序列', icon: '🌪️', color: '#06b6d4',
+      rarity: 'epic', weight: 1.0, category: 'Chiến Đấu', owner: 'Hộ Vệ Đội · Mạt Tịch Thập Tam',
+      desc: 'Chuỗi nguyên tố cực kỳ hiếm gặp — DS3 cũng đủ sức đánh ngang ngửa những kẻ DS4 bình thường!',
+      bonusText: '+26% KP, +10% tốc độ',
+      bonuses: { kpBonus: 0.26, speedBonus: 0.1 },
+      skills: { veil: { icon: '💨', name: 'Phong Ảnh Hóa Thân' }, strike: { icon: '🌩️', name: 'Tứ Tượng Bạo Phát' }, domain: { icon: '🌀', name: 'Nguyên Tố Tận Thế' } },
+      steps: ['Nguyên Tố Cảm Ứng', 'Phong Hỏa Lôi Hành', 'Tứ Tượng Chưởng Khống', 'Tai Biến Pháp Sư', 'Thiên Tượng Quân Vương', 'Bản Nguyên Nguyên Tố', 'Sáng Thế Chi Lực', 'Vạn Nguyên Chi Chủ', 'Nguyên Tố Chân Thần']
+    },
+    {
+      id: 'psychic', name: 'Linh Năng Giả', cn: '灵能序列', icon: '🧠', color: '#a855f7',
+      rarity: 'epic', weight: 0.9, category: 'Siêu Phàm', owner: 'Siêu Phàm Hiếm Đoàn Xe',
+      desc: 'Thức tỉnh niệm lực và tinh thần lực vượt giới hạn, nhìn thấu âm mưu và đòn tấn công vô hình.',
+      bonusText: 'Giảm 32% mất Tinh Thần, +18% KP',
+      bonuses: { sanityResist: 0.32, kpBonus: 0.18 },
+      skills: { veil: { icon: '🔮', name: 'Linh Năng Bình Chướng' }, strike: { icon: '💫', name: 'Tâm Linh Xung Kích' }, domain: { icon: '👁️', name: 'Tinh Thần Thiên Vực' } },
+      steps: ['Linh Cảm', 'Niệm Lực Chưởng Khống', 'Tâm Linh Xâm Nhập', 'Tinh Thần Phá Giới', 'Siêu Giác Linh Quân', 'Chân Hồn Bất Diệt', 'Vạn Niệm Quy Nhất', 'Hư Không Linh Đế', 'Linh Năng Chân Thần']
+    },
+    {
+      id: 'dream', name: 'Đại Mộng', cn: '大梦序列', icon: '🌙', color: '#818cf8',
+      rarity: 'epic', weight: 0.9, category: 'Siêu Phàm', owner: 'Ch.1033 Đại Mộng',
+      desc: 'Kéo cả kẻ thù lẫn quỷ dị vào cơn ác mộng không bao giờ tỉnh — hư hư thực thực khó phân biệt.',
+      bonusText: 'Giảm 30% mất Tinh Thần, giảm 20% Tụt Lại',
+      bonuses: { sanityResist: 0.3, gapResist: 0.2 },
+      skills: { veil: { icon: '💤', name: 'Nhập Mộng Tàng Thân' }, strike: { icon: '🌙', name: 'Ác Mộng Giáng Thế' }, domain: { icon: '🌌', name: 'Vĩnh Hằng Đại Mộng' } },
+      steps: ['Nhập Mộng Giả', 'Chức Mộng Sư', 'Mộng Cảnh Trục Khách', 'Ác Mộng Lãnh Chúa', 'Hư Thực Đảo Điên', 'Đại Mộng Thiên Thu', 'Vạn Cổ Mộng Chủ', 'Chư Thiên Mộng Đế', 'Đại Mộng Chân Thần']
+    },
+    {
+      id: 'corpse_keeper', name: 'Dưỡng Thi Nhân', cn: '养尸人序列', icon: '⚰️', color: '#64748b',
+      rarity: 'epic', weight: 0.8, category: 'Chiến Đấu', owner: 'Lưu Bình (Đoàn Quang Minh)',
+      desc: 'Điều khiển thi khôi và luyện hóa oán khí tử vong thành chiến lực không biết sợ đau.',
+      bonusText: '+22% KP, giảm 18% sát thương',
+      bonuses: { kpBonus: 0.22, damageResist: 0.18 },
+      skills: { veil: { icon: '⚰️', name: 'Tử Khí Ẩn Hình' }, strike: { icon: '💀', name: 'Thi Khôi Bạo Sát' }, domain: { icon: '🪦', name: 'Vạn Thi Táng Địa' } },
+      steps: ['Cản Thi Nhân', 'Luyện Thi Thuật Sĩ', 'Thiết Giáp Thi Khôi', 'Hạn Bạt Thi Vương', 'Cửu U Thi Tướng', 'Tử Vong Quan Tài', 'Thi Đế Hàng Lâm', 'Âm Ty Chi Chủ', 'Dưỡng Thi Chân Thần']
+    },
+    {
+      id: 'curser', name: 'Trớ Chú Giả', cn: '诅咒序列', icon: '☠️', color: '#a855f7',
+      rarity: 'epic', weight: 0.8, category: 'Siêu Phàm', owner: 'Siêu Phàm Độc Hành',
+      desc: 'Mọi kẻ dám chọc giận đều bị nguyền rủa âm thầm cho đến khi mục nát từng mảnh linh hồn.',
+      bonusText: '+26% KP, +12% giao dịch',
+      bonuses: { kpBonus: 0.26, barterBonus: 0.12 },
+      skills: { veil: { icon: '🕯️', name: 'Ác Chú Hộ Mệnh' }, strike: { icon: '☠️', name: 'Đoạt Mệnh Oán Chú' }, domain: { icon: '🕳️', name: 'Vạn Chú Tận Diệt' } },
+      steps: ['Oán Chú Đồ', 'Bù Nhìn Trớ Chú', 'Tử Vong Ngôn Lời', 'Tai Ương Chú Chủ', 'Tuyệt Vọng Đại Chú', 'Bách Thế Luân Hồi', 'Thần Cấm Chú Sư', 'Vạn Ác Chú Đế', 'Trớ Chú Chân Thần']
+    },
+    {
+      id: 'witch', name: 'Ma Nữ', cn: '魔女序列', icon: '🧹', color: '#e879f9',
+      rarity: 'epic', weight: 0.8, category: 'Siêu Phàm', owner: 'Nữ Siêu Phàm Bí Ẩn',
+      desc: 'Tai họa, bùa mê và ngọn lửa hắc ám hòa quyện thành sức quyến rũ chết người.',
+      bonusText: '+24% KP, giảm 20% mất Tinh Thần',
+      bonuses: { kpBonus: 0.24, sanityResist: 0.2 },
+      skills: { veil: { icon: '🪞', name: 'Gương Ma Ẩn Ảnh' }, strike: { icon: '💜', name: 'Hắc Viêm Thiêu Đốt' }, domain: { icon: '🔥', name: 'Tai Ách Ma Nữ' } },
+      steps: ['Học Đồ Ma Nữ', 'Hắc Hỏa Nữ Vu', 'Mị Hoặc Tai Họa', 'Tử Vong Kính Diện', 'Tuyệt Vọng Ma Nữ', 'Tai Ách Hoàng Hậu', 'Tận Thế Ma Nương', 'Vĩnh Dạ Nữ Đế', 'Nguyên Sơ Ma Nữ']
+    },
+    {
+      id: 'dreamer_idealist', name: 'Dị Tưởng Gia', cn: '异想家序列', icon: '💭', color: '#22d3ee',
+      rarity: 'epic', weight: 0.7, category: 'Kỳ Vật', owner: 'Chủ Pháo Đài Tận Thế',
+      desc: 'Tưởng tượng ra cả một pháo đài tận thế có thật! Ranh giới giữa ảo tưởng và thực tại bị xóa nhòa.',
+      bonusText: 'Giảm 20% KP nâng cấp, +4% KP mỗi Kỳ Vật',
+      bonuses: { upgradeDiscount: 0.2, odditySynergy: 0.04, sanityResist: 0.1 },
+      skills: { veil: { icon: '☁️', name: 'Pháo Đài Ảo Tưởng' }, strike: { icon: '🌠', name: 'Hiện Thực Hóa Vũ Khí' }, domain: { icon: '🌈', name: 'Dị Tưởng Thế Giới' } },
+      steps: ['Mộng Tưởng Giả', 'Tạo Vật Tư Duy', 'Huyễn Tưởng Pháo Đài', 'Thực Hóa Đại Sư', 'Quy Tắc Viết Lại', 'Thần Tưởng Chi Chủ', 'Vô Hạn Khả Năng', 'Tạo Vật Đế Quân', 'Dị Tưởng Chân Thần']
+    },
+    {
+      id: 'youxian', name: 'Du Tiên', cn: '游仙序列', icon: '🍶', color: '#67e8f9',
+      rarity: 'epic', weight: 0.6, category: 'Siêu Phàm', owner: 'Đạm Đài Biệt',
+      desc: 'Tùy tâm sở dục, tâm vô quải ngại, niệm đầu thông đạt — tiêu dao tự tại giữa thời tận thế.',
+      bonusText: '+18% tốc độ, giảm 28% mất Tinh Thần',
+      bonuses: { speedBonus: 0.18, sanityResist: 0.28, gapResist: 0.18 },
+      skills: { veil: { icon: '🍶', name: 'Tiêu Dao Du Hồn' }, strike: { icon: '☁️', name: 'Khí Quán Trường Hồng' }, domain: { icon: '🌙', name: 'Tự Tại Tiên Vực' } },
+      steps: ['Tán Nhân', 'Tiêu Dao Khách', 'Ngự Phong Du Tiên', 'Vô Ngại Tông Sư', 'Hồng Trần Tiên Tôn', 'Thái Hư Hành Giả', 'Tự Tại Đạo Quân', 'Cửu Tiêu Du Đế', 'Tiêu Dao Chân Tiên']
+    },
+    {
+      id: 'invoke_god', name: 'Thỉnh Thần', cn: '请神序列', icon: '🏮', color: '#f59e0b',
+      rarity: 'epic', weight: 0.6, category: 'Chiến Đấu', owner: 'Ch.821 Thỉnh Thần',
+      desc: 'Mở cửa thân xác mời cổ thần giáng lâm trong chốc lát — sức mạnh nghiền ép vượt cấp kinh người.',
+      bonusText: '+30% KP chiến đấu, giảm 10% sát thương',
+      bonuses: { kpBonus: 0.3, damageResist: 0.1 },
+      skills: { veil: { icon: '🏮', name: 'Hương Hỏa Tàng Khí' }, strike: { icon: '👹', name: 'Mượn Lực Cổ Thần' }, domain: { icon: '⚡', name: 'Chư Thần Thượng Thân' } },
+      steps: ['Thần Đồng', 'Hương Hỏa Sứ', 'Thỉnh Thần Thượng Thân', 'Bách Thần Phụng Sự', 'Cổ Thần Chi Khu', 'Chư Thần Đại Tướng', 'Vạn Thần Quy Vị', 'Tổ Thần Hàng Lâm', 'Vĩnh Hằng Thần Khu']
+    },
+    {
+      id: 'fiend', name: 'Ma Nhân', cn: '魔人序列', icon: '👹', color: '#dc2626',
+      rarity: 'epic', weight: 0.5, category: 'Chiến Đấu', owner: 'Tiểu Thập Tam',
+      desc: 'Nuốt trọn đầu lâu và oán hận của kẻ thù để leo cấp điên cuồng — cực kỳ tàn bạo và nguy hiểm.',
+      bonusText: '+32% KP, giảm 12% sát thương',
+      bonuses: { kpBonus: 0.32, damageResist: 0.12 },
+      skills: { veil: { icon: '🩸', name: 'Huyết Sương Hóa Thân' }, strike: { icon: '💀', name: 'Phệ Hồn Đầu Lâu' }, domain: { icon: '🔥', name: 'Ma Thần Phệ Thế' } },
+      steps: ['Ma Huyết', 'Bạo Thực Ma Đồ', 'Tứ Thủ Ma Nhân', 'Oán Huyết Ma Tướng', 'Phệ Hồn Ma Vương', 'Bất Tử Ma Hoàng', 'Huyết Hải Ma Tôn', 'Diệt Thế Ma Đế', 'Cửu U Ma Thần']
+    },
+    {
+      id: 'fallen', name: 'Đọa Lạc Giả', cn: '堕落序列', icon: '🥀', color: '#be123c',
+      rarity: 'epic', weight: 0.5, category: 'Chiến Đấu', owner: 'Ch.1491 Đọa Lạc',
+      desc: 'Từ bỏ ánh sáng và quy tắc nhân loại để đổi lấy sức mạnh bạo tàn vượt qua ranh giới tử sinh.',
+      bonusText: '+32% KP, +10% tốc độ',
+      bonuses: { kpBonus: 0.32, speedBonus: 0.1 },
+      skills: { veil: { icon: '🖤', name: 'Hắc Ám Ô Nhiễm' }, strike: { icon: '🗡️', name: 'Đọa Lạc Tuyệt Sát' }, domain: { icon: '🌑', name: 'Vĩnh Dạ Sa Ngã' } },
+      steps: ['Sa Ngã', 'Tâm Ma Thức Tỉnh', 'Đọa Lạc Giả', 'Hắc Hỏa Kỵ Sĩ', 'Bạo Nộ Sứ Đồ', 'Vực Sâu Chúa Tể', 'Chư Thần Sa Ngã', 'Chung Yên Đọa Đế', 'Đọa Lạc Chân Thần']
+    },
+
+    // --- MYTHIC / TABOO (5 pathways · 6.0%) ---
+    {
+      id: 'smoke', name: 'Yên Chi Sứ Đồ (Trần Dã)', cn: '烟之使徒 → 血月之主', icon: '🚬', color: '#ef4444',
+      rarity: 'mythic', weight: 1.8, category: 'Truyền Thuyết', owner: 'Trần Dã (Nhân Vật Chính)',
+      desc: 'Con đường chính tuyến của Trần Dã! Duy nhất có 3 nhánh rẽ DS3 (Huyết Nguyệt Chi Chủ · Mê Vụ Chi Chủ · Yên Chi Sứ Đồ) trên cây tương tác.',
+      bonusText: '3 nhánh rẽ DS3 chính tuyến + kháng ô nhiễm Huyết Nguyệt ở DS4',
+      bonuses: { kpBonus: 0.25, sanityResist: 0.2, odditySynergy: 0.05 },
+      skills: { veil: { icon: '💨', name: 'Yên Ẩn' }, strike: { icon: '⚔️', name: 'Yên Trảm' }, domain: { icon: '👑', name: 'Thần Vực' } },
+      steps: ['Yên Đồ', 'Vụ Chướng Sư', 'Phi Chú', 'Khủng Cụ', 'Phệ Thần', 'Kiếp Nguyệt', 'Tai Ách', 'Vĩnh Dạ', 'Huyết Nguyệt Chi Chủ']
+    },
+    {
+      id: 'sword_immortal', name: 'Kiếm Tiên', cn: '剑仙序列', icon: '⚔️', color: '#22d3ee',
+      rarity: 'mythic', weight: 1.5, category: 'Truyền Thuyết', owner: 'Tôn Thiến Thiến',
+      desc: 'Con đường duy nhất được ghi nhận từ đầu có thể đi thẳng tới DS9! DS2 Khai Phong Cảnh → DS4 Kiếm Tông (Ngưng Cương) → DS5 Kiếm Tôn (Lôi Âm).',
+      bonusText: '+42% KP chiến đấu, +12% tốc độ',
+      bonuses: { kpBonus: 0.42, speedBonus: 0.12, damageResist: 0.1 },
+      skills: { veil: { icon: '🌬️', name: 'Ngự Kiếm Phi Hành' }, strike: { icon: '⚔️', name: 'Lôi Âm Kiếm Khí' }, domain: { icon: '✨', name: 'Vạn Kiếm Quy Tông' } },
+      steps: ['Kiếm Đồ · Dưỡng Ý', 'Khai Phong Cảnh', 'Kiếm Sư · Ngự Khí', 'Kiếm Tông · Ngưng Cương', 'Kiếm Tôn · Lôi Âm', 'Kiếm Thánh · Phá Hư', 'Kiếm Hoàng · Trảm Đạo', 'Kiếm Đế · Quy Nguyên', 'Kiếm Tiên Chân Thần']
+    },
+    {
+      id: 'blade_god', name: 'Đao Thần', cn: '七大神之序列 · 刀神', icon: '🗡️', color: '#f97316',
+      rarity: 'mythic', weight: 1.0, category: 'Truyền Thuyết', owner: 'Thất Đại Thần Chi Danh Sách (Bách Quỷ Thực)',
+      desc: 'Một trong Thất Đại Thần Chi Danh Sách! Đỉnh cao công phạt, khi đi tới bước cuối cùng sẽ tạo ra huyền diệu chấn động thế giới.',
+      bonusText: '+48% KP chiến đấu, giảm 15% KP rèn Kỳ Vật',
+      bonuses: { kpBonus: 0.48, forgeDiscount: 0.15, damageResist: 0.12 },
+      skills: { veil: { icon: '🔥', name: 'Đao Cương Hộ Thể' }, strike: { icon: '🗡️', name: 'Thần Đao Trảm Quỷ' }, domain: { icon: '👑', name: 'Đao Thần Vô Song' } },
+      steps: ['Bá Đao Học Đồ', 'Khai Thiên Nhận', 'Sát Thần Đao Sư', 'Trảm Nguyệt Đao Tông', 'Phệ Quỷ Đao Tôn', 'Vô Tướng Đao Thánh', 'Hủy Diệt Đao Hoàng', 'Thái Sơ Đao Đế', 'Thất Thần · Đao Thần']
+    },
+    {
+      id: 'bloodmoon_son', name: 'Huyết Nguyệt Chi Tử', cn: '血月之子序列', icon: '🩸', color: '#dc2626',
+      rarity: 'mythic', weight: 0.9, category: 'Truyền Thuyết', owner: 'Đinh Thân (Phó Thành Chủ Ốc Đảo)',
+      desc: 'Chuỗi cực hiếm được Huyết Nguyệt ban phúc. DS3 Vận Mệnh! Miễn nhiễm phần lớn áp lực đêm Huyết Nguyệt ngay từ sớm.',
+      bonusText: 'Miễn 90% áp lực Huyết Nguyệt, +38% KP',
+      bonuses: { bloodmoonImmune: true, kpBonus: 0.38, sanityResist: 0.2 },
+      skills: { veil: { icon: '🌑', name: 'Huyết Ảnh Ẩn Diệt' }, strike: { icon: '🩸', name: 'Vận Mệnh Huyết Chú' }, domain: { icon: '🌕', name: 'Huyết Nguyệt Giáng Thế' } },
+      steps: ['Huyết Nguyệt Quyến Giả', 'Hồng Nguyệt Sứ Đồ', 'Vận Mệnh', 'Huyết Nguyệt Sát Chủ', 'Dạ Chi Thống Trị', 'Nguyệt Thực Tôn Giả', 'Cực Hồng Chi Chủ', 'Vĩnh Dạ Nguyệt Đế', 'Huyết Nguyệt Chân Thần']
+    },
+    {
+      id: 'omniscient_god', name: 'Toàn Tri Chân Thần', cn: '禁忌序列 · 全知真神', icon: '👁️', color: '#fde047',
+      rarity: 'mythic', weight: 0.8, category: 'Truyền Thuyết', owner: 'Lý Tại Hoán (Cấm Kỵ Ch.1101)',
+      desc: 'Danh Sách Cấm Kỵ hiếm nhất toàn bộ tiểu thuyết! Nhìn thấu mọi quy luật, giảm mạnh chi phí nâng cấp & rèn Kỳ Vật.',
+      bonusText: '+30% KP, giảm 22% nâng cấp & rèn Kỳ Vật, giảm 35% mất Tinh Thần',
+      bonuses: { kpBonus: 0.3, upgradeDiscount: 0.22, forgeDiscount: 0.22, sanityResist: 0.35, odditySynergy: 0.06 },
+      skills: { veil: { icon: '👁️', name: 'Toàn Tri Khuy Thị' }, strike: { icon: '⚡', name: 'Chân Lý Phán Xét' }, domain: { icon: '👑', name: 'Toàn Tri Thần Vực' } },
+      steps: ['Khuy Mệnh', 'Tri Kiến Chân Tướng', 'Đọc Hiểu Quy Tắc', 'Toàn Thị Giả', 'Chấp Chưởng Chân Lý', 'Toàn Giác Thần Sứ', 'Chí Cao Hiền Triết', 'Động Tường Chư Thiên', 'Toàn Tri Chân Thần']
+    }
+  ];
+
+  function getPathwayById(id) {
+    return ALL_PATHWAYS.find(p => p.id === id) || ALL_PATHWAYS.find(p => p.id === 'smoke') || ALL_PATHWAYS[0];
+  }
+
+  function buildPathwayTiers(pathway) {
+    const pw = pathway || getPathwayById('smoke');
+    if (pw.id === 'smoke') return PATHWAY_BRANCHES.bloodmoon.tiers;
+    const tiers = [
+      {
+        lv: 0,
+        name: `Chưa Thức Tỉnh (Thiên Phú: ${pw.name})`,
+        shortName: 'Phàm Nhân',
+        cn: pw.cn,
+        skill: `Nội tại sơ khai: ${pw.bonusText}`,
+        desc: pw.desc
+      }
+    ];
+    for (let i = 0; i < 9; i++) {
+      const lv = i + 1;
+      const stepName = pw.steps[i] || `${pw.name} DS${lv}`;
+      let skill = `Nội tại: ${pw.bonusText}.`;
+      if (lv === 1) skill = `Mở khóa ${pw.skills.veil.name} (2 điếu): Che giấu sinh khí, giảm mạnh áp lực quỷ dị.`;
+      else if (lv === 3) skill = `Mở khóa ${pw.skills.strike.name} (3 điếu): Công phạt bóng tối kiếm mạnh Điểm Sát Lục!`;
+      else if (lv === 7) skill = `Mở khóa ${pw.skills.domain.name} (G · 5 điếu): Khai mở Thần Vực áp chế cả Quỷ Vệ!`;
+      else if (lv === 9) skill = `THÀNH THẦN: Đăng lâm Thần Vị ${stepName}, viết lại Thiết Luật quốc lộ!`;
+      tiers.push({
+        lv,
+        name: `DS${lv}: ${stepName}`,
+        shortName: stepName,
+        cn: `${pw.cn} · 序列${lv}`,
+        skill,
+        desc: lv === 9
+          ? `Đỉnh cao tuyệt đối của con đường ${pw.name} (${pw.cn}).`
+          : `Bậc ${lv}/9 trên con đường ${pw.name} — nguyên tác: ${pw.owner}.`
+      });
+    }
+    return tiers;
+  }
+
   // 4 Canonical Novel Pathways side-by-side (DS1 -> DS9 -> DS0)
   const WORLD_PATHWAYS = [
     {
@@ -1756,6 +2228,10 @@
     PATHWAY_BRANCHES,
     WORLD_PATHWAYS,
     SEQUENCE_TIERS,
+    PATHWAY_RARITIES,
+    ALL_PATHWAYS,
+    getPathwayById,
+    buildPathwayTiers,
     ODDITIES,
     CONVOY_NPCS,
     WEATHERS,

@@ -234,6 +234,7 @@
             <div class="filter-pills pathway-filters" role="group" aria-label="Chế độ xem sơ đồ">
               <button data-path-view="tree" class="filter-pill active">🌳 Cây Nhánh (3 Nhánh)</button>
               <button data-path-view="world" class="filter-pill">🌌 4 Đường Thành Thần</button>
+              <button data-path-view="codex" class="filter-pill">📚 46 Con Đường (Tỉ Lệ)</button>
             </div>
           </div>
           <div class="mobile-swipe-hint">↔ Vuốt ngang sơ đồ để xem đủ các nhánh</div>
@@ -301,9 +302,20 @@
           <small>Tốc độ đoàn cao · +15% KP</small>
         </button>
       </div>
-      <div class="modal-actions">
+      <div class="rarity-odds-bar" aria-label="Tỉ lệ thức tỉnh 46 con đường">
+        <span class="odds-chip common">Phổ Thông 46%</span>
+        <span class="odds-chip rare">Hiếm 30%</span>
+        <span class="odds-chip epic">Cực Hiếm 18%</span>
+        <span class="odds-chip mythic">Truyền Thuyết 6%</span>
+        <span class="odds-total">46 con đường nguyên tác</span>
+      </div>
+      <div class="modal-actions intro-ctas">
         <button id="btnContinueSave" class="secondary-btn hidden">Tiếp Tục Bản Lưu</button>
-        <button id="btnStartGame" class="primary-btn large">BẮT ĐẦU HÀNH TRÌNH (0 / 4500 km)</button>
+        <button id="btnStartRandom" class="primary-btn large">🎲 RANDOM CON ĐƯỜNG (Tỉ Lệ Truyện)</button>
+        <button id="btnStartChenYe" class="secondary-btn chenye-btn large">🚬 CHƠI THEO TRẦN DÃ (Yên Đồ · Huyết Nguyệt)</button>
+      </div>
+      <div class="intro-codex-link-wrap">
+        <button id="btnOpenCodex" type="button" class="text-link-btn">📜 Xem Toàn Bộ 46 Con Đường &amp; Tỉ Lệ Thức Tỉnh</button>
       </div>
     </div>
   </div>
@@ -355,6 +367,28 @@
       <div class="modal-actions">
         <button id="btnCloseGuide" class="primary-btn">Đã Hiểu</button>
       </div>
+    </div>
+  </div>
+
+  <!-- 46-PATHWAY CODEX MODAL -->
+  <div id="codexModal" class="modal-backdrop hidden">
+    <div class="modal-card codex-modal-card">
+      <div class="modal-header-row">
+        <span class="modal-badge">TỪ ĐIỂN · 46 CON ĐƯỜNG NGUYÊN TÁC</span>
+        <button id="btnCloseCodex" type="button" class="secondary-btn small-btn">Đóng ✕</button>
+      </div>
+      <h2 class="modal-title" style="margin-top:6px">Tỉ Lệ Thức Tỉnh Chuỗi Siêu Phàm</h2>
+      <div class="codex-controls">
+        <input id="codexSearch" type="search" class="codex-search" placeholder="Tìm tên con đường, nhân vật, DS4..." />
+        <div class="filter-pills codex-rarity-pills" role="group" aria-label="Lọc theo độ hiếm">
+          <button type="button" data-codex-rarity="all" class="filter-pill active">Tất Cả (46)</button>
+          <button type="button" data-codex-rarity="common" class="filter-pill">Phổ Thông 46%</button>
+          <button type="button" data-codex-rarity="rare" class="filter-pill">Hiếm 30%</button>
+          <button type="button" data-codex-rarity="epic" class="filter-pill">Cực Hiếm 18%</button>
+          <button type="button" data-codex-rarity="mythic" class="filter-pill">Truyền Thuyết 6%</button>
+        </div>
+      </div>
+      <div id="codexGrid" class="codex-grid"></div>
     </div>
   </div>
 

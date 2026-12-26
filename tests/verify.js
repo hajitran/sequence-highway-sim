@@ -29,7 +29,7 @@ for (const rel of ['index.html', 'styles.css', 'js/data.js', 'js/engine.js', 'js
 }
 const htmlSrc = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
 const uiSrc = fs.readFileSync(path.join(ROOT, 'js/ui.js'), 'utf8');
-const dynamicIds = new Set(['chkUseParts', 'btnUpgradeVehicle', 'btnRepayLoan', 'btnBorrowLoanTab', 'btnAdvanceSeq', 'btnSelectBranch']);
+const dynamicIds = new Set(['chkUseParts', 'btnUpgradeVehicle', 'btnRepayLoan', 'btnBorrowLoanTab', 'btnAdvanceSeq', 'btnSelectBranch', 'btnSwitchChenYe']);
 const idRefs = [...new Set([...uiSrc.matchAll(/\$\('([^']+)'\)/g)].map(m => m[1]))];
 const missingIds = idRefs.filter(id => !dynamicIds.has(id) && !htmlSrc.includes(`id="${id}"`));
 assert.deepStrictEqual(missingIds, [], `Missing DOM IDs in index.html: ${missingIds.join(', ')}`);
@@ -44,17 +44,25 @@ assert.strictEqual(Data.RANDOM_EVENTS.length, 31);
 assert.strictEqual(Object.keys(Data.PATHWAY_BRANCHES).length, 3);
 assert.strictEqual(Data.WORLD_PATHWAYS.length, 4);
 
-console.log('2) Testing migrateState from v1 & v2 saves to v3 + canonical sequence names...');
+console.log('2) Testing migrateState from v1, v2 & v3 saves to v4 + canonical sequence names...');
 const v1 = { version: 1, difficulty: 'normal', day: 10, distanceKm: 300, kp: 500, npcAffinity: { chuche: 40 }, oddities: { cleaver: 0 } };
 const m1 = Engine.migrateState(v1);
-assert.strictEqual(m1.version, 3);
+assert.strictEqual(m1.version, 4);
 assert.strictEqual(m1.sequenceBranch, 'bloodmoon');
+assert.strictEqual(m1.pathwayId, 'smoke');
+assert.strictEqual(m1.playMode, 'chendye');
 assert.strictEqual(m1.godDomainCooldown, 0);
 const v2 = { version: 2, difficulty: 'bloodmoon', day: 55, distanceKm: 2850, sequenceLevel: 6, kp: 50000 };
 const m2 = Engine.migrateState(v2);
-assert.strictEqual(m2.version, 3);
+assert.strictEqual(m2.version, 4);
 assert.strictEqual(m2.sequenceLevel, 6);
 assert.strictEqual(m2.sequenceBranch, 'bloodmoon');
+assert.strictEqual(m2.pathwayId, 'smoke');
+const v3 = { version: 3, difficulty: 'normal', day: 20, distanceKm: 900, sequenceLevel: 4, sequenceBranch: 'mist', kp: 12000 };
+const m3 = Engine.migrateState(v3);
+assert.strictEqual(m3.version, 4);
+assert.strictEqual(m3.sequenceBranch, 'mist');
+assert.strictEqual(m3.pathwayId, 'smoke');
 
 // Canonical sequence title checks directly from novel
 assert.strictEqual(Data.PATHWAY_BRANCHES.bloodmoon.tiers[1].shortName, 'Yên Đồ');
@@ -200,4 +208,58 @@ st.power = 100;
 Engine.tickHour(st);
 assert.strictEqual(st.gameOver, 'victory');
 
-console.log('ALL TESTS PASSED! (56 events, 13 oddities, 15 zones, 3 branches DS1-9, 6 ally perks verified)');
+console.log('8) Testing ALL 46 canonical pathways, exact rarity sums, weighted roll & DS1->DS9 progression...');
+{
+  assert.strictEqual(Data.ALL_PATHWAYS.length, 46, 'Expected 46 canonical pathways');
+  const uniqueIds = new Set(Data.ALL_PATHWAYS.map(p => p.id));
+  assert.strictEqual(uniqueIds.size, 46, 'All pathway IDs must be unique');
+  const totals = { common: 0, rare: 0, epic: 0, mythic: 0 };
+  for (const pw of Data.ALL_PATHWAYS) {
+    totals[pw.rarity] += pw.weight;
+    assert.strictEqual(pw.steps.length, 9, `${pw.id} must have 9 steps`);
+    assert.ok(pw.skills && pw.skills.veil && pw.skills.strike && pw.skills.domain, `${pw.id} missing skills`);
+    assert.ok(pw.bonusText && pw.bonusText.length > 0, `${pw.id} missing bonusText`);
+  }
+  const round2 = v => Math.round(v * 100) / 100;
+  assert.strictEqual(round2(totals.common), 46);
+  assert.strictEqual(round2(totals.rare), 30);
+  assert.strictEqual(round2(totals.epic), 18);
+  assert.strictEqual(round2(totals.mythic), 6);
+  assert.strictEqual(round2(totals.common + totals.rare + totals.epic + totals.mythic), 100);
+
+  // Weighted random roll distribution sanity (5,000 samples)
+  const counts = { common: 0, rare: 0, epic: 0, mythic: 0 };
+  for (let i = 0; i < 5000; i++) {
+    const rolled = Engine.rollRandomPathway();
+    counts[rolled.rarity]++;
+  }
+  assert.ok(counts.common > counts.rare && counts.rare > counts.epic && counts.epic > counts.mythic && counts.mythic > 0,
+    `Unexpected rarity distribution: ${JSON.stringify(counts)}`);
+
+  // Random mode vs Chen Ye mode
+  const cy = Engine.createInitialState('normal', { mode: 'chendye', pathwayId: 'smoke' });
+  assert.strictEqual(cy.pathwayId, 'smoke');
+  assert.strictEqual(cy.playMode, 'chendye');
+  assert.strictEqual(cy.sequenceBranch, 'bloodmoon');
+  const rnd = Engine.createInitialState('normal', { mode: 'random', rng: () => 0.995 });
+  assert.strictEqual(rnd.playMode, 'random');
+  assert.strictEqual(rnd.pathwayId, 'omniscient_god');
+
+  // Full DS1 -> DS9 + skill activation across ALL 46 pathways
+  for (const pw of Data.ALL_PATHWAYS) {
+    const pState = Engine.createInitialState('normal', { mode: 'random', pathwayId: pw.id });
+    pState.kp = 800000;
+    pState.cigarettes = 400;
+    pState.anomalyMat = 80;
+    for (let lv = 1; lv <= 9; lv++) {
+      assert.ok(Engine.unlockOrUpgradeSequence(pState).ok, `${pw.id} failed DS${lv}`);
+      assert.strictEqual(pState.sequenceLevel, lv);
+    }
+    assert.ok(Engine.useSmokeSkill(pState, 'smoke_veil').ok, `${pw.id} veil failed`);
+    assert.ok(Engine.useSmokeSkill(pState, 'smoke_blade').ok, `${pw.id} strike failed`);
+    assert.ok(Engine.useSmokeSkill(pState, 'smoke_domain').ok, `${pw.id} domain failed`);
+    assertNoNaN(pState, `pathway:${pw.id}`);
+  }
+}
+
+console.log('ALL TESTS PASSED! (56 events, 13 oddities, 15 zones, 46 pathways DS1-9, 3 smoke branches, 6 ally perks verified)');

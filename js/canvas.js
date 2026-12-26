@@ -39,15 +39,22 @@
     }
   }
 
+  let resizeTimer = null;
   function resize() {
     if (!canvas) return;
     const rect = canvas.getBoundingClientRect();
     if (rect.width < 10 || rect.height < 10) return;
-    dpr = Math.min(2, window.devicePixelRatio || 1);
+    const maxDpr = rect.width < 500 ? 1.5 : 2;
+    dpr = Math.min(maxDpr, window.devicePixelRatio || 1);
     width = rect.width;
     height = rect.height;
     canvas.width = Math.round(width * dpr);
     canvas.height = Math.round(height * dpr);
+  }
+
+  function scheduleResize(delay) {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(resize, delay || 80);
   }
 
   function init(canvasEl) {
@@ -56,8 +63,8 @@
     ctx = canvas.getContext('2d');
     initDust();
     resize();
-    window.addEventListener('resize', resize);
-    window.addEventListener('orientationchange', () => setTimeout(resize, 120));
+    window.addEventListener('resize', () => scheduleResize(80));
+    window.addEventListener('orientationchange', () => scheduleResize(140));
   }
 
   function addPopup(text, color) {
@@ -705,7 +712,9 @@
     // Sandstorm or fog streaks
     if (state.weather === 'sandstorm' || state.weather === 'mist') {
       const isSand = state.weather === 'sandstorm';
-      for (const p of dustParticles) {
+      const limit = width < 500 ? Math.min(32, dustParticles.length) : dustParticles.length;
+      for (let i = 0; i < limit; i++) {
+        const p = dustParticles[i];
         p.x -= p.vx * dt * (isSand ? 1.9 : 0.45);
         p.y += p.vy * dt * (isSand ? 0.9 : 0.1);
         if (p.x < -20) {
@@ -763,7 +772,7 @@
   }
 
   function render(state, dt) {
-    if (!ctx || !canvas) return;
+    if (!ctx || !canvas || (typeof document !== 'undefined' && document.hidden)) return;
     const clampedDt = Math.min(0.1, Math.max(0.001, dt || 0.016));
     animTime += clampedDt;
 
