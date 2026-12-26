@@ -33,10 +33,10 @@
   --green-soft: #a3e0b5;
   --violet: #b088f9;
 
-  /* Offline-safe typography stacks */
-  --font-ui: 'Segoe UI Variable', 'Segoe UI', system-ui, -apple-system, sans-serif;
-  --font-serif: 'Georgia', 'Cambria', 'Songti SC', 'SimSun', serif;
-  --font-mono: 'Cascadia Code', Consolas, 'Courier New', monospace;
+  /* Offline-safe typography stacks (full Vietnamese diacritics coverage) */
+  --font-ui: 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+  --font-serif: 'Cambria', 'Times New Roman', 'Noto Serif', 'Liberation Serif', serif;
+  --font-mono: 'Consolas', 'SFMono-Regular', 'Roboto Mono', 'Courier New', monospace;
 
   --radius: 10px;
   --shadow-panel: 0 12px 30px rgba(0, 0, 0, 0.56), inset 0 1px 0 rgba(246, 196, 107, 0.06);
@@ -280,7 +280,7 @@ body[data-danger="true"] .route-shield {
 }
 
 .brand-sub {
-  font-family: var(--font-serif);
+  font-family: var(--font-ui);
   font-size: 11.5px;
   color: var(--muted);
   margin-top: 2px;
@@ -542,7 +542,7 @@ body[data-danger="true"] .route-shield {
 }
 
 .radio-text {
-  font-family: var(--font-serif);
+  font-family: var(--font-ui);
   color: #e6d5b8;
   white-space: nowrap;
   overflow: hidden;
@@ -1239,14 +1239,15 @@ kbd {
   border-left-color: var(--cyan);
   color: #ccfbf1;
   background: rgba(13, 60, 58, 0.34);
-  font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
 }
 .log-item.radio {
   border-left-color: var(--amber);
   color: #fde68a;
   background: rgba(120, 53, 15, 0.18);
-  font-family: var(--font-serif);
+  font-family: var(--font-ui);
+  font-style: italic;
 }
 .log-item.warn { border-left-color: #ea580c; color: #fed7aa; background: rgba(124, 45, 18, 0.18); }
 .log-item.danger { border-left-color: var(--red); color: #fecaca; background: rgba(127, 29, 29, 0.32); }
@@ -1594,9 +1595,9 @@ kbd {
 
 /* Novel Prose Reading Panel */
 .ev-text {
-  font-family: var(--font-serif);
-  font-size: 14.2px;
-  line-height: 1.7;
+  font-family: var(--font-ui);
+  font-size: 14px;
+  line-height: 1.68;
   white-space: pre-line;
   color: #ebe0ce;
   background: rgba(10, 9, 8, 0.72);
@@ -1612,12 +1613,13 @@ kbd {
 }
 
 .rule-hint {
-  font-family: var(--font-mono);
+  font-family: var(--font-ui);
+  font-weight: 600;
   background: rgba(146, 64, 14, 0.16);
   border: 1px dashed rgba(232, 155, 45, 0.55);
   border-radius: 6px;
   padding: 9px 12px;
-  font-size: 11.5px;
+  font-size: 12px;
   color: #fde68a;
   margin-bottom: 12px;
 }
@@ -1771,7 +1773,7 @@ kbd {
   text-shadow: 0 0 22px rgba(224, 49, 49, 0.45);
 }
 .intro-card .intro-cn {
-  font-family: var(--font-serif);
+  font-family: var(--font-ui);
   color: var(--amber-soft);
   font-size: 12.5px;
   margin: 0 0 11px;
@@ -1831,9 +1833,10 @@ kbd {
 .intro-lore-details[open] summary::after { content: '▴'; }
 
 .intro-quote {
-  font-family: var(--font-serif);
-  font-size: 12px;
-  line-height: 1.6;
+  font-family: var(--font-ui);
+  font-style: italic;
+  font-size: 12.5px;
+  line-height: 1.62;
   background: #0d0a09;
   border-top: 1px solid #472523;
   padding: 9px 12px;

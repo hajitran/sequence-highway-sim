@@ -381,7 +381,7 @@
       ctx.lineWidth = 1.2;
       ctx.strokeRect(x - 8, baseY - 116, 78, 22);
       ctx.fillStyle = isAbyss ? '#fecaca' : '#f1f5f0';
-      ctx.font = 'bold 9.5px "Songti SC", Georgia, serif';
+      ctx.font = 'bold 10px "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif';
       ctx.fillText(`◄ ${shortCn}`, x - 2, baseY - 102);
     }
 
