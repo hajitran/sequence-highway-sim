@@ -1602,6 +1602,20 @@
       ]
     },
     {
+      id: 'story_frozen_world_wujian_111',
+      category: 'story',
+      trigger: { km: 410 },
+      title: 'Thế Giới Băng Giá, Vu Kiến Sơn & Thiết Luật Thứ 4',
+      cn: '第111-138章 · 极寒世界 · 巫见山 · 第四铁律',
+      ruleHint: 'Bão tuyết cực hàn đi kèm đàn Ba Hành Giả — đừng bao giờ tin kẻ mời bạn ở lại ăn thịt!',
+      text: 'Nhiệt độ tụt xuống âm độ chỉ sau một đêm tuyết trắng. Bên kia đống lửa, trại của **Vu Kiến Sơn** tỏa mùi tanh kỳ dị trong khi **Thiết Luật Thứ 4** được truyền khẩn qua radio ngay trước đợt **Triều Tịch Ba Hành Giả**!',
+      choices: [
+        { label: 'Châm lửa phá vòng vây & vơ vét sạch kho thuốc của Vu Kiến Sơn!', sub: '+1.100 KP, +2 VL Quỷ Dị, +2 Thuốc Men, -8 HP', effect: { kp: 1100, anomalyMat: 2, meds: 2, hp: -8, ruthlessness: 8 }, result: 'Kẻ ăn thịt người cuối cùng lại hóa thành điểm Sát Lục cho ta!' },
+        { label: 'Co cụm giữ ấm cùng đoàn vượt qua đêm băng giá', sub: '+850 KP, +12 Tinh Thần, +15 Uy Tín, -6 Lương Thực', req: { food: 6 }, effect: { food: -6, kp: 850, sanity: 12, reputation: 15 }, result: 'Sáng hôm sau tuyết phủ trắng mặt lộ nhưng đoàn xe không mất ai.' },
+        { label: 'Đạp ga lết qua khe gió rét không ngoảnh lại', sub: '-10 HP, -8 Tinh Thần | +600 KP', effect: { hp: -10, sanity: -8, kp: 600 }, result: 'Tê cóng hai tay nhưng thoát khỏi cái bẫy của Vu Kiến Sơn!' }
+      ]
+    },
+    {
       id: 'story_sequence_awakening',
       category: 'story',
       trigger: { km: 445 },
@@ -1730,6 +1744,19 @@
       ]
     },
     {
+      id: 'story_wujiang_bridge_3min_174',
+      category: 'story',
+      trigger: { km: 635 },
+      title: 'Cầu Vụ Giang — Tận Thế Chỉ Cho Đúng Ba Phút!',
+      cn: '第172-179章 · 雾江大桥与三分钟',
+      ruleHint: 'Dưới mặt cầu Vụ Giang có sinh vật truyền thuyết — 1 km cuối cùng không được chần chừ một giây!',
+      text: 'Đầu con **Đại Xà** khổng lồ lấp kín cả kính chắn gió! Cành liễu siết chặt cánh tay, áp lực của sinh vật truyền thuyết xuyên thủng cả lớp **Yên Ẩn**. Qua bộ đàm chỉ còn một mệnh lệnh duy nhất: **còn đúng 3 phút — vọt qua cầu!**',
+      choices: [
+        { label: 'Gồng hết sức xuyên qua 1 km cuối cùng cứu cả đoàn!', sub: '-10 HP, -8 Tinh Thần | +2.100 KP, +2 VL Quỷ Dị, +20 Chử Triệt', effect: { hp: -10, sanity: -8, kp: 2100, anomalyMat: 2, npc: { chuche: 20 } }, result: 'Đúng giây thứ 179, bánh xe đáp xuống bờ bên kia!' },
+        { label: 'Hóa khói lướt sát thành cầu thoát hiểm một mình trước', sub: '+1.600 KP, +2 LK, -12 Tụt Lại', effect: { kp: 1600, parts: 2, gap: -12 }, result: 'Sương mù đặc quánh phía sau nuốt trọn nhịp cầu gãy!' }
+      ]
+    },
+    {
       id: 'story_sandstorm_scorpion',
       category: 'story',
       trigger: { km: 660 },
@@ -1810,6 +1837,19 @@
       choices: [
         { label: 'Mở nồi lẩu chia mọi người lấy tinh thần & uy tín!', sub: '-8 Lương Thực | +30 Tinh Thần, +25 Uy Tín, +15 Chử Triệt & Na Na', req: { food: 8 }, effect: { food: -8, sanity: 30, reputation: 25, npc: { chuche: 15, nana: 15 }, hp: 15 }, result: 'Ít nhất đêm nay, hạt giống nhân loại vẫn còn ấm áp.' },
         { label: 'Giữ khẩu phần, ngồi nóc xe canh gác', sub: '+20 Tinh Thần, +1.200 KP, +10 Tàn Nhẫn', effect: { sanity: 20, kp: 1200, ruthlessness: 10 }, result: 'Giữ tỉnh táo để đi xa hơn tất cả.' }
+      ]
+    },
+    {
+      id: 'story_grudge_dragon_282',
+      category: 'story',
+      trigger: { km: 840 },
+      title: 'Oán Long Hàng Lâm — Nuốt Trọn Vảy Rồng!',
+      cn: '第282-283章 · 怨龙与独吞龙鳞',
+      ruleHint: 'Sinh vật truyền thuyết mạnh hơn cả Đại Xà Cầu Vụ Giang! Đừng cử động trước khi nó lướt qua.',
+      text: 'Một con **Hắc Long (Oán Long)** dài ngút trời rẽ mây lao thẳng xuống mặt lộ! Trong bộ đàm vang lên giọng khàn đặc của Chử Triệt: **“Đừng động! Đừng khiêu khích nó!”** Ngay cạnh bánh xe lấp lánh một mảnh **vảy Oán Long** vừa rụng xuống!',
+      choices: [
+        { label: 'Nín thở chờ bóng rồng qua rồi lén nuốt trọn vảy Oán Long!', sub: '+2.600 KP, +3 VL Quỷ Dị, -8 Tinh Thần, +10 Tàn Nhẫn', effect: { kp: 2600, anomalyMat: 3, sanity: -8, ruthlessness: 10 }, result: 'Khí tức Oán Long khắc sâu vào cốt tủy — để dành cho trận đại chiến sau!' },
+        { label: 'Đứng im tuyệt đối bảo toàn đoàn xe & uy tín', sub: '+1.700 KP, +15 Tinh Thần, +20 Uy Tín', effect: { kp: 1700, sanity: 15, reputation: 20 }, result: 'Con rồng đen quét ánh mắt lạnh buốt qua rồi biến mất vào chân trời.' }
       ]
     },
     {
@@ -1925,6 +1965,19 @@
       ]
     },
     {
+      id: 'story_eternal_night_3rules_424',
+      category: 'story',
+      trigger: { km: 1005 },
+      title: 'Vĩnh Dạ Buông Xuống — Ba Điều Cấm Trong Đêm Đen',
+      cn: '第424-436章 · 永夜 · 不停车不下车不开门',
+      ruleHint: 'Đêm dài vô tận chỉ có ba luật sắt: Đừng dừng xe! Đừng xuống xe! Đừng mở cửa!',
+      text: 'Bầu trời tối sầm không có bình minh! Giọng nói giống hệt người thân gõ cửa sổ vang lên khắp đoàn xe: **“Đừng dừng xe! Đừng xuống xe! Đừng mở cửa!”**',
+      choices: [
+        { label: 'Khóa chặt mọi chốt cửa, đạp ga đều xuyên suốt đêm dài', sub: '+2.800 KP, +18 Tinh Thần, +2 VL Quỷ Dị', effect: { kp: 2800, sanity: 18, anomalyMat: 2 }, result: 'Không một cánh cửa nào mở ra — cả đoàn vượt qua Vĩnh Dạ!' },
+        { label: 'Mượn bóng tối phục kích toán quỷ bắt chước giọng người', sub: '-10 HP | +3.600 KP, +3 VL Quỷ Dị', effect: { hp: -10, kp: 3600, anomalyMat: 3 }, result: 'Đèn pha vừa lóe sáng, hàng loạt bóng xám tan thành bụi tro!' }
+      ]
+    },
+    {
       id: 'story_ten_apocalypse_anomalies',
       category: 'story',
       trigger: { km: 1030 },
@@ -1935,6 +1988,19 @@
       choices: [
         { label: 'Ghi chép trọn bộ quy luật diệt thế vào Hệ Thống!', sub: '+3.000 KP, +2 VL Quỷ Dị, +15 Tinh Thần', effect: { kp: 3000, anomalyMat: 2, sanity: 15 }, result: 'Hiểu kẻ thù càng sâu, cơ hội sống sót càng lớn!' },
         { label: 'Sao chép chia cho Chử Triệt đổi vật tư & Uy Tín', sub: '+25 Uy Tín, +20 Chử Triệt, +6 Thuốc Lá, +1.800 KP', effect: { reputation: 25, npc: { chuche: 20 }, cigarettes: 6, kp: 1800 }, result: 'Đội trưởng trầm ngâm suốt cả đêm không ngủ.' }
+      ]
+    },
+    {
+      id: 'story_five_sec_darkness_477',
+      category: 'story',
+      trigger: { km: 1055 },
+      title: 'Loạn Phần Hải — 5 Giây Bóng Tối: 3! 2! 1! Tắt Đèn!',
+      cn: '第475-479章 · 黑暗五秒 · 3!2!1!关灯',
+      ruleHint: 'Người và Quỷ chen vai bước sát nhau — chỉ cần lệch 1 giây tắt/bật đèn là mất mạng!',
+      text: 'Giữa **Loạn Phần Hải**, biển quỷ dị tràn ngập xung quanh đèn xe. Bộ đàm đồng thanh đếm ngược lạnh gáy:\n\n**“3! 2! 1! TẮT ĐÈN!”** — Toàn bộ đoàn xe chìm vào **5 giây bóng tối tuyệt đối**!',
+      choices: [
+        { label: 'Đồng bộ hoàn hảo 5 giây rồi bật full đèn pha phá vòng vây!', sub: '+3.200 KP, +3 VL Quỷ Dị, -12 Tụt Lại, +12 Tinh Thần', effect: { kp: 3200, anomalyMat: 3, gap: -12, sanity: 12 }, result: 'Khoảnh khắc hàng chục chùm đèn cùng lóe lên — cả biển quỷ dạt ra hai bên!' },
+        { label: 'Lao ngược vào 5 giây bóng tối vớt người lạc đoàn', sub: '-12 HP | +3.800 KP, +25 Uy Tín, +20 Chử Triệt', effect: { hp: -12, kp: 3800, reputation: 25, npc: { chuche: 20 } }, result: 'Trong ranh giới sinh tử, không phải lúc nào cũng bỏ mặc được.' }
       ]
     },
     {
@@ -1985,6 +2051,19 @@
       ]
     },
     {
+      id: 'story_shanghai_vanished_599',
+      category: 'story',
+      trigger: { km: 1185 },
+      title: 'Cả Thế Giới Sững Sờ: “Thượng Hỗ… Đã Biến Mất!”',
+      cn: '第599章 · 各位，上沪，消失了',
+      ruleHint: 'Một cơn ác mộng chỉ còn sân phơi trống không… và một tin tức khiến cả nhân loại lạnh sống lưng.',
+      text: 'Bạn giật mình tỉnh giấc giữa mồ hôi lạnh — trong mơ, tất cả bạn bè đều biến mất khỏi sân phơi lúa. Chưa kịp hoàn hồn, sóng radio phát ra thông báo khẩn:\n\n**“Mọi người… toàn bộ Thượng Hỗ… đã hoàn toàn biến mất khỏi bản đồ!”**',
+      choices: [
+        { label: 'Châm 1 điếu thuốc trấn định tâm trí, ghi lại cảnh báo mới', sub: '+2.800 KP, +18 Tinh Thần, +2 VL Quỷ Dị', effect: { kp: 2800, sanity: 18, anomalyMat: 2 }, result: 'Thành phố khổng lồ còn biến mất được — chúng ta không được phép dừng lại!' },
+        { label: 'Họp khẩn cùng Chử Triệt & Na Na chuẩn bị chiến lực lên DS4', sub: '+2.400 KP, +20 Chử Triệt, +20 Na Na, +3 LK', effect: { kp: 2400, npc: { chuche: 20, nana: 20 }, parts: 3 }, result: 'Cả đoàn âm thầm siết chặt đội ngũ.' }
+      ]
+    },
+    {
       id: 'story_baiguishi_forge',
       category: 'story',
       trigger: { km: 1220 },
@@ -2016,6 +2095,19 @@
       ]
     },
     {
+      id: 'story_chenye_death_fear_738',
+      category: 'story',
+      trigger: { km: 1265 },
+      title: 'Trần Dã “Chết Thật Rồi” — Thức Tỉnh Danh Sách 4: Khủng Cụ!',
+      cn: '第728-745章 · 陈野死了 · 序列4恐惧',
+      ruleHint: 'Mất sạch khí tức, xách Hùng Bảo Xuân làm lá chắn trước Đệ Nhị — đây là bước ngoặt lớn nhất giữa truyện!',
+      text: 'Đêm Huyết Nguyệt đỏ ngầu. Cả chiến trường chết lặng khi **khí tức của Trần Dã tắt lịm** — *“Chết thật rồi…”*\n\nNhưng từ giữa tro tàn, bạn lại nhếch mép kéo **Hùng Bảo Xuân** ra đỡ ánh mắt của **Đệ Nhị**, gầm lên chạm tới **Danh Sách 4: Khủng Cụ** và nuốt chửng **Đệ Nhị**!',
+      choices: [
+        { label: 'Bộc phát Khủng Cụ — Nuốt trọn Đệ Nhị ngay giữa Huyết Nguyệt!', sub: '-10 HP | +5.500 KP, +4 VL Quỷ Dị, +1 bậc Danh Sách miễn phí!', effect: { hp: -10, kp: 5500, anomalyMat: 4, advanceSequenceFree: true, ruthlessness: 12 }, result: 'Cả Đệ Nhị cũng phải run rẩy hỏi: “Ngươi… cũng biết sợ sao?!”' },
+        { label: 'Giấu bớt thực lực, thu hồi chiến lợi phẩm rồi rút êm', sub: '+4.200 KP, +3 VL Quỷ Dị, +20 Tinh Thần', effect: { kp: 4200, anomalyMat: 3, sanity: 20 }, result: 'Sống dai hơn kẻ khác luôn là chiến thuật số một.' }
+      ]
+    },
+    {
       id: 'story_tieshi_riot',
       category: 'story',
       trigger: { km: 1310 },
@@ -2026,6 +2118,19 @@
       choices: [
         { label: 'Đứng cạnh Thiết Sư ổn định cả đoàn!', sub: '+25 Uy Tín, +20 Thiết Sư, +2.800 KP, +6 Thuốc Lá', effect: { reputation: 25, npc: { tieshi: 20 }, kp: 2800, cigarettes: 6 }, result: 'Đám gây rối lập tức im re quy phục!' },
         { label: 'Ra tay lạnh lùng tịch thu đồ kẻ cầm đầu', sub: '+3.500 KP, +3 LK, +12 Tàn Nhẫn, +16 Lương Thực', effect: { kp: 3500, parts: 3, ruthlessness: 12, food: 16 }, result: 'Kỷ luật thép giữ mạng cho cả đoàn xe.' }
+      ]
+    },
+    {
+      id: 'story_xishi_13_pillars_755',
+      category: 'story',
+      trigger: { km: 1365 },
+      title: 'Đội Trưởng Hộ Vệ 1 & 13 Cột Trụ Cấm Tuyệt Nhuộm Đỏ',
+      cn: '第755 & 867-871章 · 护卫一队与红色禁绝大阵',
+      ruleHint: 'Mười hai cột ánh sáng đỏ rực là dấu hiệu Cánh Cổng Địa Ngục sắp mở giữa lòng Tịch Thị!',
+      text: 'Bạn vừa nhận chức **Đội Trưởng Hộ Vệ Đội 1** ở **Tịch Thị** chưa được bao lâu thì mặt đất rung chuyển! Từng cột trụ của **Thập Tam Cấm Tuyệt Đại Trận** lần lượt biến sang **màu đỏ máu**!',
+      choices: [
+        { label: 'Chặn đầu cửa địa ngục bảo toàn lực lượng nòng cốt!', sub: '-10 HP | +5.800 KP, +4 VL Quỷ Dị, +25 Uy Tín', effect: { hp: -10, kp: 5800, anomalyMat: 4, reputation: 25 }, result: 'Hữu Yêu Yêu & Na Na gật đầu công nhận uy danh Đội Trưởng!' },
+        { label: 'Âm thầm rút đoàn ra ngoài vòng đỏ trước khi sập', sub: '+4.400 KP, +2 VL Quỷ Dị, -12 Tụt Lại', effect: { kp: 4400, anomalyMat: 2, gap: -12 }, result: 'Tránh trọn tâm chấn kinh hoàng nhất!' }
       ]
     },
     {
@@ -2053,6 +2158,19 @@
       ]
     },
     {
+      id: 'story_sky_colosseum_880',
+      category: 'story',
+      trigger: { km: 1450 },
+      title: 'Thiên Không Đấu Thú Trường — Hữu Yêu Yêu & Viên Thập Nhị!',
+      cn: '第880-915章 · 天空斗兽场 · 右妖妖与袁十二',
+      ruleHint: 'Gần 2 vạn người bị nhấc bổng lên trời như bóng bay — muốn sống phải thắng các trận đấu sinh tử dưới mắt Đệ Nhất!',
+      text: 'Cả thành phố mất trọng lực! Gần **hai vạn người** bay ngược lên không trung, rơi kín khán đài **Thiên Không Đấu Thú Trường**.\n\nTrên võ đài đẫm máu, **Hữu Yêu Yêu**, **Viên Thập Nhị** (*Hoàng Đại Tiên*), **Tề Thất** và **Giang Nhị** lần lượt bước lên nghênh chiến!',
+      choices: [
+        { label: 'Kề vai phá giải liên tiếp 9 trận sinh tử trên đấu trường!', sub: '-12 HP | +7.200 KP, +4 VL Quỷ Dị, +25 Uy Tín', effect: { hp: -12, kp: 7200, anomalyMat: 4, reputation: 25, sanity: 10 }, result: 'Khán đài gầm vang khi nhân loại giật lại hy vọng sống!' },
+        { label: 'Mượn hỗn loạn nghiên cứu năng lực của Đệ Nhất', sub: '+6.000 KP, +3 VL Quỷ Dị, +16 Tinh Thần', effect: { kp: 6000, anomalyMat: 3, sanity: 16 }, result: 'Phát hiện sơ hở chí mạng trong quy tắc của Đệ Nhất!' }
+      ]
+    },
+    {
       id: 'story_healthbar_monster',
       category: 'story',
       trigger: { km: 1480 },
@@ -2063,6 +2181,19 @@
       choices: [
         { label: 'Bơm toàn lực xả đòn tụt thanh máu về 0!', sub: '+5.500 KP, +4 VL Quỷ Dị, -12 HP', effect: { kp: 5500, anomalyMat: 4, hp: -12 }, result: 'Thanh máu vỡ tan! Chiến lợi phẩm rơi ngập mặt đường!' },
         { label: 'Rút lui giữ sức, ghi lại dữ liệu quy tắc', sub: '+2.800 KP, +2 VL Quỷ Dị, +18 Tinh Thần', effect: { kp: 2800, anomalyMat: 2, sanity: 18 }, result: 'Đợi mạnh hơn nữa rồi quay lại săn sau!' }
+      ]
+    },
+    {
+      id: 'story_colosseum_fall_sea_king_943',
+      category: 'story',
+      trigger: { km: 1510 },
+      title: 'Quán Linh Oán Long — Đấu Thú Trường Rơi Xuống & Hải Quỷ Vương!',
+      cn: '第940-952章 · 斗兽场坠落与海诡王',
+      ruleHint: 'Rút cạn sinh lực triệu hồi bóng Oán Long đánh sập cả đấu trường trên mây!',
+      text: 'Khói mù tụ lại thành **bóng dáng Hắc Long (Oán Long)** khổng lồ! Bạn gầy rộc như bộ xương khi rút cạn lực lượng, đánh **Thiên Không Đấu Thú Trường** rơi thẳng xuống biển đối mặt **Hải Quỷ Vương**!',
+      choices: [
+        { label: 'Đốt sạch tinh hoa ép Oán Long gầm vỡ cả đấu trường!', sub: '-14 HP, -10 Tinh Thần | +8.600 KP, +5 VL Quỷ Dị', effect: { hp: -14, sanity: -10, kp: 8600, anomalyMat: 5 }, result: 'Cả đấu trường nổ tung trong làn bụi mù — bạn thắng cả trời đất!' },
+        { label: 'Bám sát mép đài đáp xuống an toàn thu gom tinh chất', sub: '+6.400 KP, +3 VL Quỷ Dị, +2 Thuốc Men', effect: { kp: 6400, anomalyMat: 3, meds: 2 }, result: 'Hải Quỷ Vương gầm giận phía xa khi cả đoàn thoát thân!' }
       ]
     },
     {
@@ -2086,6 +2217,19 @@
           effect: { kp: 2400, sanity: 20, parts: 3, gap: -10 },
           result: 'Tụi đầu người còn chưa kịp hát đã mất dấu đoàn xe.'
         }
+      ]
+    },
+    {
+      id: 'story_duoya_king_river_1071',
+      category: 'story',
+      trigger: { km: 1575 },
+      title: 'Đa Nha Vương & Đại Chiến Độ Giang: Đại Xà vs Oán Long!',
+      cn: '第1071 & 1121-1135章 · 多牙王与渡江大蛇VS怨龙',
+      ruleHint: 'Thiết Sư hóa da hoàng kim bắn laser từ đầu thứ ba — rồi cả đoàn vượt sông giữa cuộc chiến của hai thần thú!',
+      text: 'Trên bờ, **Thiết Sư** da vàng rực bắn tia laser từ đầu thứ ba hạ gục **Đa Nha Vương**! Vừa hạ thủy vượt sông thì mặt nước nổ tung: **Đại Xà** khổng lồ lao vào tử chiến với **Oán Long**!',
+      choices: [
+        { label: 'Tung 15 phân thân khói dẫn đoàn vượt cầu dây qua sông!', sub: '-8 HP | +8.800 KP, +4 VL Quỷ Dị, +25 Thiết Sư', effect: { hp: -8, kp: 8800, anomalyMat: 4, npc: { tieshi: 25 } }, result: 'Đoàn xe vừa cập bờ thì sóng thần nuốt chửng phía sau!' },
+        { label: 'Đứng xa vớt chiến lợi phẩm rơi xuống từ cuộc chiến thần thú', sub: '+7.000 KP, +4 VL Quỷ Dị, +2 LK', effect: { kp: 7000, anomalyMat: 4, parts: 2 }, result: 'Một trận đại chiến đổi về đống nguyên liệu tuyệt phẩm!' }
       ]
     },
     {
@@ -2170,6 +2314,19 @@
       ]
     },
     {
+      id: 'story_dorm_444_prison_1245',
+      category: 'story',
+      trigger: { km: 1795 },
+      title: 'Ký Túc Xá 444 — Ba Người Bạn Cùng Phòng Kỳ Lạ',
+      cn: '第1245-1320章 · 宿舍444与三位室友',
+      ruleHint: '“Chúng ta là bạn cùng phòng, cả đời đều là...” — và đừng làm mất hai chiếc máy bay giấy tuổi thơ!',
+      text: 'Tuyết tháng 11 rơi dày ngoài cửa sổ sắt của **Ký Túc Xá 444**. Ba chiếc giường trống bên cạnh vẫn còn hơi người, trên bậu cửa đặt **hai chiếc máy bay giấy** ghi dòng mật tín từ bên ngoài nhà tù!',
+      choices: [
+        { label: 'Kết giao kỳ lạ với 3 bạn cùng phòng & gửi mật tín ra ngoài', sub: '+7.800 KP, +3 VL Quỷ Dị, +16 Tinh Thần', effect: { kp: 7800, anomalyMat: 3, sanity: 16 }, result: 'Máy bay giấy lướt qua đêm tối kết nối thành công với Chử Triệt!' },
+        { label: 'Đặt bẫy phòng thủ ngủ thức trắng một đêm an toàn', sub: '+6.200 KP, +2 VL Quỷ Dị, +10 Tàn Nhẫn', effect: { kp: 6200, anomalyMat: 2, ruthlessness: 10 }, result: 'Bình minh lên mà không ai dám mở cửa 444!' }
+      ]
+    },
+    {
       id: 'story_prison_warden',
       category: 'story',
       trigger: { km: 1840 },
@@ -2203,6 +2360,19 @@
       choices: [
         { label: 'Gom trọn Lựu Đạn Ánh Nắng 2.0 cất làm át chủ bài!', sub: '+6.000 KP, +4 VL Quỷ Dị, +12 Nỏ Tiễn, +2 Thuốc Men', effect: { kp: 6000, anomalyMat: 4, bolts: 12, meds: 2 }, result: 'Đêm Huyết Nguyệt giờ cũng phải ngán vài phần!' },
         { label: '[Thợ Cơ Khí / Luyện Kim / Phù Văn] Tự cải tiến nhân đôi uy lực!', sub: 'Cần Thợ Cơ Khí, Luyện Kim hoặc Phù Văn | +9.500 KP, +5 VL, +4 LK', reqAny: { pathway: ['mechanic', 'alchemist', 'rune'] }, effect: { kp: 9500, anomalyMat: 5, parts: 4, sanity: 15 }, result: 'Một quả đủ chiếu sáng cả nửa con phố đen kịt!' }
+      ]
+    },
+    {
+      id: 'story_white_sedan_1500',
+      category: 'story',
+      trigger: { km: 2065 },
+      title: 'Áo Đen, Kiệu Trắng, Hồng Trang!',
+      cn: '第1500 & 1520章 · 黑衣、白轿、红妆',
+      ruleHint: 'Bốn xác chết mặc đồ đen khiêng kiệu trắng giữa hàng trăm khuôn mặt cười quỳ lạy — tuyệt đối đừng vén rèm kiệu!',
+      text: 'Ngọn lửa kết giới bỗng bùng cao điên loạn. Bốn **xác chết áo đen** khiêng một chiếc **kiệu trắng** lắc lư tiến tới — sau rèm trắng thấp thoáng **một vệt đỏ rực như máu**. Hàng trăm quỷ dị xung quanh đồng loạt quỳ rạp đón Nữ Vương!',
+      choices: [
+        { label: 'Im lặng cúi đầu nhường đường cho kiệu trắng đi qua', sub: '+9.000 KP, +3 VL Quỷ Dị, +14 Tinh Thần', effect: { kp: 9000, anomalyMat: 3, sanity: 14 }, result: 'Cơn ớn lạnh tan dần khi chiếc kiệu biến mất vào sương.' },
+        { label: 'Khóa chặt khí tức, ghi nhớ dao động thần lực sau rèm', sub: '-10 Tinh Thần | +11.500 KP, +5 VL Quỷ Dị', effect: { sanity: -10, kp: 11500, anomalyMat: 5 }, result: 'Bạn thu được mảnh linh tính hiếm có của tồn tại đỉnh cấp!' }
       ]
     },
     {
@@ -2339,6 +2509,19 @@
       choices: [
         { label: 'Tĩnh tâm châm một điếu thuốc, nạp đầy ý chí!', sub: '+35 Tinh Thần, +30 HP, +10.000 KP, +3 VL Quỷ Dị', effect: { sanity: 35, hp: 30, kp: 10000, anomalyMat: 3 }, result: 'Đôi mắt sắc lạnh trở lại. Sẵn sàng bước xuống Thập Bát Tầng Địa Ngục!' },
         { label: 'Hòa mình vào dòng người tiếp tế cho cả đoàn', sub: '+30 Uy Tín, +10 Thuốc Lá, +30 Lương Thực, +30 Nước, +20 Chử Triệt & Na Na', effect: { reputation: 30, cigarettes: 10, food: 30, water: 30, npc: { chuche: 20, nana: 20 } }, result: 'Cả đoàn đứng phía sau lưng bạn!' }
+      ]
+    },
+    {
+      id: 'story_sky_burning_madness_1646',
+      category: 'story',
+      trigger: { km: 2605 },
+      title: 'Trời Bốc Cháy, Hóa Điên & Bí Mật Nữ Hỏa Thần!',
+      cn: '第1646, 1699 & 1722章 · 天被烧着了 · 疯魔与女火神',
+      ruleHint: 'Mưa trùng rơi trên núi xác cháy — và Thành Chủ Thành Phố Cơ Giới đang giữ chiếc bình thủy tinh chứa mảnh Thần Cách!',
+      text: 'Núi tro **Thiên Diện Tiêu Thi** chất cao ngút trời! Trong cơn điên chiến đấu, bạn xé phăng cả cánh tay **Người Ếch** khiến cả Quỷ Vệ cũng hoảng sợ: *“Hắn… không còn là người nữa!”*\n\nTrở về phòng mật, Thành Chủ nâng lên chiếc bình thủy tinh lấp lánh **Thần Cách của Nữ Hỏa Thần**!',
+      choices: [
+        { label: 'Đốt cháy chiến ý nuốt trọn đợt công kích & tiếp xúc Thần Cách!', sub: '-12 HP | +14.000 KP, +5 VL Quỷ Dị, +10 Tàn Nhẫn', effect: { hp: -12, kp: 14000, anomalyMat: 5, ruthlessness: 10 }, result: 'Con đường từ phàm nhân tới Quỷ Thần chính thức hiện rõ!' },
+        { label: 'Giữ tỉnh táo trao đổi bí mật với Thành Chủ', sub: '+11.000 KP, +4 VL Quỷ Dị, +22 Tinh Thần', effect: { kp: 11000, anomalyMat: 4, sanity: 22 }, result: 'Bạn không mất nhân tính mà vẫn nắm trọn chìa khóa tiến giai DS6!' }
       ]
     },
     {
@@ -3071,7 +3254,22 @@
     { id: 'anom_silent_pistol_shadow', category: 'anomaly', minKm: 640, nightOnly: true, title: 'Bóng Đen Mang Súng Vô Thanh (#06112)', cn: '无声的消失 · 编号6112', ruleHint: 'Trong bóng tối, khẩu súng đồ chơi bé bằng nửa bàn tay có thể tự bẻ quỹ đạo đạn!', text: 'Một tiếng “phụt” không hề vang lên, nhưng kính chiếu hậu đột nhiên vỡ vụn! Bóng đen bên lề đường đang nắm chặt khẩu **#06112 Vô Thanh Đích Tiêu Thất**.', choices: [{ label: 'Đạp ga lách hình chữ Z áp sát tước luôn khẩu súng!', sub: '-10 HP | Nhận #06112 Vô Thanh Đích Tiêu Thất, +1.800 KP, +1 VL', effect: { hp: -10, grantOddity: 'silent_vanish', kp: 1800, anomalyMat: 1 }, result: 'Bóng đen tan thành khói — khẩu súng nhỏ nằm gọn trong lòng bàn tay!' }, { label: 'Bật đèn pha mạnh nhất triệt tiêu uy lực bóng tối!', sub: '-8 Điện | +1.400 KP, +2 VL Quỷ Dị, +10 Tinh Thần', req: { power: 8 }, effect: { power: -8, kp: 1400, anomalyMat: 2, sanity: 10 }, result: 'Ánh sáng chói lòa khiến thứ hạng khẩu súng tụt thảm hại!' }] },
     { id: 'convoy_shy_bracelet', category: 'convoy', minKm: 760, title: 'Vòng Tay Đỏ Khiến Kẻ Lạnh Lùng Cũng Đỏ Mặt', cn: '少女的恶魔守护 · 编号2599', ruleHint: 'Tác dụng phụ hơi xấu hổ một chút… nhưng chặn được đòn đánh lén thì vẫn cực hời!', text: 'Một chiếc vòng tay đỏ kiều diễm lăn tới cạnh bánh xe — vừa nhặt lên, mặt bạn bỗng… nóng bừng đỏ ửng trước ánh mắt ngơ ngác của cả đoàn!', choices: [{ label: 'Mặt dày giữ luôn #02599 Thiếu Nữ Ác Ma Thủ Hộ!', sub: 'Nhận #02599, +1.200 KP, +10 Tinh Thần', effect: { grantOddity: 'demon_bracelet', kp: 1200, sanity: 10 }, result: 'Chử Triệt cố nhịn cười quay mặt đi. Kệ đi, mạng mình là trên hết!' }, { label: 'Nhét túi bán lại kiếm KP & Thuốc Lá', sub: '+1.600 KP, +4 Thuốc Lá, +10 Uy Tín', effect: { kp: 1600, cigarettes: 4, reputation: 10 }, result: 'Không chịu nổi tác dụng phụ thì đổi tiền tươi!' }] },
     { id: 'convoy_sword_girl_1v3', category: 'convoy', minKm: 1350, title: 'Tôn Thiến Thiến 1 Đấu 3 Với Hỏa Long Kiếm', cn: '第1236章 · 剑仙少女1V3', ruleHint: 'Thiếu Nữ Tóc Hồng cầm #03000 Hỏa Long Kiếm đang một mình ép ba tên DS4 phải lùi bước!', text: 'Lửa đỏ rực trời! **Tôn Thiến Thiến** xoay tròn thanh **Hỏa Long Kiếm (#03000)** cản đứng cả ba đối thủ hung hãn giữa hẻm núi.', choices: [{ label: 'Kề vai chiến đấu giúp cô ấy & xin lĩnh ngộ kiếm ý!', sub: '-10 HP | Nhận #03000 Hỏa Long Kiếm, +3.600 KP, +20 Tóc Hồng', effect: { hp: -10, grantOddity: 'fire_dragon_sword', kp: 3600, npc: { pinkgirl: 20 } }, result: 'Hỏa Long Kiếm cộng hưởng rực sáng! Ân oán rõ ràng!' }, { label: 'Giữ chặt tuyến sau ném tiếp tế hỗ trợ', sub: '+2.400 KP, +2 VL Quỷ Dị, +15 Tóc Hồng, +15 Uy Tín', effect: { kp: 2400, anomalyMat: 2, npc: { pinkgirl: 15 }, reputation: 15 }, result: 'Tôn Thiến Thiến mỉm cười gật đầu: “Cảm ơn nhé!”' }] },
-    { id: 'anom_corpse_umbrella_fog', category: 'anomaly', minKm: 1950, title: 'Chiếc Dù Da Xác Giữa Mưa Bùa Trắng', cn: '尸伞 · 编号1756', ruleHint: 'Màu trắng của dù giống da người chết ba ngày — nhưng bung lên che được cả mưa ô nhiễm!', text: 'Giữa màn mưa lạnh lẽo, hàng trăm lá bùa trắng bay lượn quanh chiếc **Thi Tán (#01756)** mở toang lơ lửng ngay trên quốc lộ.', choices: [{ label: 'Chộp lấy cán dù chống chọi hàn khí!', sub: '-10 Tinh Thần | Nhận #01756 Thi Tán, +4.200 KP, +2 VL', effect: { sanity: -10, grantOddity: 'corpse_umbrella', kp: 4200, anomalyMat: 2 }, result: 'Bùa trắng khẽ rũ xuống che kín cả vùng trời trên nóc xe!' }, { label: 'Vòng qua rèm mưa bùa trắng giữ bình tĩnh', sub: '+2.800 KP, +12 Tinh Thần, +6 Tụt Lại', effect: { kp: 2800, sanity: 12, gap: 6 }, result: 'Không chạm vào đồ lạ cũng là một cách sống sót.' }] }
+    { id: 'anom_corpse_umbrella_fog', category: 'anomaly', minKm: 1950, title: 'Chiếc Dù Da Xác Giữa Mưa Bùa Trắng', cn: '尸伞 · 编号1756', ruleHint: 'Màu trắng của dù giống da người chết ba ngày — nhưng bung lên che được cả mưa ô nhiễm!', text: 'Giữa màn mưa lạnh lẽo, hàng trăm lá bùa trắng bay lượn quanh chiếc **Thi Tán (#01756)** mở toang lơ lửng ngay trên quốc lộ.', choices: [{ label: 'Chộp lấy cán dù chống chọi hàn khí!', sub: '-10 Tinh Thần | Nhận #01756 Thi Tán, +4.200 KP, +2 VL', effect: { sanity: -10, grantOddity: 'corpse_umbrella', kp: 4200, anomalyMat: 2 }, result: 'Bùa trắng khẽ rũ xuống che kín cả vùng trời trên nóc xe!' }, { label: 'Vòng qua rèm mưa bùa trắng giữ bình tĩnh', sub: '+2.800 KP, +12 Tinh Thần, +6 Tụt Lại', effect: { kp: 2800, sanity: 12, gap: 6 }, result: 'Không chạm vào đồ lạ cũng là một cách sống sót.' }] },
+    // === 14 NEW V5.3 FULL-NOVEL AUDIT RANDOM EVENTS ===
+    { id: 'scav_cat_ear_headphones_234', category: 'scavenge', minKm: 360, title: 'Tai Nghe Tai Mèo & Trĩ Sang Chi Thư!', cn: '第194 & 234章 · 猫耳耳机与痔疮之狙', ruleHint: 'Đồ Kỳ Vật đôi khi tác dụng cực mạnh… nhưng tác dụng phụ thì khó nói lắm!', text: 'Trong đống thùng hàng rơi vãi có cặp **Tai Nghe Tai Mèo** dễ thương phát sáng tím nhạt và khẩu súng **Trĩ Sang Chi Thư** khiến cả Thiết Sư cũng phải tái mặt!', choices: [{ label: 'Đóng gói đem bán lấy KP & Thuốc Lá', sub: '+1.200 KP, +4 Thuốc Lá, +1 VL Quỷ Dị', effect: { kp: 1200, cigarettes: 4, anomalyMat: 1 }, result: 'Hàng kỳ dị luôn bán rất chạy trong đoàn xe!' }, { label: 'Đeo thử Tai Nghe dò sóng xung quanh', sub: '+950 KP, +14 Tinh Thần, +10 Lương Thực', effect: { kp: 950, sanity: 14, food: 10 }, result: 'Nghe rõ tiếng bước chân quỷ dị từ tận nửa km — hơi ngượng thôi!' }] },
+    { id: 'convoy_hot_spring_412', category: 'convoy', minKm: 890, title: 'Suối Nước Nóng Giữa Tận Thế — “Đồ Lưu Manh!”', cn: '第412-414章 · 温泉与流鼻血', text: 'Giữa vùng hoang vu buốt giá lại hiện ra một **suối nước nóng** bốc khói nghi ngút. Vừa nghe tiếng hét chói tai từ phía sau hòn đá, bạn lập tức… quay đầu chảy máu cam!', choices: [{ label: 'Lập tức quay lưng canh gác nghiêm túc cho cả đoàn', sub: '+20 Tinh Thần, +18 HP, +18 Uy Tín', effect: { sanity: 20, hp: 18, reputation: 18 }, result: 'Khoảnh khắc thư giãn hiếm hoi giữa hàng nghìn km máu lửa!' }, { label: 'Tranh thủ ngâm chân hồi sức & pha trà', sub: '+24 HP, +16 Tinh Thần, +1.000 KP', effect: { hp: 24, sanity: 16, kp: 1000 }, result: 'Toàn thân nhẹ nhõm hẳn!' }] },
+    { id: 'convoy_jiangrou_breakup_586', category: 'convoy', minKm: 1120, title: '“Giang Nhu, Chúng Ta Chia Tay Đi!”', cn: '第586-588章 · 讨刀与前男友', text: '**Giang Đại Ma Đầu** nhìn chằm chằm thanh đao bên hông bạn rồi buông câu chấn động: *“Làm người đàn bà của lão nương… à nhầm, giao đao đây!”* Bạn lạnh lùng đáp: **“Giang Nhu, chúng ta chia tay đi!”**', choices: [{ label: 'Cả đoàn trợn mắt đồn thổi — mặt dày biến thành lợi thế!', sub: '+2.400 KP, +20 Tinh Thần, +15 Giang Nhu', effect: { kp: 2400, sanity: 20, npc: { jiangrou: 15 } }, result: 'Tự nhiên lòi đâu ra danh hiệu “bạn trai cũ của Giang Đại Ma Đầu”!' }, { label: 'Nhét 2 Thuốc Lá giảng hòa cho êm chuyện', sub: '-2 Thuốc Lá | +2.800 KP, +20 Giang Nhu', req: { cigarettes: 2 }, effect: { cigarettes: -2, kp: 2800, npc: { jiangrou: 20 } }, result: 'Đỡ ăn một nhát Diệt Sinh Đao!' }] },
+    { id: 'anom_purple_raksha_wukong_631', category: 'anomaly', minKm: 1200, title: 'Tử La Sát Ấu Niên & Bóng Tề Thiên Đại Thánh', cn: '第631 & 639章 · 幼年紫罗刹与齐天大圣', ruleHint: 'Hai luồng khí tức thần thoại va chạm ngay trên phế tích!', text: 'Một bóng tím hung tợn (**Tử La Sát Ấu Niên**) lao ngang bầu trời — ngay sau lưng nó, ảo ảnh mang côn sắt vàng rực của **Tề Thiên Đại Thánh** bùng lên chấn động!', choices: [{ label: 'Đứng xa ghi nhận tàn dư linh tính', sub: '+2.800 KP, +3 VL Quỷ Dị, +10 Tinh Thần', effect: { kp: 2800, anomalyMat: 3, sanity: 10 }, result: 'Hiểu thêm một tầng của chuỗi Siêu Phàm cổ đại!' }, { label: 'Liều mình thu gom mảnh giáp rơi xuống', sub: '-10 HP | +4.000 KP, +4 VL Quỷ Dị', effect: { hp: -10, kp: 4000, anomalyMat: 4 }, result: 'Chiến lợi phẩm nặng trĩu!' }] },
+    { id: 'anom_sky_heads_sea_984', category: 'anomaly', minKm: 1520, title: 'Biển Đầu Người Trên Không Trung', cn: '第984章 · 天空头颅海', ruleHint: 'Mặt đất an toàn hơn bầu trời — tuyệt đối không ngước nhìn quá lâu!', text: 'Hàng ngàn **đầu người** lơ lửng ken đặc che kín cả mây xám như một đại dương treo ngược trên đầu đoàn xe!', choices: [{ label: 'Cụp mắt nhìn đường, đạp ga vọt thật nhanh', sub: '+3.000 KP, -8 Tinh Thần, -10 Tụt Lại', effect: { kp: 3000, sanity: -8, gap: -10 }, result: 'Thoát khỏi tầm nhìn hàng vạn đôi mắt chết!' }, { label: 'Dùng hỏa khí xé đường máu xuyên qua màn đầu', sub: '-10 HP | +4.600 KP, +3 VL Quỷ Dị', effect: { hp: -10, kp: 4600, anomalyMat: 3 }, result: 'Một trận mưa tro trút xuống kính chắn gió!' }] },
+    { id: 'convoy_groom_contest_993', category: 'convoy', minKm: 1560, title: 'Tuyển Phu Hội & Màn Gặp Gỡ Hạ Lộc', cn: '第993-1008章 · 选夫会与夏鹿', text: 'Bị tách khỏi đoàn, bạn vô tình lọt vào **Tuyển Phu Hội** náo nhiệt của **Hạ Lộc** — cô nàng miệng nói *“coi chừng tôi đánh anh đó”* nhưng lòng lại tốt đến lạ!', choices: [{ label: 'Mặt dày làm việc vặt kiếm bát canh rau & đồ ăn', sub: '+20 Lương Thực, +16 Nước, +2.600 KP, +12 Tinh Thần', effect: { food: 20, water: 16, kp: 2600, sanity: 12 }, result: 'Có thêm chút hơi ấm bình thường giữa thời loạn!' }, { label: 'Giả ngầu rời đi sớm để kịp hội quân', sub: '+3.200 KP, -10 Tụt Lại, +10 Uy Tín', effect: { kp: 3200, gap: -10, reputation: 10 }, result: 'Ra ngoài đi đường, thân phận đều do mình tự đặt!' }] },
+    { id: 'anom_ancient_well_village_1024', category: 'anomaly', minKm: 1620, title: 'Cổ Tỉnh Thôn — Chưa Ai Từng Rời Đi', cn: '第1024-1030章 · 古井村', ruleHint: 'Miệng giếng cổ nuốt mất mọi tiếng vọng — đừng trả lời khi Thạch Cường gọi tên bạn!', text: 'Cả đoàn lạc vào **Cổ Tỉnh Thôn** vắng tanh. Một người giống hệt **Thạch Cường** đứng cạnh miệng giếng cười cứng đờ: *“Đừng đi… ở đây không ai rời đi được…”*', choices: [{ label: 'Lập tức phát lệnh rút lui cấp 1 khỏi làng!', sub: '+3.200 KP, -8 Tụt Lại, +10 Tinh Thần', effect: { kp: 3200, gap: -8, sanity: 10 }, result: 'Cả đoàn bứt tốc phá vòng lặp không gian!' }, { label: 'Phá phong ấn miệng giếng trước khi thoát', sub: '-10 HP | +5.200 KP, +4 VL Quỷ Dị', effect: { hp: -10, kp: 5200, anomalyMat: 4 }, result: 'Giếng cổ rên lên một tiếng rồi sụp lún!' }] },
+    { id: 'anom_red_bride_1076', category: 'anomaly', minKm: 1660, nightOnly: true, title: 'Tân Nương Áo Đỏ Giữa Đường Đêm', cn: '第1076章 · 红色新娘', ruleHint: 'Khăn voan đỏ khẽ lay động trước gió — đừng gọi nhầm tên người quen!', text: 'Dưới ánh trăng mờ, **Tân Nương Áo Đỏ** bước lững thững giữa làn sương chặn ngang lộ trình đoàn xe.', choices: [{ label: 'Bật hết đèn pha & né sát mép đường lao qua', sub: '+3.600 KP, -8 Tinh Thần, -6 Tụt Lại', effect: { kp: 3600, sanity: -8, gap: -6 }, result: 'Gió lạnh thổi rát gáy nhưng cô ta không đuổi kịp.' }, { label: 'Tung đòn dứt khoát xé rách khăn voan đỏ!', sub: '-12 HP | +5.800 KP, +4 VL Quỷ Dị', effect: { hp: -12, kp: 5800, anomalyMat: 4 }, result: 'Ánh lửa đỏ tan biến thành sương mù loãng!' }] },
+    { id: 'anom_hitchhiker_roof_1147', category: 'anomaly', minKm: 1700, nightOnly: true, title: 'Tọa Xa Quỷ Trên Nóc Xe!', cn: '第1147-1152章 · 坐车诡', ruleHint: 'Con quỷ kỳ quặc này lại… cực kỳ sợ hơi thở người sống!', text: 'Một cái đầu treo lơ lửng ngay trước kính chắn gió rồi trèo thẳng lên nóc xe! Kỳ lạ thay, cứ nghe tiếng bạn hắng giọng là nó lại rụt rè co lại!', choices: [{ label: 'Cố ý thở mạnh & gõ cửa sắt dọa nó nhảy xuống!', sub: '+4.200 KP, +16 Tinh Thần, +2 VL Quỷ Dị', effect: { kp: 4200, sanity: 16, anomalyMat: 2 }, result: 'Lần đầu tiên trên đời gặp một con quỷ… nhát hơn cả người sống!' }, { label: 'Giữ im lặng chạy đều cho nó đi nhờ qua khúc rừng', sub: '+3.200 KP, +2 LK, +6 Tụt Lại', effect: { kp: 3200, parts: 2, gap: 6 }, result: 'Qua hết rừng nó tự trượt xuống rồi lủi mất!' }] },
+    { id: 'convoy_black_jailer_vlog_1250', category: 'convoy', minKm: 1780, title: 'Hắc Tâm Ngục Tốt VLOG — Ăn Cả Ba Nhà!', cn: '第1250-1279章 · 黑心狱卒VLOG', text: 'Trong khu giam, bạn đội mũ cai ngục mặt lạnh như tiền, mở phi vụ “móc nối ba phe” ăn sạch hoa hồng cả trong lẫn ngoài!', choices: [{ label: 'Bán tin hai mang hốt đậm vật tư & KP!', sub: '+5.500 KP, +8 Thuốc Lá, +3 LK, +10 Tàn Nhẫn', effect: { kp: 5500, cigarettes: 8, parts: 3, ruthlessness: 10 }, result: 'Cả ba phe đều tưởng bạn là anh em tốt của riêng mình!' }, { label: 'Lén chuyển lậu đồ tiếp tế ra ngoài cho đoàn', sub: '+4.000 KP, +25 Uy Tín, +20 Lương Thực, +20 Nước', effect: { kp: 4000, reputation: 25, food: 20, water: 20 }, result: 'Tài nguyên tuồn ra ngoài trót lọt!' }] },
+    { id: 'anom_prison_labyrinth_1340', category: 'anomaly', minKm: 1860, title: 'Mê Cung Cấm Bay & Khóc Đường', cn: '第1327 & 1340-1348章 · 哭塘与迷宫', ruleHint: 'Bay cao hơn một mét là bị áp lực vô hình nghiền xuống đất — chỉ có đi bộ phá cửa!', text: 'Trước mặt là bức tường **Mê Cung** khổng lồ bên cạnh mặt nước **Khóc Đường** rỉ rả tiếng khóc. Mọi ý định bay vượt qua đều thất bại thảm hại!', choices: [{ label: 'Bám sát ký hiệu dẫn đường của Chử Triệt lần ra cửa số 1', sub: '+5.200 KP, +3 VL Quỷ Dị, +14 Tinh Thần', effect: { kp: 5200, anomalyMat: 3, sanity: 14 }, result: 'Cuối cùng cũng nhìn thấy khoảng trời ngoài mê cung!' }, { label: 'Càn quét thẳng góc tối nhặt chiến lợi phẩm rơi vãi', sub: '-12 HP | +7.200 KP, +4 VL Quỷ Dị, +2 LK', effect: { hp: -12, kp: 7200, anomalyMat: 4, parts: 2 }, result: 'Thu hoạch cực đậm giữa tường đá!' }] },
+    { id: 'convoy_impeach_chuche_1528', category: 'convoy', minKm: 2180, title: 'Bãi Miễn Đội Trưởng Chử Triệt!', cn: '第1528-1530章 · 罢免褚队长', text: 'Một sự cố tình báo khiến cả lều họp nóng bừng! Bạn đập bàn tuyên bố: *“Đề nghị bãi miễn chức đội trưởng của Chử Triệt — từ nay chỉ lo dẫn đường thôi!”* Chử Triệt mặt đỏ bừng nghiến răng ken két!', choices: [{ label: 'Mặt dày nhận chức cho vui rồi trả lại sau bữa nhậu', sub: '+6.800 KP, +25 Uy Tín, +12 Tinh Thần', effect: { kp: 6800, reputation: 25, sanity: 12 }, result: 'Tất nhiên ai cũng biết cuối cùng việc khó vẫn Chử đội gánh!' }, { label: 'Dịu giọng chia lại phần thưởng giữ hòa khí đoàn xe', sub: '+5.400 KP, +25 Chử Triệt, +6 Thuốc Lá', effect: { kp: 5400, npc: { chuche: 25 }, cigarettes: 6 }, result: 'Chử Triệt hừ nhẹ một tiếng nhưng ánh mắt dịu lại.' }] },
+    { id: 'scav_ghost_infant_camera_1570', category: 'scavenge', minKm: 2300, title: 'Quỷ Anh Chiếu Tương Cơ — Sa Bàn Toàn Ảnh!', cn: '第1560 & 1570章 · 鬼婴照相机', text: 'Bạn phát hiện một thiết bị **Siêu Phàm khoa kỹ** mới của Viện Nghiên Cứu (**Quỷ Mục Chiếu U Nghi**) có thể phóng chiếu bản đồ quỷ dị dạng **sa bàn 3D**!', choices: [{ label: 'Quét trọn lộ trình phía trước kéo sát đoàn xe', sub: '+7.500 KP, +3 VL Quỷ Dị, -12 Tụt Lại, +14 Tinh Thần', effect: { kp: 7500, anomalyMat: 3, gap: -12, sanity: 14 }, result: 'Mọi ổ quỷ ẩn nấp đều hiện rõ như ban ngày trên sa bàn!' }, { label: 'Tháo lõi cảm biến hiếm về nâng cấp xe', sub: '+8.200 KP, +3 LK, +40 Điện', effect: { kp: 8200, parts: 3, power: 40 }, result: 'Nguồn linh kiện cao cấp vô giá!' }] },
+    { id: 'anom_ghost_wail_cannon_1600', category: 'anomaly', minKm: 2460, title: 'Pháo Quỷ Khóc & U Linh Đội Mũ', cn: '第1600-1607章 · 诡哭炮与帽子幽灵', ruleHint: 'Đợt Triều Tịch đầu tiên tràn tới như sóng biển — từng con chồng lên nhau không có điểm dừng!', text: 'Khẩu **Pháo Quỷ Khóc** gầm lên rung chuyển mặt đất giữa làn sóng quái vật chồng chất! Phía trên, **U Linh Đội Mũ** lướt qua tìm con mồi sơ hở!', choices: [{ label: 'Hòa cùng dàn hỏa lực dọn sạch đợt sóng đầu tiên!', sub: '-12 HP | +11.500 KP, +4 VL Quỷ Dị', effect: { hp: -12, kp: 11500, anomalyMat: 4 }, result: 'Tuyến phòng thủ đứng vững giữa biển quái!' }, { label: 'Nép sát vòng bảo hộ của Tiểu Lộc & Tiểu Ngư Nhi', sub: '+8.400 KP, +3 VL Quỷ Dị, +16 Tinh Thần', effect: { kp: 8400, anomalyMat: 3, sanity: 16 }, result: 'Giữ trọn sức lực cho trận đánh Quỷ Thần kế tiếp!' }] }
   ];
 
   // 13 Canonical Novel Convoys (weights sum to 100.0)
