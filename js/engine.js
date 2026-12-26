@@ -329,7 +329,9 @@
       godDomainCooldown: 0,
       mechanicCooldownHours: 0,
       scavengeCooldownHours: 0,
-      randomEventCooldown: 2,
+      storyCooldownHours: 0,
+      randomEventCooldown: 6,
+      realEventLockSec: 0,
       lastRandomEventId: null,
       mistSavedOnce: false,
       wuchangSavedOnce: false,
@@ -401,6 +403,8 @@
       ? parsed.playerName.replace(/\s+/g, ' ').trim().slice(0, 24)
       : 'Trần Dã';
     merged.godDomainCooldown = typeof parsed.godDomainCooldown === 'number' ? parsed.godDomainCooldown : 0;
+    merged.storyCooldownHours = typeof parsed.storyCooldownHours === 'number' ? parsed.storyCooldownHours : 0;
+    merged.realEventLockSec = 0;
     merged.lastRandomEventId = typeof parsed.lastRandomEventId === 'string' ? parsed.lastRandomEventId : null;
     merged.version = 5;
     return merged;
@@ -931,6 +935,15 @@
     if (eff.kpLog) addLog(state, 'system', eff.kpLog);
 
     state.activeEvent = null;
+    if (ev.category === 'story') {
+      state.storyCooldownHours = Math.max(state.storyCooldownHours || 0, 9);
+      state.randomEventCooldown = Math.max(state.randomEventCooldown || 0, 12);
+      state.realEventLockSec = Math.max(state.realEventLockSec || 0, 6.0);
+    } else {
+      state.randomEventCooldown = Math.max(state.randomEventCooldown || 0, 14);
+      state.storyCooldownHours = Math.max(state.storyCooldownHours || 0, 4);
+      state.realEventLockSec = Math.max(state.realEventLockSec || 0, 7.0);
+    }
     checkEndings(state);
     return { ok: true, result: resultText, category: ev.category };
   }
@@ -942,6 +955,7 @@
     if (state.stamina < 10) return { ok: false, msg: 'Thể lực không đủ để dừng xe sưu tầm!' };
 
     state.scavengeCooldownHours = 3;
+    state.randomEventCooldown = Math.max(state.randomEventCooldown || 0, 8);
     state.convoyGap = clamp(state.convoyGap + (state.isNight ? 6 : 8), -20, 100);
 
     let anomalyRisk = state.isNight ? 0.55 : (state.weather === 'mist' ? 0.35 : 0.16);
@@ -972,26 +986,30 @@
     return 'overcast';
   }
 
-  function checkEvents(state) {
+  function checkEvents(state, opts) {
     if (state.activeEvent || state.gameOver) return null;
+    if (opts && opts.respectRealLock && (state.realEventLockSec || 0) > 0) return null;
 
-    for (const story of Data.STORY_EVENTS) {
-      if (state.triggeredStories.includes(story.id)) continue;
-      const kmOk = story.trigger.km === undefined || state.distanceKm >= story.trigger.km;
-      const dayOk = story.trigger.day === undefined || state.day >= story.trigger.day;
-      if (kmOk && dayOk) {
-        state.triggeredStories.push(story.id);
-        state.activeEvent = story;
-        state.paused = true;
-        addLog(state, 'system', `【CỐT TRUYỆN】 ${story.title}`);
-        return story;
+    if ((state.storyCooldownHours || 0) <= 0) {
+      for (const story of Data.STORY_EVENTS) {
+        if (state.triggeredStories.includes(story.id)) continue;
+        const kmOk = story.trigger.km === undefined || state.distanceKm >= story.trigger.km;
+        const dayOk = story.trigger.day === undefined || state.day >= story.trigger.day;
+        if (kmOk && dayOk) {
+          state.triggeredStories.push(story.id);
+          state.activeEvent = story;
+          state.paused = true;
+          addLog(state, 'system', `【CỐT TRUYỆN】 ${story.title}`);
+          return story;
+        }
       }
     }
 
-    if (state.randomEventCooldown > 0) return null;
+    if ((state.randomEventCooldown || 0) > 0) return null;
     const zone = getZone(state.distanceKm);
-    let chance = zone.anomalyRate + (state.isNight ? 0.08 : 0.05);
-    if (state.convoyGap > 50) chance += 0.12;
+    let chance = zone.anomalyRate * 0.45 + (state.isNight ? 0.035 : 0.02);
+    if (isCalmNightTurbo(state)) chance *= 0.5;
+    if (state.convoyGap > 50) chance += 0.07;
     if (state.isNight && state.oddities && state.oddities.blood_tear !== undefined) chance *= 0.8;
     if (state.smokeVeilHours > 0) chance *= 0.45;
     if (hasAllyPerk(state, 'chuche')) chance *= 0.85;
@@ -1018,7 +1036,8 @@
         state.lastRandomEventId = picked.id;
         state.activeEvent = picked;
         state.paused = true;
-        state.randomEventCooldown = 3;
+        state.randomEventCooldown = 12;
+        state.storyCooldownHours = Math.max(state.storyCooldownHours || 0, 3);
         addLog(state, picked.category === 'anomaly' ? 'warn' : 'info', `Phát hiện sự kiện: ${picked.title}`);
         return picked;
       }
@@ -1074,7 +1093,7 @@
     return null;
   }
 
-  function tickHour(state) {
+  function tickHour(state, opts) {
     if (state.gameOver || state.activeEvent) return { events: [], upgraded: null };
 
     const veh = Data.VEHICLES[state.vehicleTier] || Data.VEHICLES[0];
@@ -1106,6 +1125,7 @@
     if (state.godDomainCooldown > 0) state.godDomainCooldown = Math.max(0, state.godDomainCooldown - 1);
     if (state.mechanicCooldownHours > 0) state.mechanicCooldownHours = Math.max(0, state.mechanicCooldownHours - 1);
     if (state.scavengeCooldownHours > 0) state.scavengeCooldownHours = Math.max(0, state.scavengeCooldownHours - 1);
+    if (state.storyCooldownHours > 0) state.storyCooldownHours = Math.max(0, state.storyCooldownHours - 1);
     if (state.randomEventCooldown > 0) state.randomEventCooldown = Math.max(0, state.randomEventCooldown - 1);
 
     if (state.hour === 5 || state.hour === 20 || state.hour % 4 === 0) state.weather = pickRandomWeather(state);
@@ -1261,12 +1281,13 @@
     }
 
     checkEndings(state);
-    const triggered = !state.gameOver ? checkEvents(state) : null;
+    const triggered = !state.gameOver ? checkEvents(state, opts) : null;
     return { upgraded, triggered, newDay };
   }
 
   function stepSimulation(state, dtSeconds) {
     if (!state.started || state.paused || state.activeEvent || state.gameOver) return { ticked: false };
+    if (state.realEventLockSec > 0) state.realEventLockSec = Math.max(0, state.realEventLockSec - dtSeconds);
     const nightTurbo = isCalmNightTurbo(state) ? 2.2 : 1.0;
     const hoursPerRealSec = 1.5 * (state.speedMult || 1) * nightTurbo;
     state.hourProgress += dtSeconds * hoursPerRealSec;
@@ -1274,7 +1295,7 @@
     let lastTick = null;
     while (state.hourProgress >= 1.0 && !state.paused && !state.activeEvent && !state.gameOver) {
       state.hourProgress -= 1.0;
-      lastTick = tickHour(state);
+      lastTick = tickHour(state, { respectRealLock: true });
       ticked = true;
     }
     return { ticked, lastTick };

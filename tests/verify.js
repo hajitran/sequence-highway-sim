@@ -480,4 +480,58 @@ console.log('13) Testing v5.0 regression invariants (zero softlock, rank monoton
   assert.ok(!adTxt.includes('Vụ Chướng Sư') && !adTxt.includes('Phi Chú'), `Bad adaptation: ${adTxt}`);
 }
 
-console.log('ALL TESTS PASSED! (v5.0: 135 events incl. Ch.1787, 13 convoys, 22 oddities & variants, 15 zones, 46 pathways DS1-9, zero-softlock verified)');
+console.log('14) Testing v5.1 event pacing & anti-spam cooldowns...');
+{
+  const cdSt = Engine.createInitialState('normal');
+  cdSt.activeEvent = Data.STORY_EVENTS[0];
+  Engine.applyEventChoice(cdSt, 0);
+  assert.ok(cdSt.storyCooldownHours >= 5, `Expected storyCooldownHours >= 5, got ${cdSt.storyCooldownHours}`);
+  assert.ok(cdSt.randomEventCooldown >= 10, `Expected randomEventCooldown >= 10, got ${cdSt.randomEventCooldown}`);
+  assert.ok(cdSt.realEventLockSec >= 4, `Expected realEventLockSec >= 4, got ${cdSt.realEventLockSec}`);
+
+  // Queued stories are never skipped when crossing multiple km thresholds
+  const qSt = Engine.createInitialState('normal');
+  qSt.distanceKm = 120; // crosses km=0, km=55, km=105
+  qSt.randomEventCooldown = 99;
+  const first = Engine.checkEvents(qSt);
+  assert.strictEqual(first.id, 'story_radio_fall');
+  Engine.applyEventChoice(qSt, 0);
+  assert.strictEqual(Engine.checkEvents(qSt), null, 'Should respect story cooldown');
+  qSt.storyCooldownHours = 0;
+  const second = Engine.checkEvents(qSt);
+  assert.strictEqual(second.id, 'story_great_willow_mart', 'Second queued story must still fire');
+
+  // Real-time anti-spam check across 1x, 2x, 4x speeds (60s real time each)
+  for (const mult of [1, 2, 4]) {
+    const ps = Engine.createInitialState('normal');
+    ps.started = true;
+    ps.paused = false;
+    ps.speedMult = mult;
+    ps.food = 999; ps.water = 999; ps.hp = 100; ps.sanity = 100; ps.power = 100; ps.vehicleTier = 2;
+    // Resolve intro event at t=0 first
+    Engine.checkEvents(ps);
+    if (ps.activeEvent) { Engine.applyEventChoice(ps, 0); ps.paused = false; }
+    let realSec = 0;
+    let lastEvSec = 0;
+    const gaps = [];
+    while (realSec < 60 && !ps.gameOver) {
+      realSec += 0.1;
+      Engine.stepSimulation(ps, 0.1);
+      if (ps.activeEvent) {
+        gaps.push(realSec - lastEvSec);
+        lastEvSec = realSec;
+        const idx = ps.activeEvent.choices.findIndex(c => Engine.meetsRequirement(ps, c));
+        Engine.applyEventChoice(ps, idx >= 0 ? idx : 0);
+        ps.paused = false;
+        ps.food = 999; ps.water = 999; ps.hp = 100; ps.sanity = 100; ps.convoyGap = 0;
+      }
+    }
+    assert.ok(gaps.length > 0, `No events fired at ${mult}x over 60s`);
+    const avg = gaps.reduce((a, b) => a + b, 0) / gaps.length;
+    const min = Math.min(...gaps);
+    assert.ok(avg >= 5.0, `Speed ${mult}x avg gap too fast: ${avg.toFixed(2)}s`);
+    assert.ok(min >= 3.5, `Speed ${mult}x min gap too fast: ${min.toFixed(2)}s`);
+  }
+}
+
+console.log('ALL TESTS PASSED! (v5.1: 135 events incl. Ch.1787, 13 convoys, 22 oddities & variants, 15 zones, 46 pathways DS1-9, anti-spam pacing verified)');
