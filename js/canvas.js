@@ -12,6 +12,7 @@
   let scroll = 0;
   let animTime = 0;
   let dustParticles = [];
+  let embers = [];
   let smokeParticles = [];
   let popups = [];
   let stars = [];
@@ -26,6 +27,17 @@
         vy: 12 + Math.random() * 28,
         size: 1 + Math.random() * 2.5,
         alpha: 0.25 + Math.random() * 0.45
+      });
+    }
+    embers = [];
+    for (let i = 0; i < 28; i++) {
+      embers.push({
+        x: Math.random() * 1400,
+        y: Math.random() * 300,
+        vx: -18 - Math.random() * 36,
+        vy: -14 - Math.random() * 24,
+        r: 1 + Math.random() * 2,
+        phase: Math.random() * Math.PI * 2
       });
     }
     stars = [];
@@ -196,10 +208,34 @@
       ctx.arc(mx, my, isBlood ? 95 : 62, 0, Math.PI * 2);
       ctx.fill();
 
-      ctx.fillStyle = isBlood ? '#ff3a45' : '#e6eeff';
+      ctx.fillStyle = isBlood ? '#e02d38' : '#efe7da';
       ctx.beginPath();
       ctx.arc(mx, my, isBlood ? 24 : 18, 0, Math.PI * 2);
       ctx.fill();
+
+      // Blood Moon eclipse blotches & eerie crimson ring
+      if (isBlood) {
+        ctx.save();
+        ctx.fillStyle = 'rgba(72, 6, 14, 0.52)';
+        ctx.beginPath();
+        ctx.arc(mx - 6, my + 4, 8, 0, Math.PI * 2);
+        ctx.arc(mx + 9, my - 7, 5.5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(120, 12, 22, 0.6)';
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.moveTo(mx - 18, my - 6);
+        ctx.lineTo(mx - 5, my + 1);
+        ctx.lineTo(mx + 4, my - 4);
+        ctx.lineTo(mx + 16, my + 8);
+        ctx.stroke();
+        ctx.strokeStyle = `rgba(248, 113, 113, ${0.22 + 0.1 * Math.sin(animTime * 2)})`;
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.arc(mx, my, 36 + Math.sin(animTime * 1.6) * 2.5, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.restore();
+      }
     } else {
       const progress = Math.max(0, Math.min(1, (state.hour - 5) / 15));
       const sx = width * (0.14 + progress * 0.74);
@@ -254,8 +290,45 @@
       }
     }
 
+    // Zone 12 (Thị Trấn Hương Xuyên, Ch.1787): looming peeking bald giant behind a tall ruin
+    if (state.distanceKm >= 2600 && state.distanceKm < 3150) {
+      const gx = width * 0.68;
+      const buildingH = 92;
+      ctx.save();
+      ctx.globalAlpha = 0.68;
+      ctx.fillStyle = '#0d0609';
+      // Giant peeking head & shoulder
+      ctx.beginPath();
+      ctx.ellipse(gx + 26, horizonY - buildingH - 18, 17, 22, 0.18, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.beginPath();
+      ctx.arc(gx + 34, horizonY - buildingH + 20, 26, Math.PI, 0);
+      ctx.fill();
+      // Dim pale peeking eyes staring down the highway
+      const eyeGlow = 0.38 + 0.25 * Math.sin(animTime * 2.2);
+      ctx.fillStyle = `rgba(254, 215, 170, ${eyeGlow})`;
+      ctx.beginPath();
+      ctx.arc(gx + 20, horizonY - buildingH - 16, 2.2, 0, Math.PI * 2);
+      ctx.arc(gx + 29, horizonY - buildingH - 14, 2.2, 0, Math.PI * 2);
+      ctx.fill();
+      // Tall ruined apartment block obscuring half the giant
+      ctx.globalAlpha = 0.92;
+      ctx.fillStyle = '#12080c';
+      ctx.fillRect(gx - 28, horizonY - buildingH, 48, buildingH + 4);
+      ctx.restore();
+    }
+
+    // Mid-ground ruined highway overpass piers / broken bridge spans
+    const pierStep = 340;
+    const pierOff = (scroll * 0.26) % pierStep;
+    ctx.fillStyle = state.isNight ? '#0e0c0b' : (state.weather === 'bloodmoon' ? '#240b0e' : '#2d2824');
+    for (let x = -pierOff - pierStep; x < width + pierStep; x += pierStep) {
+      ctx.fillRect(x, horizonY - 34, 11, 36);
+      ctx.fillRect(x - 42, horizonY - 38, 108, 7);
+    }
+
     // Ground strip behind road
-    ctx.fillStyle = state.weather === 'sandstorm' ? '#5c3618' : (state.isNight ? '#11161f' : '#282d2f');
+    ctx.fillStyle = state.weather === 'sandstorm' ? '#5c3618' : (state.isNight ? '#11100e' : '#262320');
     ctx.fillRect(0, horizonY, width, height - horizonY);
   }
 
@@ -269,16 +342,47 @@
     ctx.fillRect(0, roadTop, width, roadH);
 
     // Shoulder guard line
-    ctx.fillStyle = 'rgba(220, 195, 110, 0.32)';
+    ctx.fillStyle = 'rgba(232, 155, 45, 0.36)';
     ctx.fillRect(0, roadTop + 2, width, 2);
+
+    // Reflective cat's-eye road studs
+    const studStep = 84;
+    const studOff = scroll % studStep;
+    for (let x = -studOff - studStep; x < width + studStep; x += studStep) {
+      ctx.fillStyle = state.isNight
+        ? (state.weather === 'bloodmoon' ? 'rgba(248, 113, 113, 0.85)' : 'rgba(246, 196, 107, 0.78)')
+        : 'rgba(214, 198, 165, 0.36)';
+      ctx.fillRect(x, roadTop + 5, 5, 2.5);
+    }
 
     // Scrolling dashed center lane
     const laneY = roadTop + roadH * 0.56;
     const dashStep = 76;
     const offset = scroll % dashStep;
-    ctx.fillStyle = 'rgba(235, 220, 165, 0.55)';
+    ctx.fillStyle = 'rgba(235, 208, 148, 0.54)';
     for (let x = -offset - dashStep; x < width + dashStep; x += dashStep) {
       ctx.fillRect(x, laneY, 38, 4);
+    }
+
+    // Chinese Expressway Overhead Steel Gantry Signs
+    const gantryStep = 780;
+    const gantryOff = (scroll * 0.72) % gantryStep;
+    const curZone = Engine.getZone(state.distanceKm);
+    const isAbyss = state.distanceKm >= 2600;
+    const shortCn = (curZone.cn || '序列公路').slice(0, 6);
+    for (let x = -gantryOff - gantryStep; x < width + gantryStep; x += gantryStep) {
+      const baseY = roadTop + 2;
+      ctx.fillStyle = '#36312d';
+      ctx.fillRect(x, baseY - 104, 5, 104);
+      ctx.fillRect(x - 16, baseY - 104, 92, 4);
+      ctx.fillStyle = isAbyss ? '#4c1116' : '#143825';
+      ctx.fillRect(x - 8, baseY - 116, 78, 22);
+      ctx.strokeStyle = isAbyss ? 'rgba(248, 113, 113, 0.72)' : 'rgba(235, 240, 232, 0.68)';
+      ctx.lineWidth = 1.2;
+      ctx.strokeRect(x - 8, baseY - 116, 78, 22);
+      ctx.fillStyle = isAbyss ? '#fecaca' : '#f1f5f0';
+      ctx.font = 'bold 9.5px "Songti SC", Georgia, serif';
+      ctx.fillText(`◄ ${shortCn}`, x - 2, baseY - 102);
     }
 
     // Roadside kilometer signposts
@@ -286,14 +390,14 @@
     const signOff = (scroll * 0.92) % signStep;
     for (let x = -signOff - signStep; x < width + signStep; x += signStep) {
       const baseY = roadTop + 4;
-      ctx.fillStyle = '#475569';
+      ctx.fillStyle = '#524940';
       ctx.fillRect(x, baseY - 26, 2.5, 26);
-      ctx.fillStyle = '#0e7490';
+      ctx.fillStyle = isAbyss ? '#5a161b' : '#18402b';
       ctx.fillRect(x - 16, baseY - 36, 36, 12);
-      ctx.strokeStyle = 'rgba(226, 232, 240, 0.55)';
+      ctx.strokeStyle = 'rgba(239, 231, 218, 0.55)';
       ctx.lineWidth = 1;
       ctx.strokeRect(x - 16, baseY - 36, 36, 12);
-      ctx.fillStyle = '#f8fafc';
+      ctx.fillStyle = '#f8f3ea';
       ctx.font = 'bold 8px Consolas, monospace';
       const approxKm = Math.min(Data.GOAL_KM, Math.round(state.distanceKm));
       ctx.fillText(`KM${approxKm}`, x - 13, baseY - 27);
@@ -382,9 +486,26 @@
     ctx.arc(x + w * 0.22, y + 2, 4.5, 0, Math.PI * 2);
     ctx.arc(x + w * 0.78, y + 2, 4.5, 0, Math.PI * 2);
     ctx.fill();
-    // Taillights
-    ctx.fillStyle = '#ef4444';
-    ctx.fillRect(x - 1, y - h + 10, 3, 4);
+    // Haunting crimson taillights + trailing fog haze
+    const tx = x - 1;
+    const ty = y - h + 12;
+    const tlGlow = ctx.createRadialGradient(tx, ty, 1, tx, ty, night ? 26 : 14);
+    tlGlow.addColorStop(0, 'rgba(255, 65, 65, 0.95)');
+    tlGlow.addColorStop(0.35, 'rgba(220, 38, 38, 0.45)');
+    tlGlow.addColorStop(1, 'rgba(185, 28, 28, 0)');
+    ctx.fillStyle = tlGlow;
+    ctx.beginPath();
+    ctx.arc(tx, ty, night ? 26 : 14, 0, Math.PI * 2);
+    ctx.fill();
+    if (night) {
+      const haze = ctx.createLinearGradient(tx, ty, tx - 38, ty);
+      haze.addColorStop(0, 'rgba(239, 68, 68, 0.34)');
+      haze.addColorStop(1, 'rgba(239, 68, 68, 0)');
+      ctx.fillStyle = haze;
+      ctx.fillRect(tx - 38, ty - 5, 38, 10);
+    }
+    ctx.fillStyle = '#ff4d4f';
+    ctx.fillRect(x - 1, y - h + 10, 3.5, 4.5);
     if (night) {
       const hg = ctx.createLinearGradient(x + w, y - 4, x + w + 55, y - 4);
       hg.addColorStop(0, 'rgba(255, 244, 196, 0.42)');
@@ -413,29 +534,39 @@
     ctx.translate(x, y);
     if (narrow) ctx.scale(0.84, 0.84);
 
-    // DS7-9 Godhood Halo Aura!
-    if (state.sequenceLevel >= 7) {
+    const pw = Engine.getPlayerPathway(state);
+    const pwColor = pw && pw.color ? pw.color : '#e89b2d';
+
+    // Pathway resonance aura (DS1+) & DS7-9 Godhood Halo Aura
+    if (state.sequenceLevel >= 1) {
       const isGod = state.sequenceLevel >= 9;
-      const haloR = isGod ? 115 : 88;
-      const hg = ctx.createRadialGradient(0, -24, 16, 0, -24, haloR);
+      const isHigh = state.sequenceLevel >= 7;
+      const haloR = isGod ? 118 : (isHigh ? 90 : 54);
+      const hg = ctx.createRadialGradient(0, -24, 10, 0, -24, haloR);
       if (isGod) {
-        hg.addColorStop(0, 'rgba(251, 191, 36, 0.44)');
-        hg.addColorStop(0.55, 'rgba(239, 68, 68, 0.2)');
-        hg.addColorStop(1, 'rgba(251, 191, 36, 0)');
+        hg.addColorStop(0, 'rgba(246, 196, 107, 0.46)');
+        hg.addColorStop(0.55, 'rgba(224, 49, 49, 0.22)');
+        hg.addColorStop(1, 'rgba(246, 196, 107, 0)');
       } else {
-        hg.addColorStop(0, 'rgba(167, 139, 250, 0.34)');
-        hg.addColorStop(0.55, 'rgba(34, 211, 238, 0.16)');
-        hg.addColorStop(1, 'rgba(167, 139, 250, 0)');
+        ctx.save();
+        ctx.globalAlpha = isHigh ? 0.32 : 0.14;
+        hg.addColorStop(0, pwColor);
+        hg.addColorStop(1, 'rgba(0, 0, 0, 0)');
+        ctx.fillStyle = hg;
+        ctx.beginPath();
+        ctx.arc(0, -24, haloR, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
       }
-      ctx.fillStyle = hg;
-      ctx.beginPath();
-      ctx.arc(0, -24, haloR, 0, Math.PI * 2);
-      ctx.fill();
       if (isGod) {
-        ctx.strokeStyle = `rgba(251, 191, 36, ${0.42 + 0.2 * Math.sin(animTime * 3)})`;
+        ctx.fillStyle = hg;
+        ctx.beginPath();
+        ctx.arc(0, -24, haloR, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = `rgba(246, 196, 107, ${0.46 + 0.2 * Math.sin(animTime * 3)})`;
         ctx.lineWidth = 2;
         ctx.beginPath();
-        ctx.arc(0, -24, 72 + Math.sin(animTime * 2) * 3, 0, Math.PI * 2);
+        ctx.arc(0, -24, 74 + Math.sin(animTime * 2) * 3, 0, Math.PI * 2);
         ctx.stroke();
       }
     }
@@ -469,12 +600,12 @@
     ctx.ellipse(0, 10, shW, 5.5, 0, 0, Math.PI * 2);
     ctx.fill();
 
-    // Headlight beam at night for tier >= 2
+    // Headlight beam at night for tier >= 2 (sodium/halogen -> spectral teal System beam)
     if (state.isNight && tier >= 2) {
       const hlX = 28 + tier * 5;
-      const beam = ctx.createLinearGradient(hlX, -14, hlX + 150, -14);
-      beam.addColorStop(0, tier >= 5 ? 'rgba(103, 232, 249, 0.45)' : 'rgba(254, 240, 138, 0.42)');
-      beam.addColorStop(1, 'rgba(254, 240, 138, 0)');
+      const beam = ctx.createLinearGradient(hlX, -14, hlX + 155, -14);
+      beam.addColorStop(0, tier >= 4 ? 'rgba(94, 234, 212, 0.46)' : 'rgba(253, 212, 128, 0.46)');
+      beam.addColorStop(1, 'rgba(253, 212, 128, 0)');
       ctx.fillStyle = beam;
       ctx.beginPath();
       ctx.moveTo(hlX, -18);
@@ -613,6 +744,24 @@
       ctx.beginPath(); ctx.moveTo(66, -42); ctx.lineTo(80, -14); ctx.lineTo(66, -4); ctx.closePath(); ctx.fill();
     }
 
+    // Glowing orange cigarette ember for Yên Chi Sứ Đồ / active smoke skill
+    if (state.pathwayId === 'smoke' || state.smokeVeilHours > 0) {
+      const ex = tier <= 1 ? (tier === 0 ? 6 : 10) : (tier === 2 ? 18 : (tier === 3 ? 22 : (tier === 4 ? 36 : 46)));
+      const ey = tier <= 1 ? -32 : -29;
+      const emberPulse = 0.65 + 0.35 * Math.sin(animTime * 5.2);
+      const eg = ctx.createRadialGradient(ex, ey, 0.5, ex, ey, 6.5);
+      eg.addColorStop(0, `rgba(255, 150, 50, ${emberPulse})`);
+      eg.addColorStop(1, 'rgba(255, 90, 20, 0)');
+      ctx.fillStyle = eg;
+      ctx.beginPath();
+      ctx.arc(ex, ey, 6.5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#ffedd5';
+      ctx.beginPath();
+      ctx.arc(ex, ey, 1.3, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
     ctx.restore();
   }
 
@@ -661,11 +810,30 @@
     const reach = Math.min(width * 0.56, width * (0.11 + Math.max(0, gap - 25) * 0.0062));
 
     const g = ctx.createLinearGradient(0, 0, reach, 0);
-    g.addColorStop(0, `rgba(12, 18, 24, ${Math.min(0.95, 0.72 + gap * 0.003)})`);
-    g.addColorStop(0.55, `rgba(38, 48, 56, ${Math.min(0.75, mistStrength + gap * 0.0045)})`);
-    g.addColorStop(1, 'rgba(38, 48, 56, 0)');
+    g.addColorStop(0, `rgba(12, 11, 10, ${Math.min(0.95, 0.72 + gap * 0.003)})`);
+    g.addColorStop(0.55, `rgba(42, 40, 38, ${Math.min(0.75, mistStrength + gap * 0.0045)})`);
+    g.addColorStop(1, 'rgba(42, 40, 38, 0)');
     ctx.fillStyle = g;
     ctx.fillRect(0, 0, reach, height);
+
+    // 3 layered rolling mist waves along the left creeping boundary
+    for (let layer = 0; layer < 3; layer++) {
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      const baseR = reach * (0.62 + layer * 0.22);
+      for (let y = 0; y <= height; y += 22) {
+        const wave = Math.sin(animTime * (0.8 + layer * 0.35) + y * 0.025 + layer * 2.1) * (12 + layer * 5);
+        ctx.lineTo(Math.max(12, baseR + wave), y);
+      }
+      ctx.lineTo(0, height);
+      ctx.closePath();
+      ctx.fillStyle = layer === 0
+        ? `rgba(18, 16, 15, ${0.34 + gap * 0.002})`
+        : (layer === 1
+          ? `rgba(54, 52, 50, ${0.18 + mistStrength * 0.3})`
+          : `rgba(110, 106, 102, ${0.1 + mistStrength * 0.18})`);
+      ctx.fill();
+    }
 
     // Subtle eldritch eyes peering out when straggling
     if (gap >= 50) {
@@ -727,6 +895,26 @@
           : `rgba(203, 213, 225, ${p.alpha * 0.25})`;
         ctx.fillRect(p.x, p.y, isSand ? p.size * 3.8 : p.size * 5.2, isSand ? p.size * 0.9 : p.size * 1.8);
       }
+    }
+
+    // Ambient ash / Blood-Moon / Abyss / DS7+ drifting embers
+    const fiery = state.weather === 'bloodmoon' || state.distanceKm >= 2600 || state.sequenceLevel >= 7;
+    const emberLimit = width < 500 ? Math.min(14, embers.length) : embers.length;
+    for (let i = 0; i < emberLimit; i++) {
+      const e = embers[i];
+      e.x += e.vx * dt;
+      e.y += e.vy * dt + Math.sin(animTime * 2 + e.phase) * 8 * dt;
+      if (e.x < -10) { e.x = width + 10; e.y = Math.random() * height; }
+      if (e.y < -10) { e.y = height + 5; e.x = Math.random() * width; }
+      const flicker = 0.45 + 0.5 * Math.sin(animTime * 5 + e.phase);
+      ctx.fillStyle = fiery
+        ? (state.sequenceLevel >= 9 && i % 2 === 0
+          ? `rgba(246, 196, 107, ${flicker * 0.72})`
+          : `rgba(248, 113, 113, ${flicker * 0.65})`)
+        : `rgba(186, 176, 162, ${flicker * 0.25})`;
+      ctx.beginPath();
+      ctx.arc(e.x, e.y, fiery ? e.r : e.r * 0.75, 0, Math.PI * 2);
+      ctx.fill();
     }
 
     // Smoke emitter during Yên Ẩn or manual puff

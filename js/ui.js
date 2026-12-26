@@ -28,7 +28,7 @@
     const inline = $('toastText');
     if (inline) {
       inline.textContent = msg;
-      inline.style.color = color || '#22d3ee';
+      inline.style.color = color || '#f6c46b';
       clearTimeout(toastTimer);
       toastTimer = setTimeout(() => { inline.textContent = ''; }, 3000);
     }
@@ -36,7 +36,7 @@
     if (container) {
       const card = document.createElement('div');
       card.className = 'toast-card';
-      card.style.borderLeftColor = color || '#22d3ee';
+      card.style.borderLeftColor = color || '#e89b2d';
       card.textContent = msg;
       container.appendChild(card);
       while (container.children.length > 4) {
@@ -46,7 +46,7 @@
         if (card.parentNode) card.parentNode.removeChild(card);
       }, 3200);
     }
-    Canvas.addPopup(msg, color || '#67e8f9');
+    Canvas.addPopup(msg, color || '#f6c46b');
   }
 
   function updateBodyAtmosphere() {
@@ -55,6 +55,7 @@
     document.body.dataset.night = state.isNight ? 'true' : 'false';
     document.body.dataset.danger = state.convoyGap >= 65 ? 'true' : 'false';
     document.body.dataset.abyss = state.distanceKm >= 2600 ? 'true' : 'false';
+    document.body.dataset.godhood = state.sequenceLevel >= 9 ? 'true' : 'false';
   }
 
   function updateTabBadges() {
@@ -313,24 +314,32 @@
     const zPct = Math.min(100, Math.max(0, Math.round(((state.distanceKm - curZone.startKm) / zSpan) * 100)));
     $('activeZoneBanner').innerHTML = `
       <div>
-        <strong style="color:#a5f3fc">${curZone.name} <span class="muted">(${curZone.cn})</span></strong>${curZone.chapters ? ` <span class="buff-tag" style="font-size:10px">${escapeHtml(curZone.chapters)}</span>` : ''}
+        <strong style="color:#f6c46b">${curZone.name} <span class="muted zone-cn-serif">(${curZone.cn})</span></strong>${curZone.chapters ? ` <span class="buff-tag amber-tag" style="font-size:10px">${escapeHtml(curZone.chapters)}</span>` : ''}
         <div class="muted" style="margin-top:2px">${curZone.desc}</div>
       </div>
       <div style="text-align:right;flex-shrink:0">
-        <div class="mono-num" style="font-size:13px;font-weight:800;color:#67e8f9">${zPct}% khu vực</div>
+        <div class="mono-num" style="font-size:13px;font-weight:800;color:#e89b2d">${zPct}% khu vực</div>
         <div class="muted">Tốc độ đoàn: ${curZone.convoyPace} km/h</div>
       </div>
     `;
 
     const strip = $('zoneStrip');
-    strip.innerHTML = Data.ZONES.map(z => {
+    strip.innerHTML = Data.ZONES.map((z, idx) => {
       const done = state.distanceKm >= z.endKm;
       const cur = state.distanceKm >= z.startKm && state.distanceKm < z.endKm;
+      const numTag = String(idx + 1).padStart(2, '0');
       return `<div class="zone-chip ${done ? 'done' : (cur ? 'current' : '')}">
-        <strong>${done ? '✓ ' : ''}${z.name}</strong>
-        <div class="muted">${z.startKm}–${z.endKm} km</div>
+        <div class="zone-chip-head">
+          <span class="zone-idx mono-num">${done ? '✓' : numTag}</span>
+          <strong>${z.name}</strong>
+        </div>
+        <div class="muted mono-num">${z.startKm}–${z.endKm} km</div>
       </div>`;
     }).join('');
+    const curChip = strip.querySelector('.zone-chip.current');
+    if (curChip && strip.scrollWidth > strip.clientWidth) {
+      strip.scrollLeft = Math.max(0, curChip.offsetLeft - (strip.clientWidth / 2) + (curChip.clientWidth / 2));
+    }
 
     const filtered = state.log.filter(entry => {
       if (activeLogFilter === 'all') return true;
@@ -1064,8 +1073,12 @@
       const btn = document.createElement('button');
       btn.className = 'choice-btn';
       btn.disabled = !ok;
-      btn.innerHTML = `<div class="choice-main">${escapeHtml(labelText)}</div>
-        <div class="choice-sub">${escapeHtml(subText)}${!ok ? ' — (Chưa đủ điều kiện)' : ''}</div>`;
+      const idxLabel = String(idx + 1).padStart(2, '0');
+      btn.innerHTML = `<span class="choice-num mono-num">${idxLabel}</span>
+        <div class="choice-body">
+          <div class="choice-main">${escapeHtml(labelText)}</div>
+          <div class="choice-sub">${escapeHtml(subText)}${!ok ? ' — (Chưa đủ điều kiện)' : ''}</div>
+        </div>`;
       btn.onclick = () => {
         const res = Engine.applyEventChoice(state, idx);
         if (!res.ok) {
@@ -1157,12 +1170,28 @@
     }
     const tag = (e.target && e.target.tagName) || '';
     if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+    if (!$('outcomeModal').classList.contains('hidden')) {
+      if (e.key === 'Enter' || e.code === 'Space') {
+        e.preventDefault();
+        $('btnOutcomeOk').click();
+      }
+      return;
+    }
+    if (!$('eventModal').classList.contains('hidden')) {
+      if (/^[1-9]$/.test(e.key)) {
+        const idx = Number(e.key) - 1;
+        const btns = $('evChoices').querySelectorAll('.choice-btn');
+        if (btns[idx] && !btns[idx].disabled) {
+          e.preventDefault();
+          btns[idx].click();
+        }
+      }
+      return;
+    }
     if (!state.started || state.gameOver) return;
     if (!$('introModal').classList.contains('hidden')) return;
     if (!$('codexModal').classList.contains('hidden')) return;
     if (!$('gameMenuModal').classList.contains('hidden')) return;
-    if (!$('eventModal').classList.contains('hidden')) return;
-    if (!$('outcomeModal').classList.contains('hidden')) return;
 
     const k = e.key.toLowerCase();
     if (e.code === 'Space') {
