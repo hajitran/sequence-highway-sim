@@ -458,7 +458,8 @@
     const pwSpeedBonus = (getPlayerPathway(state).bonuses || {}).speedBonus || 0;
     const cvSpeedBonus = (getPlayerConvoy(state).bonuses || {}).speedBonus || 0;
     const whaleSpeedBonus = state.oddities && state.oddities.empty_whale_scale !== undefined ? 0.1 : 0;
-    if (pwSpeedBonus || cvSpeedBonus || whaleSpeedBonus) speed *= (1 + pwSpeedBonus + cvSpeedBonus + whaleSpeedBonus);
+    const buddhaSpeedBonus = state.oddities && state.oddities.ghost_buddha_relic !== undefined ? 0.12 : 0;
+    if (pwSpeedBonus || cvSpeedBonus || whaleSpeedBonus || buddhaSpeedBonus) speed *= (1 + pwSpeedBonus + cvSpeedBonus + whaleSpeedBonus + buddhaSpeedBonus);
     if (state.sequenceLevel >= 9) speed *= 1.18;
     else if (state.sequenceLevel >= 7) speed *= 1.08;
 
@@ -897,7 +898,12 @@
       state.kp = Math.max(0, state.kp + deltaKp);
       if (deltaKp > 0) state.totalKpEarned += deltaKp;
     }
-    if (eff.hp) state.hp = clamp(state.hp + eff.hp, 0, 100);
+    if (eff.hp) {
+      const hpDelta = (eff.hp < 0 && state.oddities && state.oddities.ghost_buddha_relic !== undefined)
+        ? Math.round(eff.hp * 0.75)
+        : eff.hp;
+      state.hp = clamp(state.hp + hpDelta, 0, 100);
+    }
     if (eff.sanity) state.sanity = clamp(state.sanity + eff.sanity, 0, 100);
     if (eff.stamina) state.stamina = clamp(state.stamina + eff.stamina, 0, 100);
     const scavMult = (ev.category === 'scavenge' ? (hasAllyPerk(state, 'tieshi') ? 1.25 : 1.0) * (1 + ((getPlayerPathway(state).bonuses || {}).scavengeBonus || 0) + ((getPlayerConvoy(state).bonuses || {}).scavengeBonus || 0)) : 1.0);
@@ -1141,6 +1147,7 @@
       if (state.oddities.empty_whale_scale !== undefined) talkers.push('empty_whale_scale');
       if (state.oddities.vending_coin !== undefined) talkers.push('vending_coin');
       if (state.oddities.demon_bracelet !== undefined) talkers.push('demon_bracelet');
+      if (state.oddities.ghost_buddha_relic !== undefined) talkers.push('ghost_buddha_relic');
       if (talkers.length > 0 && Math.random() < 0.32) {
         const oid = talkers[Math.floor(Math.random() * talkers.length)];
         const odef = Data.ODDITIES.find(o => o.id === oid);

@@ -216,7 +216,20 @@
       '<circle cx="27.4" cy="24.2" r="2.7" fill="#0f090a" stroke="#fca5a5" stroke-width="0.9"/><circle cx="27.4" cy="24.2" r="1.2" fill="#ef4444"/>' +
       '<circle cx="20" cy="28.5" r="2.7" fill="#0f090a" stroke="#fca5a5" stroke-width="0.9"/><circle cx="20" cy="28.5" r="1.2" fill="#ef4444"/>' +
       '<circle cx="12.6" cy="24.2" r="2.7" fill="#0f090a" stroke="#fca5a5" stroke-width="0.9"/><circle cx="12.6" cy="24.2" r="1.2" fill="#ef4444"/>' +
-      '<circle cx="12.6" cy="15.8" r="2.7" fill="#0f090a" stroke="#fca5a5" stroke-width="0.9"/><circle cx="12.6" cy="15.8" r="1.2" fill="#ef4444"/>'
+      '<circle cx="12.6" cy="15.8" r="2.7" fill="#0f090a" stroke="#fca5a5" stroke-width="0.9"/><circle cx="12.6" cy="15.8" r="1.2" fill="#ef4444"/>',
+
+    ghost_buddha_relic:
+      '<circle cx="20" cy="20" r="17" fill="#1b0d0b" stroke="#991b1b" stroke-width="1.4" stroke-dasharray="3 2.5"/>' +
+      '<path d="M10 11 L13 18 M30 11 L27 18 M20 4.5 L20 9.5" stroke="#09090b" stroke-width="2.6" stroke-linecap="round"/>' +
+      '<path d="M10 11 L13 18 M30 11 L27 18 M20 4.5 L20 9.5" stroke="#ef4444" stroke-width="0.9" stroke-linecap="round"/>' +
+      '<path d="M7.5 23 L10.5 14 L12.8 18 L11 26 Z" fill="#7c2d12" stroke="#fca5a5" stroke-width="0.9" stroke-linejoin="round"/>' +
+      '<path d="M32.5 23 L29.5 14 L27.2 18 L29 26 Z" fill="#7c2d12" stroke="#fca5a5" stroke-width="0.9" stroke-linejoin="round"/>' +
+      '<ellipse cx="20" cy="20" rx="8.5" ry="10.2" fill="#7f2b1e" stroke="#f59e0b" stroke-width="1.3"/>' +
+      '<path d="M14 29 Q20 35 26 29 L29 35 H11 Z" fill="#5b1e16" stroke="#fde68a" stroke-width="1" stroke-linejoin="round"/>' +
+      '<circle cx="16.4" cy="18.6" r="2.2" fill="none" stroke="#ffffff" stroke-width="1.5"/>' +
+      '<circle cx="23.6" cy="18.6" r="2.2" fill="none" stroke="#ffffff" stroke-width="1.5"/>' +
+      '<path d="M17.5 24.4 Q20 23.2 22.5 24.4" fill="none" stroke="#fde68a" stroke-width="1.2" stroke-linecap="round"/>' +
+      '<circle cx="20" cy="14" r="1.4" fill="#fbbf24"/><path d="M18.2 31.5 H21.8 M20 30 V33.5" stroke="#09090b" stroke-width="1.3" stroke-linecap="round"/>'
   };
 
   const FALLBACK_ICON =

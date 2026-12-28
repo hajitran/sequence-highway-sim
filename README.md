@@ -1,6 +1,6 @@
 # Chuỗi Lộ Trình: Đừng Tụt Lại! (序列公路：不要掉队！)
 
-Game mô phỏng sinh tồn hậu tận thế trên trình duyệt, lấy cảm hứng từ tiểu thuyết **《序列公路：不要掉队！》** (*Sơn Hải Hô Khiếu*) — bám sát cốt truyện tới **Chương 1787** và mở rộng theo đúng văn phong tác giả thẳng lên **Danh Sách 9 (Thành Thần) & bóng dáng Danh Sách 0**!
+Game mô phỏng sinh tồn hậu tận thế trên trình duyệt, lấy cảm hứng từ tiểu thuyết **《序列公路：不要掉队！》** (*Sơn Hải Hô Khiếu*) — bám sát cốt truyện tới **Chương 1792** và mở rộng theo đúng văn phong tác giả thẳng lên **Danh Sách 9 (Thành Thần) & bóng dáng Danh Sách 0**!
 
 > **Chơi trực tuyến (GitHub Pages):** https://hajitran.github.io/sequence-highway-sim/
 
@@ -8,7 +8,11 @@ Game mô phỏng sinh tồn hậu tận thế trên trình duyệt, lấy cảm 
 - **🎲 Random Con Đường:** Tự **đặt tên nhân vật** (hoặc bấm **🎲 Tên** gợi ý nhanh từ 12 tên; để trống sẽ tự đặt), sau đó quay ngẫu nhiên **46 Con Đường Siêu Phàm** theo đúng tỉ lệ nguyên tác (`Phổ Thông 46% · Hiếm 30% · Cực Hiếm 18% · Truyền Thuyết & Cấm Kỵ 6%`) **cùng 13 Đoàn Xe nguyên tác** (*Công Bằng, Quang Minh, Mục Dương Nhân, Hạnh Phúc Nhất Gia Nhân, Khô Lâu, Bạch Hùng, Rajdhani, Hí Ban Tận Thế, Hoạt Thi, Lang Quần, Dũng Giả, Cầu Hoạt · Thập Hoang Giả, Mạt Nhật Cuồng Tưởng Giả*). Hội thoại, sự kiện và kỹ năng tự động thích ứng theo tên nhân vật và con đường đã quay được.
 - **🚬 Chơi Theo Trần Dã:** Khóa chính tuyến nguyên tác — nhân vật **Trần Dã**, con đường **Yên Chi Sứ Đồ** (`Yên Đồ → Vụ Chướng Sư` rồi rẽ 3 nhánh DS3: *Huyết Nguyệt Chi Chủ*, *Mê Vụ Chi Chủ*, *Yên Chi Sứ Đồ*), xuất phát cùng **Đoàn Xe Công Bằng** (`公平车队`).
 
-## Tính năng nổi bật (v5.7)
+## Tính năng nổi bật (v5.8)
+- **Cập nhật nguyên tác mới nhất Ch.1788 → Ch.1792 · Rơi xuống Tầng 4 (v5.8 — 178 sự kiện · 23 Kỳ Vật):**
+  - **3 cốt truyện chính & 2 sự kiện ngẫu nhiên mới:** *Tứ Đại Phòng Tuyến & Công Xưởng Chiến Trường Bác Sĩ Hề (Ch.1788)*, *Quỷ Vệ Nhất Tuyến Lô (Lưu Tinh Chùy) & Lão Tam Tử Trận (Ch.1789–1790)*, *Tân Nhân Loại 001 Quỷ Phật xuất lồng, Phạm Hòe đăng DS6 & Đồng Hồ 03:59:59 Tầng 4 (Ch.1791–1792)*, cùng *Lưu Tinh Chùy Năm Đầu* và *Bàn Mổ Chiến Trường*.
+  - **Kỳ Vật thứ 23 + Icon SVG độc bản:** **`#00901 Phù Ấn Quỷ Phật` → `#00108 Quỷ Phật Kim Thân Ấn`** (+12% tốc độ xe & giảm 25% sát thương HP từ sự kiện chiến đấu), đi kèm icon SVG vẽ tay riêng trong `js/oddity-icons.js`.
+  - **Cập nhật vùng đất, NPC & Radio:** Vùng 12 nâng lên **`Ch.1716–1792` (Tầng 5 → Tầng 4)**; NPC `Từ Uyển & Lão Phạm (Phạm Hòe)` lên **`DS6`**; bổ sung 2 bản tin **FM 103.0** mới về Quỷ Phật và Phạm Hòe.
 - **22 Icon SVG vẽ tay riêng cho từng Kỳ Vật & tối ưu menu gọn không cần cuộn (v5.7):**
   - **22 Icon SVG độc bản (`js/oddity-icons.js`):** Thay toàn bộ emoji mặc định bằng 22 biểu tượng SVG sắc nét ở mọi độ phân giải, bám sát tông *Quốc Lộ Sương Mù · Đèn Hậu Huyết Nguyệt* (chạy offline 100%, không dùng `<defs>` ID trùng lặp): `#00001 Hắc Vô Thường`, `#00002 Mảnh Thần Cách`, `#00049 Hắc Tâm`, `Chấp Niệm 0213`, `Bách Quỷ Thực`, `Quái Vật Bán Tải`, `Radio #01257`, `Ngạ Quỷ Đạo`, `Tăng Ác`, `Đèn Lồng Tị Vụ`, `Kẹp Tóc Bướm`, `Bật Lửa Não Yêu Đương`, `Kính Râm Ưa Sạch Sẽ`, `Xu #00006`, `Vảy Không Kình #00009`, `Huyết Lệ Tử Thần`, `Diệt Sinh Đao`, `Thi Tán`, `Thiếu Nữ Ác Ma Thủ Hộ`, `Hỏa Long Kiếm`, `Vô Thanh Đích Tiêu Thất`, `Thực Tủy Lục Đồng`. Hiển thị trong khung phẩm cấp (thường / vàng / tím Top 1000 / đỏ Huyền Thoại) ở thẻ Kỳ Vật, tóm tắt xe và màn hình kết thúc.
   - **Tối ưu gọn toàn bộ thanh chỉ số & menu:** Thu gọn `canvas` (`282px → 204px`), `top-hud`, `action-bar`, chuyển **Chỉ Số Sinh Tồn** sang lưới **2 cột** và **Tài Nguyên** sang lưới **3 cột**, siết gọn **Phương Tiện & Trạng Thái**, `.intro-card` và `.game-menu-grid` (**3 cột**) — xem trọn toàn bộ chỉ số, KP, tài nguyên, xe và buff trên 1 màn hình desktop mà không cần kéo xuống.

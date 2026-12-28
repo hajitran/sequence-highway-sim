@@ -35,12 +35,12 @@ const missingIds = idRefs.filter(id => !dynamicIds.has(id) && !htmlSrc.includes(
 assert.deepStrictEqual(missingIds, [], `Missing DOM IDs in index.html: ${missingIds.join(', ')}`);
 console.log(`   DOM ID parity OK (${idRefs.length} refs checked)`);
 
-console.log('1) Testing counts: 4500km, 15 zones, 22 oddities, 73 story, 100 random (173 events)...');
+console.log('1) Testing counts: 4500km, 15 zones, 23 oddities, 76 story, 102 random (178 events)...');
 assert.strictEqual(Data.GOAL_KM, 4500);
 assert.strictEqual(Data.ZONES.length, 15);
-assert.strictEqual(Data.ODDITIES.length, 22);
-assert.strictEqual(Data.STORY_EVENTS.length, 73);
-assert.strictEqual(Data.RANDOM_EVENTS.length, 100);
+assert.strictEqual(Data.ODDITIES.length, 23);
+assert.strictEqual(Data.STORY_EVENTS.length, 76);
+assert.strictEqual(Data.RANDOM_EVENTS.length, 102);
 assert.ok(Data.STORY_EVENTS.some(e => e.id === 'story_my_script_1787'), 'Ch.1787 climax event must exist');
 for (const keyId of ['story_sky_colosseum_880', 'story_chenye_death_fear_738', 'story_white_sedan_1500', 'story_sky_burning_madness_1646', 'story_sword_tribulation_nana_528', 'story_hundred_ghost_study_795', 'story_human_spark_1185']) {
   assert.ok(Data.STORY_EVENTS.some(e => e.id === keyId), `Missing story event: ${keyId}`);
@@ -121,7 +121,7 @@ for (const bid of ['mist', 'ash', 'bloodmoon']) {
   assertNoNaN(st, `branch:${bid}`);
 }
 
-console.log('4) Testing all 22 Oddities & variants forging & max ranking (#00088, #00199, #00006, #00009, #00399)...');
+console.log('4) Testing all 23 Oddities & variants forging & max ranking (#00088, #00199, #00006, #00009, #00108, #00399)...');
 let st = Engine.createInitialState('normal');
 st.kp = 900000;
 st.anomalyMat = 300;
@@ -132,7 +132,8 @@ for (const odd of Data.ODDITIES) {
     assert.ok(Engine.forgeOrUpgradeOddity(st, odd.id).ok, `Failed upgrade ${odd.id}`);
   }
 }
-assert.strictEqual(Object.keys(st.oddities).length, 22);
+assert.strictEqual(Object.keys(st.oddities).length, 23);
+assert.strictEqual(st.oddities.ghost_buddha_relic, 1, 'ghost_buddha_relic max rank #00108');
 assert.strictEqual(st.oddities.baiguishi, 3, 'baiguishi max rank #00088');
 assert.strictEqual(st.oddities.pickup, 5, 'pickup max rank #00199');
 assert.strictEqual(st.oddities.crossbow, 4, 'crossbow max rank #00399');
@@ -188,7 +189,7 @@ console.log('5) Testing lore linkages (branch story, Zengwu sacrifice, ally perk
   }
 }
 
-console.log('6) Exhaustive test across ALL 73 story + 100 random = 173 events...');
+console.log('6) Exhaustive test across ALL 76 story + 102 random = 178 events...');
 const allEvents = [...Data.STORY_EVENTS, ...Data.RANDOM_EVENTS];
 for (const ev of allEvents) {
   ev.choices.forEach((choice, idx) => {
@@ -600,7 +601,45 @@ console.log('16) Testing v5.7 custom SVG oddity icons & compact layout invariant
   assert.ok(cssSrcV57.includes('grid-template-columns: repeat(3, minmax(0, 1fr))'), 'Compact 3-col res-grid missing');
   assert.ok(cssSrcV57.includes('.oddity-ico-box') && cssSrcV57.includes('minmax(0, 1fr)'), 'Oddity icon box or grid containment missing');
   const htmlSrcV57 = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
-  assert.ok(htmlSrcV57.includes('js/oddity-icons.js?v=5.7'), 'index.html must load oddity-icons.js?v=5.7');
+  assert.ok(htmlSrcV57.includes('js/oddity-icons.js?v=5.8'), 'index.html must load oddity-icons.js?v=5.8');
 }
 
-console.log('ALL TESTS PASSED! (v5.7: 22 custom SVG oddity icons, compact zero-scroll layout, 173 events, 13 convoys, 15 zones, 46 pathways DS1-9, rich-text & canonical lore verified)');
+console.log('17) Testing v5.8 Ch.1788–1792 update (Quỷ Phật, Nhất Tuyến Lô, Phạm Hòe DS6, Tầng 4)...');
+{
+  const allEvs = [...Data.STORY_EVENTS, ...Data.RANDOM_EVENTS];
+  for (const id of [
+    'story_clown_field_factory_1788',
+    'story_one_line_skull_laosan_1790',
+    'story_ghost_buddha_4th_layer_1792',
+    'anom_five_head_onelineskull_1792',
+    'convoy_clown_surgery_draft_1788'
+  ]) {
+    assert.ok(allEvs.some(e => e.id === id), `Missing v5.8 event: ${id}`);
+  }
+  const z12 = Data.ZONES.find(z => z.id === 'eighteen_hell');
+  assert.strictEqual(z12.chapters, 'Ch.1716–1792');
+  const fanNpc = Data.CONVOY_NPCS.find(n => n.id === 'xuwan_fan');
+  assert.ok(fanNpc.name.includes('Phạm Hòe') && fanNpc.role.includes('DS6'), 'xuwan_fan NPC must reflect Phạm Hòe DS6');
+
+  // Test ghost_buddha_relic live mechanics (+12% speed & -25% negative event HP damage)
+  const spBase = Engine.createInitialState('normal');
+  spBase.weather = 'sunny'; spBase.power = 100; spBase.stamina = 100; spBase.driveMode = 'cruise';
+  const baseSpd = Engine.getPlayerSpeed(spBase);
+  Engine.grantOddity(spBase, 'ghost_buddha_relic', 0);
+  const buddhaSpd = Engine.getPlayerSpeed(spBase);
+  assert.ok(buddhaSpd > baseSpd * 1.09, `ghost_buddha_relic speed bonus failed: ${baseSpd} -> ${buddhaSpd}`);
+
+  const dmgBase = Engine.createInitialState('normal');
+  dmgBase.hp = 100;
+  dmgBase.activeEvent = { id: 't_dmg', category: 'anomaly', choices: [{ label: 'Test', effect: { hp: -20 }, result: 'Ouch' }] };
+  Engine.applyEventChoice(dmgBase, 0);
+  const dmgBuddha = Engine.createInitialState('normal');
+  dmgBuddha.hp = 100;
+  Engine.grantOddity(dmgBuddha, 'ghost_buddha_relic', 0);
+  dmgBuddha.activeEvent = { id: 't_dmg', category: 'anomaly', choices: [{ label: 'Test', effect: { hp: -20 }, result: 'Ouch' }] };
+  Engine.applyEventChoice(dmgBuddha, 0);
+  assert.strictEqual(dmgBase.hp, 80);
+  assert.strictEqual(dmgBuddha.hp, 85);
+}
+
+console.log('ALL TESTS PASSED! (v5.8: Ch.1792 Layer 4, 23 oddities & custom SVG icons, compact layout, 178 events, 13 convoys, 15 zones, 46 pathways DS1-9 verified)');

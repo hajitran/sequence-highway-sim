@@ -149,22 +149,22 @@
     },
     {
       id: 'eighteen_hell',
-      name: 'Thập Bát Tầng Địa Ngục · Tầng 5',
-      cn: '十八层地狱 · 第五层',
-      chapters: 'Ch.1716–1787',
+      name: 'Thập Bát Tầng Địa Ngục · Tầng 5 → 4',
+      cn: '十八层地狱 · 第五层→第四层',
+      chapters: 'Ch.1716–1792',
       startKm: 2820,
       endKm: 3150,
       convoyPace: 74,
       anomalyRate: 0.16,
       sandstormChance: 0.0,
       mistChance: 0.45,
-      desc: 'Thành Phố Cơ Giới rơi thẳng xuống Thị Trấn Hương Xuyên (Tầng 5)! Đếm ngược dừng ở 04:01:16 — phía trước là Vụ Hải Cố Nhân, Lạc Diệp Cự Nhân, Chiêm Lỗi dẫn trăm sói và Lão Phạm trấn giữ hướng Đông!'
+      desc: 'Thành Phố Cơ Giới rơi từ Tầng 5 (Hương Xuyên) xuống Tầng 4 (03:59:59)! Quả Trứng Thu Thần lấp ló tầng mây — phía trước là Nhất Tuyến Lô 5 đầu, Tân Nhân Loại 001 Quỷ Phật, Tề Thất tung át chủ bài và Phạm Hòe đăng lâm Danh Sách 6!'
     },
     {
       id: 'autumn_winter_palace',
       name: 'Thu & Đông Quỷ Thần Điện',
       cn: '秋冬诡神殿 · 序列七',
-      chapters: 'Hậu Ch.1787 · DS7',
+      chapters: 'Hậu Ch.1792 · DS7',
       startKm: 3150,
       endKm: 3600,
       convoyPace: 78,
@@ -1270,6 +1270,18 @@
         { num: '#01888', rankVal: 1888, label: 'Huyết Nhục Vô Hạn Thương (Biến Thể)', kp: 3000, mat: 3, kpBonus: 0.3, quote: '"Băng đạn phồng lên đập thình thịch — 300 viên đạn xương sẵn sàng xả!"' }
       ],
       effect: 'Khẩu súng hút huyết nhục tự đúc đạn vô hạn! Tự hồi +2 Nỏ Tiễn mỗi đầu ngày.'
+    },
+    {
+      id: 'ghost_buddha_relic',
+      name: 'Phù Ấn Quỷ Phật (Tân Nhân Loại 001)',
+      cn: '诡佛黑符 · 新人类001',
+      icon: '☸️',
+      forgeable: true,
+      ranks: [
+        { num: '#00901', rankVal: 901, label: 'Phù Văn Đen Quỷ Phật', kp: 4600, mat: 3, kpBonus: 0.28, quote: '"Ái chà... lại có chút phiền phức rồi!" — Hai cánh tay chắp niệm trên thái dương Quỷ Phật.' },
+        { num: '#00108', rankVal: 108, label: 'Quỷ Phật Kim Thân Ấn (Biến Thể)', kp: 12500, mat: 5, kpBonus: 0.5, quote: '"Đôi chân Người Ếch nén lực bật tung — năm cú chiến phủ đập nát cả năm đầu Quỷ Vệ!"' }
+      ],
+      effect: 'Chế từ vật liệu Quỷ Vệ & phù văn đen của Quỷ Phật (Ch.1791–1792)! +12% tốc độ xe & giảm 25% sát thương HP từ sự kiện chiến đấu.'
     }
   ];
 
@@ -1342,14 +1354,14 @@
     },
     {
       id: 'xuwan_fan',
-      name: 'Từ Uyển & Lão Phạm',
-      role: 'Khí Công Đại Sư (Lão Phạm) & Thể Lai Quỷ Dị (Từ Uyển)',
-      cn: '徐婉 & 范老头',
+      name: 'Từ Uyển & Lão Phạm (Phạm Hòe)',
+      role: 'Khí Công Đại Sư DS6 (Phạm Hòe) & Thể Lai Quỷ Dị (Từ Uyển)',
+      cn: '徐婉 & 范槐 (范老头)',
       avatar: '🧬',
       initialAffinity: 10,
       perkTitle: 'Phá Thời Gian',
       perkDesc: 'Giảm 30% mất Tinh Thần ở Vực Thẳm (>= 2.600 km) & +1 HP/h khi cắm trại.',
-      desc: 'Lão Phạm mặt tỉnh bơ đẩy Bác Sĩ Hề làm lá chắn; Từ Uyển lai giữa thực vật, quỷ dị và người.'
+      desc: 'Phạm Hòe quát vang “Lão phu Phạm Hòe, hôm nay Danh Sách Sáu!” trấn giữ tuyến Đông; Từ Uyển lai giữa thực vật, quỷ dị và người.'
     }
   ];
 
@@ -1375,7 +1387,9 @@
     'Trùng Động #00002 đang hút ngược cả mặt đường... Này Quái Vật Bán Tải, đạp ga tông thẳng đi!',
     'Zzz... Trên đỉnh của Danh Sách 9... dường như còn có một đôi mắt mang tên: DANH SÁCH 0...',
     'Tin đồn đoàn Rajdhani: ở khu giam có **Máy Bán Hàng Tự Động #00006** cho phép cầm cả Kỳ Vật đổi tiền!',
-    'Mây xám vừa tách ra... bóng **Không Kình #00009** trôi ngang qua đầu đoàn, mà **Hồng Y Nữ Nhân** lại đang bước chân trần giữa tuyết!'
+    'Mây xám vừa tách ra... bóng **Không Kình #00009** trôi ngang qua đầu đoàn, mà **Hồng Y Nữ Nhân** lại đang bước chân trần giữa tuyết!',
+    'Bắc tuyến chấn động! Bác Sĩ Hề giật vải đen thả **Tân Nhân Loại 001 · Quỷ Phật** — năm cú chiến phủ đạp nát năm đầu **Nhất Tuyến Lô**!',
+    '“Lão phu Phạm Hòe, hôm nay Danh Sách Sáu!!” — Đồng hồ bầu trời nhảy về **03:59:59**, Thành Phố Cơ Giới rơi thẳng xuống **Tầng 4**!'
   ];
 
   const BARTER_ITEMS = [
@@ -2786,13 +2800,104 @@
         }
       ]
     },
+    // === 3 NEW CH.1788-1792 STORY EVENTS (TẦNG 5 -> TẦNG 4) ===
+    {
+      id: 'story_clown_field_factory_1788',
+      category: 'story',
+      trigger: { km: 3000 },
+      title: 'Ch.1788 — Tứ Đại Phòng Tuyến & Công Xưởng Chiến Trường Bác Sĩ Hề',
+      cn: '第1788章 · 开打4',
+      ruleHint: 'Bản thể Thu Chi Quỷ Thần là một quả trứng khổng lồ lơ lửng sau lớp mây kính mờ — còn Bác Sĩ Hề lại mở hẳn bàn mổ giữa chiến trường!',
+      text: 'Chử Triệt nheo mắt nhìn xuyên tầng mây mờ trên **Thị Trấn Hương Xuyên**: **quả trứng khổng lồ** — bản thể **Thu Chi Quỷ Thần** — đang sắp nở!\n\nBốn tuyến đồng loạt dựng lá chắn: **Phạm Hòe** dẫn đội Sát Quỷ dàn *Nhất Tự Trường Xà Trận* hướng Đông; **Tề Thất** cưỡi bạch mã giữ hướng Nam cùng **Nghị Hội Trầm Mặc**; còn hướng Bắc, **Bác Sĩ Hề** và trợ lý **Nữ Tất Đen** lưỡi rắn chẻ đầu thay não cho **Hà Vũ** và **Trương Tại Hoán** ngay cạnh chiếc lồng sắt phủ vải đen!',
+      choices: [
+        {
+          label: 'Củng cố tuyến Đông & Nam cùng Phạm Hòe và Tề Thất',
+          sub: '+25.000 KP, +5 VL Quỷ Dị, +25 Phạm Hòe & Từ Uyển, +20 Chử Triệt',
+          effect: { kp: 25000, anomalyMat: 5, npc: { xuwan_fan: 25, chuche: 20 }, sanity: 18 },
+          result: 'Bốn phòng tuyến khóa chặt trước đợt xung kích đầu tiên của bầy Quỷ Vệ!'
+        },
+        {
+          label: 'Áp sát tuyến Bắc thăm dò chiếc lồng sắt phủ vải đen của Bác Sĩ Hề',
+          sub: '+29.000 KP, +6 VL Quỷ Dị, -10 HP, +10 Tàn Nhẫn',
+          effect: { kp: 29000, anomalyMat: 6, hp: -10, ruthlessness: 10 },
+          result: 'Cảm giác áp bức kinh hoàng tỏa ra từ trong lồng khiến cả đám Tân Nhân Loại không dám lại gần!'
+        },
+        {
+          label: '[Y Sư / Dược Tề Sư / Luyện Kim] Thu thập mẫu huyết Quỷ Vệ trên bàn mổ!',
+          sub: 'Cần Y Sư, Dược Tề Sư hoặc Luyện Kim | +35.000 KP, +8 VL Quỷ Dị, +25 Tinh Thần',
+          reqAny: { pathway: ['physician', 'pharmacist', 'alchemist'] },
+          effect: { kp: 35000, anomalyMat: 8, sanity: 25 },
+          result: 'Mấy lọ dịch thể tinh luyện của Viện Nghiên Cứu rơi gọn vào tay bạn!'
+        }
+      ]
+    },
+    {
+      id: 'story_one_line_skull_laosan_1790',
+      category: 'story',
+      trigger: { km: 3030 },
+      title: 'Ch.1789–1790 — Quỷ Vệ Nhất Tuyến Lô & Lão Tam Tử Trận!',
+      cn: '第1789-1790章 · 开打5-6 · 一线颅与老三战死',
+      ruleHint: 'Nhất Tuyến Lô kéo dài cổ như rắn, quay đầu thành Lưu Tinh Chùy rồi đá văng như đạn pháo!',
+      text: 'Đất trời rung chuyển! Con Quỷ Vệ khổng lồ **Nhất Tuyến Lô** cao hơn hai mươi mét vung cái đầu tí hon nối trên chiếc cổ dài ngoằng như **Lưu Tinh Chùy**, tung một cước sút thẳng về tuyến Bắc!\n\n**Lão Tam** (áo choàng chữ *叁*) lao ra đỡ bằng cánh tay phải lông đen nặng **300 cân**, xé rách áo để lộ **Bạch Mãng khổng lồ** ở tay trái há ngoạm đầu quỷ rồi gọi ra **Pháp Tướng Cá Mập 10 mét**! **Hà Vũ** bật sào lưỡi thương bổ xuống cổ quỷ nhưng chỉ rạch rách da — một cú đấm kinh thiên giáng xuống, **Lão Tam nổ tung thành màn sương máu!**',
+      choices: [
+        {
+          label: 'Chống đỡ đợt phản kích cứu lấy tuyến Bắc đang vỡ trận!',
+          sub: '+28.000 KP, +6 VL Quỷ Dị, -12 HP, +25 Uy Tín',
+          effect: { kp: 28000, anomalyMat: 6, hp: -12, reputation: 25, sanity: 12 },
+          result: 'Hàng chục chiến binh Tân Nhân Loại cắn răng bám trụ đến hơi thở cuối!'
+        },
+        {
+          label: 'Thu nhặt vật liệu Quỷ Vệ rơi vãi & rút về trục phòng thủ',
+          sub: '+32.000 KP, +7 VL Quỷ Dị, -10 Tụt Lại',
+          effect: { kp: 32000, anomalyMat: 7, gap: -10 },
+          result: 'Dòng máu nóng của Lão Tam loang đỏ cả mặt đường lá rụng...'
+        },
+        {
+          label: '[Bách Quỷ Thực / Diệt Sinh Đao] Chém đứt nhịp Lưu Tinh Chùy của Nhất Tuyến Lô!',
+          sub: 'Cần Bách Quỷ Thực hoặc Diệt Sinh Đao | +38.000 KP, +8 VL Quỷ Dị, +22 Tinh Thần',
+          reqAny: { oddity: ['baiguishi', 'diesheng_blade'] },
+          effect: { kp: 38000, anomalyMat: 8, sanity: 22, gap: -12 },
+          result: 'Ánh đao xé toạc tiếng rít phá không — cổ Nhất Tuyến Lô rỉ máu đen!'
+        }
+      ]
+    },
+    {
+      id: 'story_ghost_buddha_4th_layer_1792',
+      category: 'story',
+      trigger: { km: 3060 },
+      title: 'Ch.1791–1792 — Tân Nhân Loại 001 Quỷ Phật, Phạm Hòe Đăng DS6 & Tầng 4!',
+      cn: '第1791-1792章 · 开打7-8 · 诡佛出世与第四层',
+      ruleHint: 'Màn lật kèo chấn động: Quỷ Phật xuất lồng, Tề Thất xả hắc khí, Phạm Hòe đột phá Danh Sách 6 — và đếm ngược nhảy về 03:59:59!',
+      text: 'Khi **Hà Vũ** bị cắn đứt đôi chân và tuyến Bắc sắp sụp, **Bác Sĩ Hề** điên cuồng giật tấm vải đen xuống: **【Tân Nhân Loại 001 — Quỷ Phật】**!\n\nThân đỏ nâu cao gấp đôi người thường, **hai cánh tay chắp niệm mọc ngay hai bên thái dương**, **đồng tử vòng trắng rỗng**, lưng đầy gai đen và **đôi chân Người Ếch khắc đầy phù văn đen**! Khi **Nhất Tuyến Lô** mọc thêm thành **5 cái đầu**, Quỷ Phật nén lực như lò xo, tung **5 cú chiến phủ** đạp nát cả 5 đầu xuống hố sâu!\n\n**Bác Sĩ Hề** ghép hai cánh tay Lão Tam cho **Hà Vũ** làm **Tân Lão Tam** (chỉ còn chưa đầy 1 năm thọ mệnh). Hướng Nam **Tề Thất** bung át chủ bài hắc khí; hướng Đông vang tiếng gầm rung trời:\n\n**“Lão phu Phạm Hòe, hôm nay Danh Sách Sáu!!”**\n\nĐồng hồ bầu trời về `0`… rồi bật sáng: **`03:59:59` — TẦNG 4!**',
+      choices: [
+        {
+          label: 'Thu nhặt Phù Văn Đen Quỷ Phật (#00901) & nghênh chiến Tầng 4!',
+          sub: 'Nhận #00901 Phù Ấn Quỷ Phật + 30.000 KP + 6 VL Quỷ Dị + 25 Phạm Hòe',
+          effect: { grantOddity: 'ghost_buddha_relic', kp: 30000, anomalyMat: 6, npc: { xuwan_fan: 25 }, sanity: 20 },
+          result: '【Phát hiện Kỳ Vật #00901: Phù Ấn Quỷ Phật!】 Cả bốn tuyến đồng loạt siết chặt chào đón Tầng 4!'
+        },
+        {
+          label: 'Sát cánh cùng Phạm Hòe DS6 & Chử Triệt khóa chặt đội hình',
+          sub: '+36.000 KP, +8 VL Quỷ Dị, +30 Phạm Hòe, +20 Chử Triệt, -14 Tụt Lại',
+          effect: { kp: 36000, anomalyMat: 8, npc: { xuwan_fan: 30, chuche: 20 }, gap: -14, sanity: 25 },
+          result: 'Khí thế Danh Sách 6 của Phạm Hòe quét sạch sương mù suốt cả trăm mét!'
+        },
+        {
+          label: '[Phật Đà / Cổ Võ / Yên Chi Sứ Đồ] Cộng hưởng ý chí giữa giờ khắc Tầng 4!',
+          sub: 'Cần Phật Đà, Cổ Võ hoặc Yên Chi Sứ Đồ | Nhận #00901 Quỷ Phật + 40.000 KP + 9 VL Quỷ Dị',
+          reqAny: { pathway: ['monk', 'ancient_martial', 'smoke'] },
+          effect: { grantOddity: 'ghost_buddha_relic', kp: 40000, anomalyMat: 9, sanity: 30, gap: -16 },
+          result: 'Đồng tử Quỷ Phật khẽ xoay về phía bạn — chiến ý bùng cháy xuyên suốt Tầng 4!'
+        }
+      ]
+    },
     // === AUTHOR-STYLE ENDGAME STORY EVENTS (DS6 -> DS9 THÀNH THẦN!) ===
     {
       id: 'story_33_autumn_guards',
       category: 'story',
-      trigger: { km: 3020 },
-      title: 'Tầng 5 — Khai Chiến 32 Quỷ Vệ Của Thu Thần!',
-      cn: '续篇 · 秋神三十二诡卫',
+      trigger: { km: 3090 },
+      title: 'Tầng 4 — Khai Chiến 32 Quỷ Vệ Của Thu Thần!',
+      cn: '续篇 · 第四层 · 秋神三十二诡卫',
       ruleHint: 'Mặt đất rung chuyển — Lão Phạm bộc phát Danh Sách 6! Chuẩn bị tiến tới Danh Sách 7!',
       text: 'Mặt đất dưới bánh xe rung lên từng đợt.\n\nGiữa những tòa cao ốc đổ nát, **32 bóng đen khổng lồ** của Thu Chi Quỷ Thần đồng loạt sải bước!\n\nLão Phạm nhắm mắt lẩm bẩm gì đó — khí tức **Danh Sách 6** bùng lên điên cuồng!\n\nMột thanh trường đao đen kịt chắn ngay trước mặt Trần Dã và Lão Phạm. Giang Nhu nhếch mép:\n\n“Đám này… toàn bộ đều là địa bàn của lão nương!”\n“Lần này, lão nương muốn đánh cả một đám~~~!”',
       choices: [
@@ -3286,6 +3391,8 @@
     // === 3 NEW CH.1787 RANDOM EVENTS ===
     { id: 'anom_leaf_giant', category: 'anomaly', minKm: 2860, title: 'Lạc Diệp Cự Nhân Phủ Đầy Hương Xuyên', cn: '第1787章 · 落叶巨人', ruleHint: 'Lá vàng rơi xuống chạm vào người sẽ phủ sương lạnh lên tận tâm trí!', text: 'Hàng vạn chiếc lá vàng khô cuộn lại thành một **Lạc Diệp Cự Nhân** đang lớn nhanh như thổi, từng bước rầm rập tiến thẳng tới boong **Thành Phố Cơ Giới**!', choices: [{ label: 'Thiêu cháy lõi lá khô bằng toàn bộ hỏa lực!', sub: '-4 Thuốc Lá | +16.000 KP, +4 VL Quỷ Dị, +15 Tinh Thần', req: { cigarettes: 4 }, effect: { cigarettes: -4, kp: 16000, anomalyMat: 4, sanity: 15 }, result: 'Cột lửa vàng bùng lên quét tan mùa thu quỷ dị!' }, { label: 'Tránh trực diện, cắt lẻ từng đợt lá rụng cày KP', sub: '+12.500 KP, +3 VL Quỷ Dị, -8 HP', effect: { kp: 12500, anomalyMat: 3, hp: -8 }, result: 'Kìm chân thành công gã khổng lồ ngoài vòng phòng vệ!' }] },
     { id: 'anom_peeking_bald_giant', category: 'anomaly', minKm: 2900, title: 'Gã Đầu Hói Khổng Lồ Nhìn Trộm Sau Cao Ốc', cn: '第1787章 · 偷窥秃顶巨人', ruleHint: 'Nó to bằng tòa nhà tám tầng nhưng lại nhát như đứa trẻ — đừng chạm ánh mắt quá lâu!', text: 'Một bàn tay khô quắt bám lấy tòa nhà bảy tám tầng, rồi **một nửa cái đầu hói khổng lồ** với đôi mắt to cỡ chiếc ô tô lén lút thò ra nhìn chằm chằm về phía bạn!', choices: [{ label: 'Trừng mắt lại dọa nó rụt đầu trốn biệt!', sub: '+14.500 KP, +4 VL Quỷ Dị, +10 Tàn Nhẫn', effect: { kp: 14500, anomalyMat: 4, ruthlessness: 10, sanity: -6 }, result: 'Gã khổng lồ giật bắn mình rụt vội lại sau tòa nhà!' }, { label: 'Thu gọn khí tức chuyển hướng sang mặt trận Đông', sub: '+10.500 KP, +18 Tinh Thần, -10 Tụt Lại', effect: { kp: 10500, sanity: 18, gap: -10 }, result: 'Tạm tránh một đòn đánh úp kinh người.' }] },
+    { id: 'anom_five_head_onelineskull_1792', category: 'anomaly', minKm: 2940, title: 'Lưu Tinh Chùy Năm Đầu Của Nhất Tuyến Lô', cn: '第1789-1792章 · 五头一线颅', ruleHint: 'Mỗi khi cổ nó kéo dài, thân xác lại co rút — hãy né cú đá đầu rồi đánh vào khớp cổ!', text: 'Một con **Nhất Tuyến Lô** mọc liền **5 cái cổ rắn** ngoe nguẩy trên không, cùng lúc quất 5 cái đầu rít xé gió lao về phía boong xe!', choices: [{ label: 'Đạp ga lách xuyên qua vùng nổ hố sâu!', sub: '-10 HP | +17.500 KP, +5 VL Quỷ Dị, -10 Tụt Lại', effect: { hp: -10, kp: 17500, anomalyMat: 5, gap: -10 }, result: 'Năm hố sâu nổ tung ngay sau đuôi xe!' }, { label: 'Phối hợp đội Tân Nhân Loại ghìm chân chờ viện binh', sub: '+14.000 KP, +4 VL Quỷ Dị, +18 Tinh Thần', effect: { kp: 14000, anomalyMat: 4, sanity: 18 }, result: 'Cả đội sống sót khỏi đợt quất Lưu Tinh Chùy đầu tiên!' }] },
+    { id: 'convoy_clown_surgery_draft_1788', category: 'convoy', minKm: 2920, title: 'Bàn Mổ Chiến Trường — Cấy Ghép Vật Liệu Quỷ Vệ', cn: '第1788 & 1792章 · 战地改造台与新老三', text: 'Ngay sát chiến hào tuyến Bắc, **Bác Sĩ Hề** và trợ lý **Nữ Tất Đen** đang gọi tên từng người lên cáng máu: *“Cấy ghép vật liệu Quỷ Vệ — sống thêm một năm nhưng đổi lấy sức mạnh chống trời!”*', choices: [{ label: 'Đổi vài vật liệu thừa lấy dược tề hồi phục từ bàn mổ', sub: '-2 VL Quỷ Dị | +25 HP, +22 Tinh Thần, +15.000 KP', req: { anomalyMat: 2 }, effect: { anomalyMat: -2, hp: 25, sanity: 22, kp: 15000 }, result: 'Lọ huyết thanh xanh lục lạnh buốt nhưng hiệu quả đến đáng sợ!' }, { label: 'Đứng ngoài cảnh giác, chỉ hỗ trợ giữ an ninh cho đội ngũ', sub: '+12.500 KP, +20 Uy Tín, +16 Tinh Thần', effect: { kp: 12500, reputation: 20, sanity: 16 }, result: 'Không dại gì nằm lên bàn mổ của tên bác sĩ điên!' }] },
     { id: 'convoy_zhanlei_wolves', category: 'convoy', minKm: 2840, title: 'Chiêm Lỗi & Binh Đoàn Trăm Sói Trong Bóng Tối', cn: '第1787章 · 詹磊与数百恶狼', text: 'Gã bị gọi là *“nỗi nhục của Hộ Vệ Đội 13”* — **Chiêm Lỗi** (*Người Chăn Nuôi*) — không nói một lời, chỉ khẽ ngẩng đầu để lộ **hàng trăm cặp mắt sói xanh rực** trong bóng tối đổ nát!', choices: [{ label: 'Tung 3 Thuốc Lá hợp tác đánh gọng kìm cùng bầy sói!', sub: '-3 Thuốc Lá | +15.000 KP, +4 VL Quỷ Dị, +20 Uy Tín', req: { cigarettes: 3 }, effect: { cigarettes: -3, kp: 15000, anomalyMat: 4, reputation: 20 }, result: 'Chiêm Lỗi gật nhẹ đầu rồi tan biến vào bóng tối cùng cả đàn!' }, { label: '[Người Chăn Nuôi] Chỉ huy chung đàn ác lang săn Quỷ Vệ!', sub: 'Cần Người Chăn Nuôi | +24.000 KP, +6 VL Quỷ Dị, +25 Tinh Thần', req: { pathway: 'breeder' }, effect: { kp: 24000, anomalyMat: 6, sanity: 25 }, result: 'Tiếng tru đồng thanh vang khắp Thị Trấn Hương Xuyên!' }, { label: 'Gật đầu ra hiệu phối hợp từ xa giữ cánh sườn', sub: '-8 HP | +8.500 KP, +12 Uy Tín', effect: { hp: -8, kp: 8500, reputation: 12 }, result: 'Bầy sói lướt ngang qua xe mà không nhe nanh!' }] },
     // === 6 NEW V5.0 ODDITY & VARIANT RANDOM EVENTS ===
     { id: 'scav_blood_dog_altar', category: 'scavenge', minKm: 440, title: 'Đàn Tế Chó Đen & Cành Liễu Trói Oán', cn: '剥皮鬼头皮 · 缚怨柳', ruleHint: 'Vật liệu chế Kỳ Vật giai đoạn đầu cực hiếm: da đầu Quỷ Lột Da, cành liễu trói oán và máu chó đen sắp khô!', text: 'Dưới gốc liễu héo rũ bên miếu hoang bày sẵn ba gói vải đỏ ghi chép công thức rèn Kỳ Vật sơ cấp.', choices: [{ label: 'Thu gọn vật liệu rèn Kỳ Vật!', sub: '+2 VL Quỷ Dị, +900 KP, -6 Tinh Thần', effect: { anomalyMat: 2, kp: 900, sanity: -6 }, result: 'Đúng là nguyên liệu chế tạo Kỳ Vật hạng dưới 2.000!' }, { label: 'Rắc thêm 1 Thuốc Lá phong ấn mùi máu rồi vơ sạch', sub: '-1 Thuốc Lá | +3 VL Quỷ Dị, +1.200 KP, +8 Tinh Thần', req: { cigarettes: 1 }, effect: { cigarettes: -1, anomalyMat: 3, kp: 1200, sanity: 8 }, result: 'Không một con quỷ con nào ngửi thấy dấu vết!' }] },
